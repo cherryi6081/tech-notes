@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔试查漏补缺 · 技术笔记</title>
+<meta name="description" content="前端 · 工具链 · 面试 学习笔记。笔试与专项错题记录">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">笔试查漏补缺</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="../index.html">技术笔记</a>
+      <p class="brand-sub">前端 · 工具链 · 面试 学习笔记</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><p class="nav-label">前端</p><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a><a class="page-link" href="../frontend/javascript.html"><span class="page-name">JavaScript</span><span class="page-desc">MDN 文档学习笔记</span></a><p class="nav-label">工具链</p><a class="page-link" href="../tooling/git.html"><span class="page-name">Git</span><span class="page-desc">版本控制与分支工作流</span></a><p class="nav-label">面试</p><a class="page-link is-active" href="../interview/written.html"><span class="page-name">笔试查漏补缺</span><span class="page-desc">笔试与专项错题记录</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+<p class="nav-label">本页内容</p>
+      <p class="nav-empty">本页未设置小标题</p>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">笔试查漏补缺</p>
+        <h1>笔试查漏补缺</h1>
+        <p class="hero-sub">笔试与专项错题记录</p>
+      </header>
+<p>2026.9.10 百度笔试 OSI七层网络模型，ARP（地址解析协议）位于数据链路层，最底层才是物理层。</p>
+<p>SFJ算法（最短作业优先调度算法）计算平均周转时间=所有任务执行时的等待时间/总任务数</p>
+<p>2026.9.12 React专项 React.memo使用浅比较来检测props变化，新引用会触发Child重新渲染。<mark>React.memo的第二个参数是可选的比较函数</mark>，而不是依赖项数组（依赖项数组用于React hooks如useEffect或useMemo）</p>
+<p>Hook 只能在函数组件或自定义 Hook 且在最外层调用；普通自定义函数中不可调用。</p>
+<p>在React事件处理函数中，多次同步调用setState会被批处理。代码中<mark>两次setCount(count+1)都基于当前count值0执行</mark>，得到count+1=1。</p>
+<p>关于 React 18 的自动批处理（automatic batching），即使在<mark> setTimeout 等原生异步回调</mark>中，多个状态更新也会自动批处理。</p>
+<p>&lt;Route /&gt;中的path属性可以使用通配符，*匹配任意字符，直到模式里面的下一个字符为止。匹配方式是非贪婪模式。(<mark>贪婪模式和非贪婪模式</mark>：贪婪模式在整个表达式匹配成功的前提下，尽可能多的匹配，而非贪婪模式在整个表达式匹配成功的前提下，尽可能少的匹配。)</p>
+<p>错误边界是一种 React 组件，这种组件可以捕获并打印发生在其<mark>子组件树</mark>任何位置的JavaScript错误。</p>
+<p>从DOM中卸载组件时，如果指定容器上没有要删除的组件，这个函数什么也不会做，并且返回false，如果组件被移除将会返回true。 StrictMode组件的作用是：为其后代元素触发额外的检查和警告。</p>
+<p>2026.9.13 Js输出题 W3C制定的JavaScript事件模型采用三个阶段进行事件传播:事件捕获阶段(capture phase)、事件处理阶段(target phase)、事件冒泡阶段(bubble phase)。</p>
+<p><img src="../assets/interview/20260913142800.png" alt="Pasted image 20260913142800" loading="lazy"></p>
+<ol><li><span>当使用let声明变量时,该变量会被提升到当前作用域的顶部,但在声明语句之前,变量会处于&quot;暂时性死区&quot;中。</span></li><li><span>在foo函数中,局部变量x的声明会被提升,但在console.log(x)执行时,由于还未到达let x = 20这行代码,x仍在暂时性死区内。</span></li><li><span>虽然外部作用域存在x = 10,但由于函数内部使用let声明了同名变量x,产生了<mark>变量遮蔽</mark>(shadowing),导致无法访问外部的x。</span></li><li><span>在暂时性死区内访问变量会触发ReferenceError错误。</span></li></ol>
+<p><mark>delete操作符只能删除对象的属性</mark>，不能删除通过var、let、const声明的变量以及函数参数。</p>
+<p>Object.keys 用于返回对象上所有可枚举的键，但是 <mark>Symbol 类型是不可枚举的。</mark></p>
+<p>如果能ping通127.0.0.1,说明本机的网络协议栈工作正常。</p>
+<p>虚拟局域网(VLAN)是通过软件方式来实现逻辑工作组的划分与管理,而不是硬件方式。</p>
+<p>主机域名 for.zj.edu.cn 来说，其中 for表示主机名。&quot;zj&quot;是二级域名,&quot;edu&quot;是表示教育机构的顶级域名,&quot;cn&quot;是表示中国的国家顶级域名。</p>
+<p>令牌环网是一种<mark>单令牌</mark>协议</p>
+<p>2026.9.14 useEffect的执行顺序是在浏览器完成布局与绘制后异步执行。</p>
+<p>在React中，React.lazy用于实现组件的懒加载（即代码分割），而Suspense组件的作用是在懒加载组件加载过程中提供回退UI（fallback UI），即加载中的降级展示。</p>
+<p>findDOMNode 只在已挂载的组件上可用（即，已经放置在 DOM 中的组件）。如果你尝试调用未挂载的组件（例如在一个还未创建的组件上调用 render() 中的 findDOMNode()）将会引发异常。</p>
+<p>关于Reducer如果不需要做任何工作，<mark>它将返回以前的状态，</mark>而不是当前状态的浅拷贝。</p>
+<p>不属于React支持的触摸事件的是：onTouchOver</p>
+<p>JavaScript 中getter 与构造函数之间的冲突问题。当在类中同时定义了与 getter 同名的构造函数参数时，会产生命名冲突，从而抛出异常。</p>
+<p>IIFE内部的a指向函数本身。<img src="../assets/interview/20260914225113.png" alt="Pasted image 20260914225113" loading="lazy"></p>
+<p>在函数fn中的语句 var a = b = 1 实际上等价于: var a = 1; b = 1;</p>
+<p>var a = 1,b = 2等价于var a = 1;var b = 2；</p>
+<p>这里<mark>b没有使用var声明,所以它会成为一个全局变量</mark>。而a是使用var声明的局部变量,其作用域仅限于函数fn内部。</p>
+<p>GET和POST方法的主要区别：</p>
+<ol><li><span>GET请求参数会显示在URL中，POST请求参数在请求体中  </span></li><li><span>GET请求有URL长度限制，POST请求理论上没有限制  </span></li><li><span>GET主要用于获取数据，POST主要用于提交数据  </span></li><li><span>GET请求可以被缓存，POST通常不被缓存</span></li></ol>
+<p>URL传递多个参数时，参数之间是使用<mark>&quot;&amp;&quot;</mark>符号连接，而不是&quot;$&quot;。</p>
+<p>for...of循环会自动遍历Generator函数运行时生成的Iterator对象。</p>
+<p>普通对象不可迭代（没有 <code>Symbol.iterator</code>），<code>[...a]</code> 会抛出 TypeError。</p>
+<p>为了加快网站的解析速度，可以把静态页面和动态页面由不同的服务器来解析，加快解析速度，降低原来单个服务器的压力，这个做法叫做动静分离。</p>
+<p>FQDN(完全限定域名)查询IP地址的操作被称为正向名称查询,这是因为它遵循了从域名到IP地址的自然解析方向。</p>
+<p>当客户端调用connect()后才会发送SYN包给服务器,开始三次握手过程。</p>
+<p>2026.9.20 CLOSE_WAIT是被动关闭方的状态,主动关闭方不会出现此状态。 TCP报文段长度的确定主要取决于对端的接收能力和网络状况。 曼彻斯特编码的最大特点是本身具备同步信号。</p>
+<p>2026.9.21 history属性，一共可以设置三种值:<mark>browserHistory</mark>、<mark>hashHistory</mark>和<mark>createMemoryHistory</mark>。</p>
+<p>如果熟悉 React class 的生命周期函数，你可以把 useEffect Hook 看做 componentDidMount，componentDidUpdate 和 componentWillUnmount 这<mark>三个函数的组合</mark>。</p>
+<p>JSX 仅仅只是 <mark>React.createElement(component, props, ...children)</mark> 函数的语法糖。</p>
+<p>2026.9.30 url<mark>没有使用任何声明关键字</mark>（var、let、const），因此<mark>它被创建为全局对象的属性</mark>。</p>
+<p>map方法不是用来筛选数组元素的,而是用来遍历数组并对每个元素进行转换操作。</p>
+<p>在JavaScript引擎中，词法解析（Lexical Analysis）是编译过程的第一步，它负责将源代码字符串转换成一系列的令牌（tokens）。</p>
+<p>属性name是通过构造函数挂载在对象实例上的，而方法name是在father原型上的。在实例化时，实例上的<mark>属性name覆盖了原型上的方法name</mark>。</p>
+<p>for in循环是以<mark>字符类型</mark>'0'、'1'...作为键名，for in循环不仅可以遍历原有键，还可以遍历手动添加的键与原型链上的键，for of循环不同，它只能返回<mark>具有数字索引</mark>的属性。</p>
+<p>箭头函数没有自己的arguments对象。如果要访问参数，需要使用剩余参数（rest parameters）语法或者从外层函数获取arguments。</p>
+<p><mark>Object的原型没有实现Symbol.iterator所以不算做可迭代对象</mark>。Object的属性是没有先后顺序的，要开发者自己指定遍历顺序，这是没有内置Iterator的原因之一。另外就是es6的map已经满足了需要迭代Object的场景，不需要再给Object实现该方法。</p>
+<p>ES2023引入了数组的不可变操作方法：toSorted()、toReversed()、toSpliced()和with()。这些方法返回新数组而不修改原数组。</p>
+<p>typeof null 的结果是 &quot;object&quot;。</p>
+<p>Object.keys()只返回可枚举的字符串键，不包含Symbol键。</p>
+<p>在严格模式下，普通函数直接调用时，函数体内的 this 为 undefined（而非 window）。</p>
+<p>Array.isArray()在跨iframe/realm场景下仍然可靠。</p>
+<p>forEach方法只会遍历数组中的数字索引元素，而且会跳过空位(empty)。</p>
+<p>空数组转换为布尔值是true。</p>
+<p>JavaScript的自动分号插入（ASI）机制会在return后面自动插入分号，因为return和{之间有换行。</p>
+<p><mark>Object 是内置构造函数（本质是函数），函数的 __proto__ 指向 Function.prototype</mark>。</p>
+<p>in操作符会触发Proxy的has陷阱，而不是get陷阱。因此只会输出&quot;has: a&quot;。</p>
+<p>解构赋值时如果值是复合类型，则拷贝的是这个值的引用而非副本，修改原值也会影响到解构赋值对它的引用。</p>
+<p>在JavaScript中，任何正数除以0都会得到Infinity。</p>
+<p>Object.is()方法判断两个值是否相同,它认为NaN和NaN是相同的。</p>
+<p>Object.assign和展开运算符(...)都只是浅拷贝。</p>
+<p><code>var</code> 是<strong>函数作用域</strong>，形参也是函数作用域。</p>
+<p>Object.assign 是浅拷贝，对于基本类型，浅拷贝的是值，修改新值时，不会修改原值；对于复杂类型时，浅拷贝的是引用地址，修改新值时，会修改原值。</p>
+<p><mark>普通数组的 sort 方法</mark>是将数组元素强制转换为字符串之后进行字母顺序比较，但是带类数组的 sort 方法默认使用数字排序方法。</p>
+<p>setTimeout使用非常普遍，但它实际上是Window对象的方法，而不是JavaScript的全局函数。</p>
+<p>2.toString():JavaScript解析器会将点号优先识别为小数点,而不是对象属性访问符。</p>
+<p>对象p自身拥有属性a，值为1，该属性本身不具有DontDelete属性，也就是可以使用delete进行删除的属性。同时，其原型对象上也有属性a，其值为2，<mark>原型对象上的属性都具有DontDelete特性</mark>的，不可删除的。因此，当使用delete p.a时，会删除对象p自身的属性a。</p>
+<p>eval中声明var变量是唯一一个被添加到变量名列表同时也可以被delete删除的特例，所以删除变量c有效。</p>
+<p>在 JS 里，声明函数只有 2 种方法： 第 1 种： function foo(){...} （函数声明） 第 2 种： var foo = function(){...} （等号后面必须是匿名函数，这句实质是函数表达式）</p>
+<p>除此之外，类似于 var foo = function bar(){...} 这样的东西统一按 2 方法处理，即<mark>在函数外部无法通过 bar 访问到函数</mark>，因为这已经变成了一个表达式。</p>
+<p><strong>^[abc]$</strong>匹配单个字符。</p>
+<p>第二个then抛出错误，后续的then被跳过。catch捕获错误。</p>
+<p>在 JavaScript 里，undefined和null在进行宽松相等（==）比较时，它们被当作相等，这是语言本身的特殊设定。</p>
+<p>10.4 _array_.splice(_index_,_howmany_,_item1_,.....,_itemX_) <img src="../assets/interview/20261004214919.png" alt="Pasted image 20261004214919" loading="lazy"> <code>Math.round(x)</code> 的规则：<strong>四舍五入到最接近的整数，.5 向上取整（<mark>向 +∞ 方向</mark>）</strong>。</p>
+<p>JS 字符串中 <code>\</code> 表示一个反斜杠字符 ``。</p>
+<p>arr.splice(0); 方法通过删除或替换现有元素或者原地添加新的元素来修改数组,并以数组形式返回被修改的内容。此方法会改变原数组。</p>
+<p>var obj=/ /; 声明一个正则对象。</p>
+<p>在JavaScript中DOM元素的属性操作是有一定限制的,tagName属性是只读的,不能被修改。</p>
+<p>click(点击事件)是支持冒泡的典型事件。scroll(滚动事件)支持冒泡。 blur(失焦事件): 当元素失去焦点时触发,这个事件不支持冒泡。</p>
+<p><code>'AABCA'.replace(/[AB]/, 'a')</code><code>[AB]</code> 匹配单个字符 <code>A</code> 或 <code>B</code>，<mark>无 <code>g</code> 标志 → 只替换第一个匹配。</mark></p>
+<p>Flutter是一个完全独立的开发框架，使用Dart语言开发，可以直接编译成原生代码，产出的是纯原生APP，而不是混合开发模式(Hybrid App)的应用。</p>
+<p>window.event.cancelBubble = true 是用来阻止事件冒泡的。</p>
+<p>JavaScript中逻辑运算符(&amp;&amp;和||)的运算规则：_expr1 || expr2_ 若 _expr1_ 为 truthy，则 _expr2_ 不会被求值，可避免不必要的计算或函数调用。</p>
+<ol><li><span>只要 || 前面为 false，无论 || 后面是true还是 false，结果都返回 || 后面的值。</span></li><li><span>只要 || 前面为 true，无论 || 后面是true还是 false，结果都返回 || 前面的值。</span></li><li><span>只要 &amp;&amp; 前面是 false，无论 &amp;&amp; 后面是true还是 false，结果都将返 &amp;&amp; 前面的值;</span></li><li><span>只要 &amp;&amp; 前面是 true，无论 &amp;&amp; 后面是true还是false，结果都将返 &amp;&amp; 后面的值;</span></li></ol>
+<p>在非严格模式下，当通过 with 语句访问一个不存在于指定对象中的属性时，会在全局作用域中创建该属性。</p>
+<p>属性描述符分为<mark>数据</mark>描述符和<mark>访问器</mark>描述符，两者互斥。</p>
+<p>在严格模式下，<mark>函数参数不能重名。</mark>函数fn定义时使用了两个相同的参数名a，这在严格模式下会抛出SyntaxError。</p>
+<p>2026.10.6</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">写法</th><th style="text-align:left">类型</th><th style="text-align:left">值</th><th style="text-align:left"><code>if</code> 判定</th></tr></thead><tbody><tr><td style="text-align:left"><code>new Boolean(false)</code></td><td style="text-align:left"><strong>Boolean 对象</strong>（object）</td><td style="text-align:left"><code>false</code> 对象</td><td style="text-align:left">✅ <strong>true</strong>（所有对象的布尔值都是 true）</td></tr><tr><td style="text-align:left"><code>Boolean(0)</code></td><td style="text-align:left"><strong>基本类型布尔值</strong>（boolean）</td><td style="text-align:left"><code>false</code></td><td style="text-align:left">❌ false</td></tr></tbody></table></div>
+<p>exec()方法总是返回一个数组，数组的第一个元素是与正则表达式相匹配的字符串。</p>
+<p>JavaScript的本质是一门解释型语言,不需要编译成中间代码,而是由解释器直接执行源代码。</p>
+<p>使用for...of来遍历数组时，不会跳过空值元素，如果出现空值元素，会被转为undefined。</p>
+<p>执行 0/0 运算，得到的结果是NaN(Not a Number)，这是一个合法的数值运算结果，不会抛出异常。</p>
+<p>typeof undefined 返回 &quot;undefined。</p>
+<p><mark>Array.prototype.with()方法返回一个新数组</mark>，其中指定索引处的元素被替换为新值。原数组不会被修改。</p>
+<p>数组的slice和map方法内部依赖length和数字索引来遍历。</p>
+<p>undefined + 1 会进行隐式类型转换,undefined转换为数字类型是NaN。</p>
+<p>Symbol值不能与其他类型进行运算。</p>
+<p>问号(?)表示匹配前面的子表达式零次或一次,而不是一次或多次。</p>
+<p><strong><code>void 运算符</code> 永远返回 <code>undefined</code>，所以 <code>void 0 === undefined</code> 为 <code>true</code>。<code>void 0</code> 是历史上获取可靠 <code>undefined</code> 的惯用写法。</strong></p>
+<p>eval 将会返回对最后一个表达式的求值结果。</p>
+<p>2026.10.7 history.length 记录的是历史记录栈的总条目数，而非当前所在页面的层级。</p>
+<p>offsetHeight属于几何属性,读取这个属性会强制<mark>浏览器重新计算元素的几何信息</mark>,从而触发reflow。</p>
+<p>Window 不是 JavaScript 的内置对象，而是浏览器提供的 BOM(Browser Object Model) 的顶级对象。</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">声明方式</th><th style="text-align:left">是否是 <code>globalThis</code>/<code>window</code> 的属性</th></tr></thead><tbody><tr><td style="text-align:left"><code>var x = 1</code>（顶层）</td><td style="text-align:left">✅ 是</td></tr><tr><td style="text-align:left"><code>let x = 1</code>（顶层）</td><td style="text-align:left">❌ 不是</td></tr><tr><td style="text-align:left"><code>function f(){}</code>（顶层）</td><td style="text-align:left">✅ 是</td></tr><tr><td style="text-align:left"><code>class C {}</code>（顶层）</td><td style="text-align:left">❌ 不是</td></tr></tbody></table></div>
+<p><img src="../assets/interview/20261007171011.png" alt="Pasted image 20261007171011" loading="lazy"> 执行var a=b=3这行代码时，<mark>b没有用var声明，所以会成为全局变量</mark>。</p>
+<p>自由变量的查找是在<mark>函数定义的地方</mark>，向上级查找，而不是在执行的地方。</p>
+<p>JavaScript中的Ajax异步执行是基于事件和回调(Event &amp; Callback)机制实现的。</p>
+<p><mark>只要有finally，不管try语句里写啥（return,break之类的失效），都会执行finally语句。</mark></p>
+<p>当使用call方法调用函数时,第一个参数会指定函数执行时的this值。但是,如果传入的是null或undefined,在非严格模式下,this会自动指向全局对象window(浏览器环境)。</p>
+<p><mark>ES6并没有直接提供enum(枚举)语法支持</mark>，enum关键字在JavaScript/ES6中并不存在。</p>
+<p>解释型语言的程序不能脱离解释器独立运行，执行结果依赖于特定的运行环境。</p>
+<p>2026.10.9</p>
+<p><mark>空数组为true，空字符串为假</mark>。</p>
+<p>Set使用SameValueZero算法比较值。在SameValueZero中，NaN被视为等于NaN，所以Set中只能存一个NaN。Set对对象比较的是引用而非结构，两个结构相同但引用不同的对象被视为不同元素。Set按照元素插入的顺序进行迭代。</p>
+<p><mark>🟡Promise构造函数中的executor是同步执行的</mark>，只是resolve/reject后的then回调是异步的</p>
+      <nav class="pager-nav" aria-label="翻页"><a class="pager prev" href="../tooling/git.html"><span class="pager-dir">上一页</span><span class="pager-title">Git</span></a><span class="pager placeholder"></span></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

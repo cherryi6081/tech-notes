@@ -43,6 +43,13 @@ const PAGES = [
     desc: '版本控制与分支工作流',
     group: '工具链',
   },
+  {
+    src: 'interview/written.md',
+    out: 'interview/written.html',
+    nav: '笔试查漏补缺',
+    desc: '笔试与专项错题记录',
+    group: '面试',
+  },
 ];
 
 const esc = (s) =>
@@ -70,13 +77,17 @@ function linkHref(href) {
 
 function inline(text) {
   const codes = [];
-  let s = text.replace(/\\([\\`*_[\]()#+\-.!<>~|])/g, '$1');
+  const literals = [];
+  // 反斜杠转义的标点先占位，避免被当作强调 / 链接语法
+  let s = text.replace(/\\([\\`*_[\]()#+\-.!<>~|=])/g, (_m, ch) => {
+    literals.push(ch);
+    return '\u0001' + (literals.length - 1) + '\u0001';
+  });
   s = s.replace(/`([^`\n]+)`/g, (_m, c) => {
     codes.push(c);
     return '\u0000' + (codes.length - 1) + '\u0000';
   });
   s = esc(s);
-  s = s.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_m, alt, src) =>
     `<img src="${src}" alt="${alt}" loading="lazy">`
   );
@@ -87,7 +98,9 @@ function inline(text) {
   });
   s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/(?<![\w*])\*([^*\n]+)\*(?![\w*])/g, '<em>$1</em>');
+  s = s.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
   s = s.replace(/\u0000(\d+)\u0000/g, (_m, idx) => `<code>${esc(codes[Number(idx)])}</code>`);
+  s = s.replace(/\u0001(\d+)\u0001/g, (_m, idx) => esc(literals[Number(idx)]));
   return s;
 }
 

@@ -26,7 +26,7 @@
     </div>
 
     <nav class="pages" aria-label="文档">
-<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><p class="nav-label">前端</p><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a><a class="page-link is-active" href="../frontend/javascript.html"><span class="page-name">JavaScript</span><span class="page-desc">MDN 文档学习笔记</span></a><p class="nav-label">工具链</p><a class="page-link" href="../tooling/git.html"><span class="page-name">Git</span><span class="page-desc">版本控制与分支工作流</span></a>
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><p class="nav-label">前端</p><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a><a class="page-link is-active" href="../frontend/javascript.html"><span class="page-name">JavaScript</span><span class="page-desc">MDN 文档学习笔记</span></a><p class="nav-label">工具链</p><a class="page-link" href="../tooling/git.html"><span class="page-name">Git</span><span class="page-desc">版本控制与分支工作流</span></a><p class="nav-label">面试</p><a class="page-link" href="../interview/written.html"><span class="page-name">笔试查漏补缺</span><span class="page-desc">笔试与专项错题记录</span></a>
     </nav>
 
     <nav class="sections" aria-label="本章目录">
@@ -400,7 +400,7 @@ console.log(new MyClass().myField); // undefined</code></pre></div>
 <h4 id="静态初始化块"><a class="anchor" href="#静态初始化块" aria-hidden="true">#</a>静态初始化块</h4>
 <p>它是一段在类首次加载时运行的代码块。静态初始化块几乎等同于在类声明后立即执行一些代码。唯一的区别是它们可以访问静态私有元素。</p>
 <h2 id="extends和继承"><a class="anchor" href="#extends和继承" aria-hidden="true">#</a>extends和继承</h2>
-<p>在访问 <code>this</code> 之前调用<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/super" target="_blank" rel="noopener noreferrer"><code>super()</code></a>是语言要求。<code>super()</code> 调用父类的构造函数来初始化 <code>this</code>——这里大致等同于 <code>this = new Color(r, g, b)</code>。你可以在 <code>super()</code> 之前编写代码，但在 <code>super()</code> 之前不能访问 <code>this</code>。</p>
+<p>在访问 <code>this</code> 之前调用<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/super" target="_blank" rel="noopener noreferrer">`super()`</a>是语言要求。<code>super()</code> 调用父类的构造函数来初始化 <code>this</code>——这里大致等同于 <code>this = new Color(r, g, b)</code>。你可以在 <code>super()</code> 之前编写代码，但在 <code>super()</code> 之前不能访问 <code>this</code>。</p>
 <ul><li><span>派生类可以覆盖父类的方法。所有类都隐式地继承 <code>Object</code>类。</span></li><li><span>派生类无权访问父类地私有字段。私有字段地作用域仅限于类体本身。</span></li><li><span>派生类的实例也是基类的实例。</span></li></ul>
 <h2 id="使用promise"><a class="anchor" href="#使用promise" aria-hidden="true">#</a>使用Promise</h2>
 <p>一个 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer"><code>Promise</code></a> 是一个对象，表示一个异步操作的最终完成或失败。Promise的回调函数是附加到返回的Promise对象上的，而不是作为参数传递给函数。</p>

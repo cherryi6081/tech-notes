@@ -18,6 +18,12 @@
 | --- | --- | --- |
 | Git | 仓库与提交、分支的新建/合并/管理、分支开发工作流、远程分支、变基、标签与常见操作 | [tooling/git.md](tooling/git.md) |
 
+### 面试
+
+| 主题 | 内容概要 | 笔记 |
+| --- | --- | --- |
+| 笔试查漏补缺 | 笔试与专项练习的错题沉淀：网络与操作系统、React 渲染与 Hook、JS 输出题与作用域陷阱 | [interview/written.md](interview/written.md) |
+
 ## 在线阅读
 
 - 站点首页：<https://cherryi6081.github.io/tech-notes/>
@@ -25,6 +31,7 @@
 - TypeScript：<https://cherryi6081.github.io/tech-notes/frontend/typescript.html>
 - JavaScript：<https://cherryi6081.github.io/tech-notes/frontend/javascript.html>
 - Git：<https://cherryi6081.github.io/tech-notes/tooling/git.html>
+- 笔试查漏补缺：<https://cherryi6081.github.io/tech-notes/interview/written.html>
 
 ## 站点说明
 
