@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const SITE = {
   title: '技术笔记',
-  tagline: '前端学习笔记：React 与 TypeScript',
+  tagline: '前端 · 工具链 · 面试 学习笔记',
   repo: 'https://github.com/cherryi6081/tech-notes',
 };
 
@@ -223,12 +223,15 @@ function parseList(lines, start, baseIndent) {
 }
 
 function parseMarkdown(md) {
-  const lines = md.replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
+  const source = md.replace(/\r\n/g, '\n');
+  const fm = /^---\n([\s\S]*?)\n---\n/.exec(source);
+  const fmTitle = fm ? (/^title:\s*"?(.+?)"?\s*$/m.exec(fm[1]) || [])[1] : '';
+  const lines = source.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
   const body = [];
   const toc = [];
   const used = new Map();
   let i = 0;
-  let title = '';
+  let title = fmTitle || '';
 
   const nextId = (text) => {
     const base = slug(text) || 'section';
