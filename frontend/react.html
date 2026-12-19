@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React官方文档学习 · 技术笔记</title>
+<meta name="description" content="前端学习笔记：React 与 TypeScript。官方文档学习笔记">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">React</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="../index.html">技术笔记</a>
+      <p class="brand-sub">前端学习笔记：React 与 TypeScript</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><a class="page-link is-active" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+      <p class="nav-label">本页内容</p>
+      <ol id="tocList"><li class="lvl-2"><a href="#创建和嵌套组件" data-id="创建和嵌套组件">创建和嵌套组件</a></li><li class="lvl-2"><a href="#使用jsx编写标签" data-id="使用jsx编写标签">使用JSX编写标签</a></li><li class="lvl-2"><a href="#添加样式" data-id="添加样式">添加样式</a></li><li class="lvl-2"><a href="#显示数据" data-id="显示数据">显示数据</a></li><li class="lvl-2"><a href="#响应事件" data-id="响应事件">响应事件</a></li><li class="lvl-2"><a href="#更新界面" data-id="更新界面">更新界面</a></li><li class="lvl-2"><a href="#使用hook" data-id="使用hook">使用Hook</a></li><li class="lvl-2"><a href="#组件间共享数据" data-id="组件间共享数据">组件间共享数据</a></li><li class="lvl-2"><a href="#教程井字棋游戏" data-id="教程井字棋游戏">教程:井字棋游戏</a></li><li class="lvl-2"><a href="#react哲学" data-id="react哲学">React哲学</a></li><li class="lvl-2"><a href="#在react组件中使用typescript" data-id="在react组件中使用typescript">在React组件中使用TypeScript</a></li><li class="lvl-3"><a href="#hooks实例" data-id="hooks实例">Hooks实例</a></li><li class="lvl-3"><a href="#usestate" data-id="usestate"><code>useState</code></a></li><li class="lvl-3"><a href="#usereducer" data-id="usereducer"><code>useReducer</code></a></li><li class="lvl-3"><a href="#样式属性" data-id="样式属性">样式属性</a></li><li class="lvl-2"><a href="#react-compiler" data-id="react-compiler">React Compiler</a></li><li class="lvl-2"><a href="#渐进式采用的方法" data-id="渐进式采用的方法">渐进式采用的方法</a></li><li class="lvl-2"><a href="#运行时控制" data-id="运行时控制">运行时控制</a></li><li class="lvl-2"><a href="#运行时控制工作原理" data-id="运行时控制工作原理">运行时控制工作原理</a></li><li class="lvl-2"><a href="#组件的导入与导出" data-id="组件的导入与导出">组件的导入与导出</a></li><li class="lvl-2"><a href="#将props传递给组件" data-id="将props传递给组件">将Props传递给组件</a></li><li class="lvl-2"><a href="#选择性地返回null" data-id="选择性地返回null">选择性地返回null</a></li><li class="lvl-2"><a href="#与运算符" data-id="与运算符">与运算符（&amp;&amp;）</a></li><li class="lvl-2"><a href="#渲染列表" data-id="渲染列表">渲染列表</a></li><li class="lvl-2"><a href="#纯函数组件作为公式" data-id="纯函数组件作为公式">纯函数:组件作为公式</a></li><li class="lvl-2"><a href="#渲染树" data-id="渲染树">渲染树</a></li><li class="lvl-2"><a href="#依赖树" data-id="依赖树">依赖树</a></li><li class="lvl-2"><a href="#添加交互" data-id="添加交互">添加交互</a></li><li class="lvl-3"><a href="#更新state中的对象" data-id="更新state中的对象">更新state中的对象</a></li><li class="lvl-3"><a href="#命名事件处理函数prop" data-id="命名事件处理函数prop">命名事件处理函数prop</a></li><li class="lvl-3"><a href="#阻止传播" data-id="阻止传播">阻止传播</a></li><li class="lvl-3"><a href="#阻止默认行为" data-id="阻止默认行为">阻止默认行为</a></li><li class="lvl-3"><a href="#state组件的记忆" data-id="state组件的记忆">State:组件的记忆</a></li><li class="lvl-2"><a href="#渲染和提交" data-id="渲染和提交">渲染和提交</a></li><li class="lvl-3"><a href="#渲染会及时生成一张快照" data-id="渲染会及时生成一张快照">渲染会及时生成一张快照</a></li><li class="lvl-2"><a href="#更新state中的对象-2" data-id="更新state中的对象-2">更新state中的对象</a></li><li class="lvl-3"><a href="#mutation" data-id="mutation">Mutation</a></li><li class="lvl-3"><a href="#使用展开语法复制对象" data-id="使用展开语法复制对象">使用展开语法复制对象</a></li><li class="lvl-3"><a href="#使用immer更新逻辑" data-id="使用immer更新逻辑">使用Immer更新逻辑</a></li><li class="lvl-2"><a href="#更新state中的数组" data-id="更新state中的数组">更新state中的数组</a></li><li class="lvl-2"><a href="#状态管理" data-id="状态管理">状态管理</a></li><li class="lvl-3"><a href="#对state进行保留和重置" data-id="对state进行保留和重置">对state进行保留和重置</a></li><li class="lvl-3"><a href="#相同位置的不同组件会使state重置" data-id="相同位置的不同组件会使state重置">相同位置的不同组件会使state重置</a></li><li class="lvl-2"><a href="#迁移状态逻辑至reducer中" data-id="迁移状态逻辑至reducer中">迁移状态逻辑至Reducer中</a></li><li class="lvl-3"><a href="#使用immer简化reducer" data-id="使用immer简化reducer">使用Immer简化reducer</a></li><li class="lvl-3"><a href="#使用context深层传递参数" data-id="使用context深层传递参数">使用Context深层传递参数</a></li><li class="lvl-3"><a href="#使用reducer和context拓展应用" data-id="使用reducer和context拓展应用">使用Reducer和Context拓展应用</a></li><li class="lvl-2"><a href="#脱围机制" data-id="脱围机制">脱围机制</a></li><li class="lvl-3"><a href="#使用ref值" data-id="使用ref值">使用ref值</a></li><li class="lvl-3"><a href="#何时使用ref" data-id="何时使用ref">何时使用ref</a></li><li class="lvl-3"><a href="#使用ref操作dom" data-id="使用ref操作dom">使用ref操作DOM</a></li><li class="lvl-3"><a href="#使用effect进行同步" data-id="使用effect进行同步">使用Effect进行同步</a></li><li class="lvl-3"><a href="#跳过不必要地重新运行effect" data-id="跳过不必要地重新运行effect">跳过不必要地重新运行Effect</a></li><li class="lvl-2"><a href="#将事件从effect中分开" data-id="将事件从effect中分开">将事件从Effect中分开</a></li><li class="lvl-3"><a href="#effect-event的局限性" data-id="effect-event的局限性">Effect Event的局限性</a></li><li class="lvl-2"><a href="#使用自定义hook复用逻辑" data-id="使用自定义hook复用逻辑">使用自定义Hook复用逻辑</a></li><li class="lvl-3"><a href="#自定义hook共享的是状态逻辑而不是状态本身" data-id="自定义hook共享的是状态逻辑而不是状态本身">自定义Hook共享的是状态逻辑，而不是状态本身</a></li><li class="lvl-2"><a href="#相关文档" data-id="相关文档">相关文档</a></li></ol>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">React</p>
+        <h1>React官方文档学习</h1>
+        <p class="hero-sub">官方文档学习笔记</p>
+      </header>
+<h2 id="创建和嵌套组件"><a class="anchor" href="#创建和嵌套组件" aria-hidden="true">#</a>创建和嵌套组件</h2>
+<ul><li><span>React组件是返回标签的JavaScript函数。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function
+return (
+  &lt;button&gt;我是一个按钮&lt;/button&gt;
+  );
+
+}</code></pre></div>
+<ul><li><span>React组件必须以大写字母开头，而HTML标签则必须是小写字母。</span></li></ul>
+<h2 id="使用jsx编写标签"><a class="anchor" href="#使用jsx编写标签" aria-hidden="true">#</a>使用JSX编写标签</h2>
+<ul><li><span>JSX必须闭合标签，如<code>&lt;br /&gt;</code>。</span></li><li><span>组件不能返回多个JSX标签。必须将他们包裹到一个共享的父级中，比如使用<code>&lt;div&gt;...&lt;/div&gt;</code>或空的<code>&lt;&gt;...&lt;/&gt;</code>包裹。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function AboutPage() {
+
+  return (
+
+    &lt;&gt;
+      &lt;h1&gt;关于&lt;/h1&gt;
+      &lt;p&gt;你好。&lt;br /&gt;最近怎么样？&lt;/p&gt;
+    &lt;/&gt;
+
+  );
+
+}</code></pre></div>
+<p>这个空标签被称作 <a href="https://zh-hans.react.dev/reference/react/Fragment" target="_blank" rel="noopener noreferrer">Fragment</a>。React Fragment 允许你将子元素分组，而不会在 HTML 结构中添加额外节点。</p>
+<ul><li><span>JSX 虽然看起来很像 HTML，但在底层其实被转化为了 JavaScript 对象，你不能在一个函数中返回多个对象，除非用一个数组把他们包装起来。这就是为什么多个 JSX 标签必须要用一个父元素或者 Fragment 来包裹。</span></li></ul>
+<h2 id="添加样式"><a class="anchor" href="#添加样式" aria-hidden="true">#</a>添加样式</h2>
+<ul><li><span>使用<code>className</code>来指定CSS的class，然后可以单独在一个CSS文件中为它编写CSS规则：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">css</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-css">&lt;img className=&quot;avatar&quot; /&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">css</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-css">\* 在你的 CSS 文件中修改 \*
+
+.avatar {
+  border-radius: 50%;
+}</code></pre></div>
+<h2 id="显示数据"><a class="anchor" href="#显示数据" aria-hidden="true">#</a>显示数据</h2>
+<ul><li><span>JSX中的大括号{...}会让“你”回到JavaScript中，这样就可以从代码中嵌入变量并展示给用户。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">return (
+&lt;h1&gt;
+  {user.name}
+&lt;/h1&gt;
+);</code></pre></div><ul><li><span>你也可以把更为复杂的表达式放入 JSX 的大括号内，例如 <a href="https://javascript.info/operators#string-concatenation-with-binary" target="_blank" rel="noopener noreferrer">字符串拼接</a>：</span></li></ul></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const user={
+  name: 'Hedy Lamarr',
+  imageUrl: 'https://i.imgur.com/yXOvdOSs.jpg',
+  imageSize: 90,
+};
+
+export default function Profile() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{user.name}&lt;/h1&gt;
+      &lt;img
+        className=&quot;avatar&quot;
+        src={user.imageUrl}
+     🎉️ alt={'Photo of ' + user.name}
+        style={{
+          width: user.imageSize,
+          height: user.imageSize
+        }}
+      /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<h2 id="响应事件"><a class="anchor" href="#响应事件" aria-hidden="true">#</a>响应事件</h2>
+<ul><li><span>可以通过在组件中声明<strong>事件处理</strong>函数来响应事件。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function MyButton() {
+
+  function handleClick() {
+    alert('You clicked me!');
+  }
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      点我
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+<p>事件处理函数有如下特点:</p>
+<ul><li><span>通常在你的组件<strong>内部</strong>定义。</span></li><li><span>名称以<code>handle</code>开头，后跟事件名称。</span></li></ul>
+<p>或者可以在JSX中定义一个内联的事件处理函数：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">&lt;button onClick={function handleClick() {
+
+  alert('你点击了我！');
+
+}}&gt;</code></pre></div>
+<p>或者，直接使用更为简洁的箭头函数:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">&lt;button onClick={() =&gt; {
+
+  alert('你点击了我！');
+
+}}&gt;</code></pre></div>
+<p>🚀️ <strong>Attention</strong> 传递给事件处理函数的函数应直接传递，而非调用。</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">传递一个函数（正确）</th><th style="text-align:left">调用一个函数（错误）</th></tr></thead><tbody><tr><td style="text-align:left"><code>button onClick={handleClick}</code></td><td style="text-align:left"><code>button onClick={handleClick( )}</code></td></tr></tbody></table></div>
+<p>在第一个实例中，handleClick函数作为事件处理函数传递。这只会在用户点击按钮时调用函数。而第二个例子中，handleClick（ ）中最后的（ ）会在渲染过程中<strong>立即</strong>触发函数，即使没有用户点击。这是因为位于 <a href="https://zh-hans.react.dev/learn/javascript-in-jsx-with-curly-braces" target="_blank" rel="noopener noreferrer">JSX <code>{}</code></a> 之间的 JavaScript 会立即执行。</p>
+<h2 id="更新界面"><a class="anchor" href="#更新界面" aria-hidden="true">#</a>更新界面</h2>
+<ul><li><span>希望组件“记住”一些信息并展示出来可以在组件中添加 <strong>state</strong>。 从React引入<strong>useState</strong></span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import{ useState } from 'react';</code></pre></div></li></ul>
+<p>在组件中声明<strong>state</strong>变量:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function MyButton() {
+  //第一次会将0传递给count
+  const [count, setCount] = useState(0);
+
+  // ...</code></pre></div>
+<p>你将从 <code>useState</code> 中获得两样东西：当前的 state（<code>count</code>），以及用于更新它的函数（<code>setCount</code>）。你可以给它们起任何名字，但按照惯例会像 <code>[something, setSomething]</code> 这样为它们命名。在 React 中，通常使用 <code>onSomething</code> 命名代表事件的 props，使用 <code>handleSomething</code> 命名处理这些事件的函数。</p>
+<h2 id="使用hook"><a class="anchor" href="#使用hook" aria-hidden="true">#</a>使用Hook</h2>
+<p><em>Hook</em> 是能让你的组件使用 React 功能的特殊函数（状态是这些功能之一）。只在 React <a href="https://zh-hans.react.dev/learn/render-and-commit#step-1-trigger-a-render" target="_blank" rel="noopener noreferrer">渲染</a>时有效。</p>
+<ul><li><span>以<strong>use开头的函数</strong>被称为Hook。你也可以通过组合现有的Hook来编写属于你自己的Hook。</span></li><li><span>只能在组件（或其他Hook）的<strong>顶层</strong>调用Hook。</span></li></ul>
+<h2 id="组件间共享数据"><a class="anchor" href="#组件间共享数据" aria-hidden="true">#</a>组件间共享数据</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">mermaid</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-mermaid">graph TD
+A[MyApp]--&gt;|count++|B[MyButton]
+A[MyApp]--&gt;|count++|C[MyButton]</code></pre></div>
+<p>将 <code>MyButton</code> 的 <strong>state 上移到</strong> <code>MyApp</code> 中,使用这种方式传递的信息被称作 <strong>prop</strong>。此时 <code>MyApp</code> 组件包含了 <code>count</code> state 以及 <code>handleClick</code> 事件处理函数，并将它们作为 <strong>prop 传递给</strong> 了每个按钮。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">export default function MyApp() {
+
+const [count, setCount] = useState(0);
+
+function handleClick() {
+  setCount(count + 1);
+}
+
+return (
+  &lt;div&gt;
+    &lt;h1&gt;共同更新的计数器&lt;/h1&gt;
+    &lt;MyButton count={count} onClick={handleClick} /&gt;
+    &lt;MyButton count={count} onClick={handleClick} /&gt;
+  &lt;/div&gt;
+);
+}</code></pre></div>
+<h2 id="教程井字棋游戏"><a class="anchor" href="#教程井字棋游戏" aria-hidden="true">#</a>教程:井字棋游戏</h2>
+<ul><li><span>JavaSript的<code>export</code>关键字可以让该函数可以在此文件之外访问。</span></li><li><span><code>function Square({ value })</code> 表示可以向 Square 组件传递一个名为 <code>value</code> 的 props。现在你如果想要显示对应的 <code>value</code> 而不是 <code>1</code>，可以试一下像下面这样：</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function Square({ value }) {
+return &lt;button className=&quot;square&quot;&gt;{value}&lt;/button&gt;;
+}</code></pre></div></li><li><span>JavaScript 支持 <a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Closures" target="_blank" rel="noopener noreferrer">闭包</a>，这意味着内部函数（例如 <code>handleClick</code>）可以访问外部函数（例如 <code>Board</code>）中定义的变量和函数。</span></li><li><span><code>handleClick(0)</code> 调用将成为渲染 Board 组件的一部分。因为 <code>handleClick(0)</code> 通过调用 <code>setSquares</code> 改变了棋盘组件的 state，所以你的整个棋盘组件将再次重新渲染。但这再次运行了 <code>handleClick(0)</code>，导致无限循环： 为什么这个问题没有早点发生？</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">&lt;Square value={squares[0]} onSquareClick={handleClick(0)} /&gt;</code></pre></div></li></ul>
+<p>当你传递 <code>onSquareClick={handleClick}</code> 时，你将 <code>handleClick</code> 函数作为 props 向下传递。你不是在调用它！但是现在你立即调用了该函数——注意 <code>handleClick(0)</code> 中的括号——这就是它运行得太早的原因。你不想在用户点击之前调用 <code>handleClick</code>！</p>
+<p>你可以通过创建调用 <code>handleClick(0)</code> 的函数（如 <code>handleFirstSquareClick</code>）、调用 <code>handleClick(1)</code> 的函数（如 <code>handleSecondSquareClick</code>）等来修复。你可以将这些函数作为 <code>onSquareClick={handleFirstSquareClick}</code> 之类的 props 传递（而不是调用）。这将解决无限循环的问题。</p>
+<ul><li><span><strong>为什么不变性很重要？</strong> 不变性使复杂的功能更容易实现。撤消和重做某些操作的能力是应用程序的常见要求。避免数据直接突变可以让你保持以前版本的数据完好无损，并在以后重用它们。<em>默认情况下</em>，当父组件的 state 发生变化时，所有子组件都会自动重新渲染。<em>这甚至包括未受变化影响的子组件。</em></span></li><li><span>key不需要是全局唯一的；只需要在组件及其同级组件是唯一的即可。</span></li></ul>
+<h2 id="react哲学"><a class="anchor" href="#react哲学" aria-hidden="true">#</a>React哲学</h2>
+<ul><li><span>Props 是从父组件向子组件传递数据的一种方式。</span><ul><li><span>不要在静态版本中使用 state 进行构建。state 只是为交互提供的保留功能，即数据会随着时间变化。</span></li><li><span>在简单的例子中，自上而下构建通常更简单；而在大型项目中，自下而上构建更简单。</span></li><li><span>props vs state <a href="https://react.docschina.org/learn/passing-props-to-a-component" target="_blank" rel="noopener noreferrer"><strong>props</strong> 像是你传递的参数</a> 至函数。它们使父组件可以传递数据给子组件，定制它们的展示。举个例子，<code>Form</code> 可以传递 <code>color</code> prop 至 <code>Button</code>。 <a href="https://react.docschina.org/learn/state-a-components-memory" target="_blank" rel="noopener noreferrer"><strong>state</strong> 像是组件的内存</a>。它使组件可以对一些信息保持追踪，并根据交互来改变。举个例子，<code>Button</code> 可以保持对 <code>isHovered</code> state 的追踪。 props 和 state 是不同的，但它们可以共同工作。父组件将经常在 state 中放置一些信息（以便它可以改变），并且作为子组件的属性 <strong>向下</strong> 传递至它的子组件。如果第一次了解这其中的差别感到迷惑，也没关系。通过大量练习即可牢牢记住！</span></li></ul></li></ul>
+<h2 id="在react组件中使用typescript"><a class="anchor" href="#在react组件中使用typescript" aria-hidden="true">#</a>在React组件中使用TypeScript</h2>
+<ul><li><span>每个包含 JSX 的文件都必须使用 <code>.tsx</code> 文件扩展名。这是一个 TypeScript 特定的扩展，告诉 TypeScript 该文件包含 JSX。</span></li></ul>
+<h3 id="hooks实例"><a class="anchor" href="#hooks实例" aria-hidden="true">#</a>Hooks实例</h3>
+<h3 id="usestate"><a class="anchor" href="#usestate" aria-hidden="true">#</a><code>useState</code></h3>
+<p><a href="https://react.docschina.org/reference/react/useState" target="_blank" rel="noopener noreferrer"><code>useState</code> Hook</a> 会重用作为初始 state 传入的值以确定值的类型。例如：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const [enabled, setEnabled] = useState(false);</code></pre></div>
+<p>这将为 <code>enabled</code> 分配 <code>boolean</code> 类型，而 <code>setEnabled</code> 将是一个接受 <code>boolean</code> 参数的函数，或者返回 <code>boolean</code> 的函数。如果你想为 state 显式提供一个类型，你可以通过为 <code>useState</code> 调用提供一个类型参数来实现：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// 显式设置类型为 &quot;boolean&quot;
+
+const [enabled, setEnabled] = useState&lt;boolean&gt;(false);</code></pre></div>
+<h3 id="usereducer"><a class="anchor" href="#usereducer" aria-hidden="true">#</a><code>useReducer</code></h3>
+<p>它接受一个 reducer 函数和一个初始 state 作为参数，并将从初始 state 推断出 reducer 函数的类型。你可以选择性地为 <code>useReducer</code> 提供类型参数以为 state 提供类型。但是更好的做法仍然是在初始 state 上添加类型：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import {useReducer} from 'react';
+
+interface State {
+   count: number
+};
+
+type CounterAction =
+  | { type: &quot;reset&quot; }
+  | { type: &quot;setCount&quot;; value: State[&quot;count&quot;] }
+
+const initialState: State = { count: 0 };
+
+function stateReducer(state: State, action: CounterAction): State {
+  switch (action.type) {
+    case &quot;reset&quot;:
+      return initialState;
+    case &quot;setCount&quot;:
+      return { ...state, count: action.value };
+    default:
+      throw new Error(&quot;Unknown action&quot;);
+  }
+}</code></pre></div>
+<h3 id="样式属性"><a class="anchor" href="#样式属性" aria-hidden="true">#</a>样式属性</h3>
+<p>当在 React 中使用内联样式时，你可以使用 <code>React.CSSProperties</code> 来描述传递给 <code>style</code> 属性的对象。这个类型是所有可能的 CSS 属性的并集，它能确保你传递给 <code>style</code> 属性的是有效的 CSS 属性，并且你能在编辑器中获得样式编码提示。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">interface MyComponentProps {
+  style: React.CSSProperties;
+}</code></pre></div>
+<h2 id="react-compiler"><a class="anchor" href="#react-compiler" aria-hidden="true">#</a>React Compiler</h2>
+<p>React Compiler 是一个新编译器。它是一个仅在构建时使用的工具，可以自动优化你的 React 应用程序。它可以与纯 JavaScript 一起使用，并且了解 <a href="https://react.docschina.org/reference/rules" target="_blank" rel="noopener noreferrer">React 规则</a>，因此你无需重写任何代码即可使用它。编译器利用其对 JavaScript 和 React 规则的了解，自动对组件和钩子中的值或值组进行记忆化。如果它检测到规则的破坏，它将自动跳过那些组件或钩子，并继续安全地编译其他代码。</p>
+<p>React Compiler 会自动应用等效的手动记忆，确保只有应用的相关部分在状态发生变化时重新渲染，这有时被称为“细粒度反应”。</p>
+<ul><li><span>React Compiler 只记住 React 组件和钩子，而不是每个函数</span></li><li><span>React Compiler 的记忆不会在多个组件或钩子之间共享</span></li></ul>
+<h2 id="渐进式采用的方法"><a class="anchor" href="#渐进式采用的方法" aria-hidden="true">#</a>渐进式采用的方法</h2>
+<p>有三种主要方法可以逐步采用React编译器：</p>
+<ol><li><span><strong>覆盖Babel</strong> - 将编译器应用于特定目录</span></li><li><span><strong>通过“use memo”选择加入</strong> - 仅编译明确选择加入的组件</span></li><li><span><strong>运行时控制</strong> - 通过功能标志控制编译</span><ul><li><span>基于目录的采用与Babel覆盖 Babel 的 <code>overrides</code> 选项允许你将不同的插件应用于代码库的不同部分。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// babel.config.js
+module.exports = {
+plugins: [
+// Global plugins that apply to all files
+],
+overrides: [
+{
+test: './src/modern/**/*.{js,jsx,ts,tsx}',
+plugins: [
+'babel-plugin-react-compiler'
+]
+}
+]
+};</code></pre></div></li></ul></li><li><span>使用“use memo”的选择加入模式 如需最大程度的控制，你可以使用 <code>compilationMode: 'annotation'</code>，仅编译那些通过 <code>&quot;use memo&quot;</code> 指令显式选择加入的组件和 Hook。 在要编译的函数开头添加 <code>&quot;use memo&quot;</code>：</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function TodoList({ todos }) {
+&quot;use memo&quot;; // 这个组件在编译里的选项
+const sortedTodos = todos.slice().sort();
+...
+}</code></pre></div></li></ol>
+<p>使用 <code>compilationMode: 'annotation'</code> 时，你必须：</p>
+<ul><li><span>在每个需要优化的组件中添加 <code>&quot;use memo&quot;</code></span></li><li><span>在每个自定义 Hook 中添加 <code>&quot;use memo&quot;</code></span></li><li><span>记得在新组件中也添加它</span></li></ul>
+<h2 id="运行时控制"><a class="anchor" href="#运行时控制" aria-hidden="true">#</a>运行时控制</h2>
+<p><code>gating</code>选项使你能够在运行时使用功能标志控制编译。</p>
+<h2 id="运行时控制工作原理"><a class="anchor" href="#运行时控制工作原理" aria-hidden="true">#</a>运行时控制工作原理</h2>
+<p>编译器会在优化后的代码周围添加运行时检查。如果开关(上面设置的gating选项)返回true，则运行优化版本；否则运行原始代码。</p>
+<h2 id="组件的导入与导出"><a class="anchor" href="#组件的导入与导出" aria-hidden="true">#</a>组件的导入与导出</h2>
+<ul><li><span>默认导出和具名导出 <strong>一个文件里有且仅有一个默认导出，但是可以有任意多个具名导出。</strong></span></li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">语法</th><th style="text-align:left">导出语句</th><th style="text-align:left">导入语句</th></tr></thead><tbody><tr><td style="text-align:left">默认</td><td style="text-align:left"><code>export default function Button() {}</code></td><td style="text-align:left"><code>import Button from './Button.js';</code></td></tr><tr><td style="text-align:left">具名</td><td style="text-align:left"><code>export function Button() {}</code></td><td style="text-align:left"><code>import { Button } from './Button.js';</code></td></tr></tbody></table></div>
+<p>当使用默认导入时，你可以在 <code>import</code> 语句后面进行任意命名。比如 <code>import Banana from './Button.js'</code>。相反，对于具名导入，导入和导出的名字必须一致。这也是称其为 <strong>具名</strong> 导入的原因！</p>
+<h2 id="将props传递给组件"><a class="anchor" href="#将props传递给组件" aria-hidden="true">#</a>将Props传递给组件</h2>
+<p>React 组件函数接受一个参数，一个 <code>props</code> 对象：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function Avatar(props) {
+  let person = props.person;
+  let size = props.size;
+  // ...
+}</code></pre></div>
+<p>上述从函数参数中读取属性的方式与下面“解构”的方式等价:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function Avatar({ person, size }) {
+
+  // ...
+
+}</code></pre></div>
+<h2 id="选择性地返回null"><a class="anchor" href="#选择性地返回null" aria-hidden="true">#</a>选择性地返回null</h2>
+<p>在一些情况下，你不想有任何东西进行渲染。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">if (isPacked) {
+  return null;
+}
+return &lt;li className=&quot;item&quot;&gt;{name}&lt;/li&gt;;</code></pre></div>
+<p>在这种情况下，你可以直接返回null。</p>
+<h2 id="与运算符"><a class="anchor" href="#与运算符" aria-hidden="true">#</a>与运算符（&amp;&amp;）</h2>
+<p>在 React 组件里，通常用在当条件成立时，你想渲染一些 JSX，<strong>或者不做任何渲染</strong>。使用 <code>&amp;&amp;</code>，你也可以实现仅当 <code>isPacked</code> 为 <code>true</code> 时，渲染勾选符号。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">return (
+  &lt;li className=&quot;item&quot;&gt;
+    {name} {isPacked &amp;&amp; '✅'}
+  &lt;/li&gt;
+);</code></pre></div>
+<p>当 <a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND" target="_blank" rel="noopener noreferrer">JavaScript &amp;&amp; 表达式</a> 的左侧（我们的条件）为 <code>true</code> 时，它则返回其右侧的值（在我们的例子里是勾选符号）。 🚀️ <strong>Attention</strong> 切勿将数字放在&amp;&amp;左侧。因为JavaScript会自动将左侧的值转换成布尔类型以判断条件成立与否。当左侧是0，整个表达式将变成左侧的值（0），React此时则会渲染0。</p>
+<h2 id="渲染列表"><a class="anchor" href="#渲染列表" aria-hidden="true">#</a>渲染列表</h2>
+<ul><li><span>对数组项进行过滤：<strong>filter( )</strong> 🚀️<strong>Attention</strong> 箭头函数会隐式地返回位于=&gt;之后地表达式。但是，如果=&gt;后面跟了一对花括号{}，那么你必须使用return来指定返回值！ 直接放在map( )方法里的JSX元素一般都要指定key值。用作 key 的值应该在数据中提前就准备好，而不是在运行时才随手生成。</span></li><li><span>为每个列表项显示多个DOM节点： Fragment 语法的简写形式 <code>&lt;&gt; &lt;/&gt;</code> 无法接受 key 值，所以你只能要么把生成的节点用一个 <code>&lt;div&gt;</code> 标签包裹起来，要么使用长一点但更明确的 <code>&lt;Fragment&gt;</code> 写法：</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import { Fragment } from 'react';
+//...
+const listItems = people.map(person =&gt;
+
+&lt;Fragment key={person.id}&gt;
+
+  &lt;h1&gt;{person.name}&lt;/h1&gt;
+
+  &lt;p&gt;{person.bio}&lt;/p&gt;
+
+&lt;/Fragment&gt;
+);</code></pre></div></li></ul>
+<p>这里的 Fragment 标签本身并不会出现在 DOM 上，这串代码最终会转换成 <code>&lt;h1&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;h1&gt;</code>、<code>&lt;p&gt;</code>…… 的列表。</p>
+<h2 id="纯函数组件作为公式"><a class="anchor" href="#纯函数组件作为公式" aria-hidden="true">#</a>纯函数:组件作为公式</h2>
+<p><a href="https://wikipedia.org/wiki/Pure_function" target="_blank" rel="noopener noreferrer">纯函数</a> 通常具有如下特征：</p>
+<ul><li><span><strong>只负责自己的任务</strong>。它不会更改在该函数调用前就已存在的对象或变量。</span></li><li><span><strong>输入相同，则输出相同</strong>。给定相同的输入，纯函数应总是返回相同的结果。 <strong>React 假设你编写的所有组件都是纯函数</strong>。若组件改变了 <strong>预先存在的</strong> 变量的值，我们将这种现象称为 <strong>突变（mutation）</strong> 。</span><ul><li><span>在 React 中，<strong>副作用通常属于 <a href="https://zh-hans.react.dev/learn/responding-to-events" target="_blank" rel="noopener noreferrer">事件处理程序</a></strong>。事件处理程序是 React 在你执行某些操作（如单击按钮）时运行的函数。即使事件处理程序是在你的组件 <strong>内部</strong> 定义的，它们也不会在渲染期间运行！ <strong>因此事件处理程序无需是纯函数</strong>。</span></li><li><span>记住数组上的哪些操作会修改原始数组、哪些不会，这非常有帮助。例如，<code>push</code>、<code>pop</code>、<code>reverse</code> 和 <code>sort</code> 会改变原始数组，但 <code>slice</code>、<code>filter</code> 和 <code>map</code> 则会创建一个新数组。</span></li></ul></li></ul>
+<h2 id="渲染树"><a class="anchor" href="#渲染树" aria-hidden="true">#</a>渲染树</h2>
+<p>React创建的UI树是由渲染过的组件构成的，被称为渲染树。这颗树由节点组成，每个节点代表一个组件。在React渲染树中，根节点是应用程序的<a href="https://zh-hans.react.dev/learn/importing-and-exporting-components#the-root-component-file" target="_blank" rel="noopener noreferrer">根组件</a>，它是React渲染的第一个组件。树中的每个箭头从父组件指向子组件。</p>
+<ul><li><span>在条件渲染中，父组件可以根据传递的数据渲染不同的子组件。</span></li><li><span>顶级组件是离根组件最近的组件，它们影响其下所有组件的渲染性能，通常包含最多复杂性。</span></li></ul>
+<h2 id="依赖树"><a class="anchor" href="#依赖树" aria-hidden="true">#</a>依赖树</h2>
+<p>依赖树表示React应用程序中的模块依赖关系。有助于调试大型捆绑包带来的渲染速度过慢的问题，以及发现哪些捆绑代码可以被优化。</p>
+<h2 id="添加交互"><a class="anchor" href="#添加交互" aria-hidden="true">#</a>添加交互</h2>
+<h3 id="更新state中的对象"><a class="anchor" href="#更新state中的对象" aria-hidden="true">#</a>更新state中的对象</h3>
+<p>不应该直接改变你在React状态中持有的对象和数组。当你想更新一个对象和数组时，你需要创建一个新的对象（或者复制现有的对象），然后用这个副本来更新状态。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function handleNameChange(e) {
+    setPerson({
+      ...person,
+      name: e.target.value
+    });
+  }</code></pre></div>
+<h3 id="命名事件处理函数prop"><a class="anchor" href="#命名事件处理函数prop" aria-hidden="true">#</a>命名事件处理函数prop</h3>
+<p>内置组件(&lt;button&gt;和&lt;div&gt;)仅支持浏览器事件名称，例如onClick。 🚀️ <strong>Attention</strong> 在React中所有事件都会传播，除了onScroll，它仅适用于你附加到的JSX标签。</p>
+<h3 id="阻止传播"><a class="anchor" href="#阻止传播" aria-hidden="true">#</a>阻止传播</h3>
+<p>如果你想阻止一个事件到达父组件，你需要像下面 <code>Button</code> 组件那样调用 <code>e.stopPropagation()</code> ：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">&lt;button onClick={e =&gt; {
+      e.stopPropagation();
+      onClick();
+    }}&gt;</code></pre></div>
+<h3 id="阻止默认行为"><a class="anchor" href="#阻止默认行为" aria-hidden="true">#</a>阻止默认行为</h3>
+<p>某些浏览器事件具有与事件相关联的默认行为。例如，点击&lt;form&gt;表单内部的按钮会触发表单提交事件，默认情况下将重新加载整个页面。调用事件对象中的<code>e.preventDefault（）</code>来阻止。</p>
+<ul><li><span><a href="https://developer.mozilla.org/docs/Web/API/Event/stopPropagation" target="_blank" rel="noopener noreferrer"><code>e.stopPropagation()</code></a> 阻止触发绑定在外层标签上的事件处理函数。</span></li><li><span><a href="https://developer.mozilla.org/docs/Web/API/Event/preventDefault" target="_blank" rel="noopener noreferrer"><code>e.preventDefault()</code></a> 阻止少数事件的默认浏览器行为。</span></li></ul>
+<h3 id="state组件的记忆"><a class="anchor" href="#state组件的记忆" aria-hidden="true">#</a>State:组件的记忆</h3>
+<p>要使用新数据更新组件，需要做两件事:</p>
+<ol><li><span>保留渲染之间的数据。</span></li><li><span>触发React使用新数据渲染组件（重新渲染）。</span></li></ol>
+<h2 id="渲染和提交"><a class="anchor" href="#渲染和提交" aria-hidden="true">#</a>渲染和提交</h2>
+<p>有两种原因会导致组件的渲染：</p>
+<ol><li><span>组件的<strong>初次渲染</strong>。初次渲染时，React会调用根组件。</span></li><li><span>组件（或其祖先之一）的<strong>状态发生了改变。</strong></span></li></ol>
+<p>React仅在渲染之间存在差异时才会更改DOM节点。 如果渲染结果与上次一样，那么 React 将不会修改 DOM。在渲染完成并且更新DOM之后，浏览器就会重新绘制屏幕。这个过程被称为“浏览器渲染”。</p>
+<h3 id="渲染会及时生成一张快照"><a class="anchor" href="#渲染会及时生成一张快照" aria-hidden="true">#</a>渲染会及时生成一张快照</h3>
+<p>你的组件会在其 JSX 中返回一张包含一整套新的 props 和事件处理函数的 UI 快照 ，其中所有的值都是 <strong>根据那一次渲染中 state 的值</strong> 被计算出来的！</p>
+<h2 id="更新state中的对象-2"><a class="anchor" href="#更新state中的对象-2" aria-hidden="true">#</a>更新state中的对象</h2>
+<h3 id="mutation"><a class="anchor" href="#mutation" aria-hidden="true">#</a>Mutation</h3>
+<p>在 JavaScript 中，无法对内置的原始值，如数字、字符串和布尔值，进行任何更改。 现在考虑 state 中存放对象的情况：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const [position, setPosition] = useState({ x: 0, y: 0 });</code></pre></div>
+<p>从技术上来讲，可以改变对象自身的内容。<strong>当你这样做时，就制造了一个 mutation</strong>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">position.x = 5;</code></pre></div>
+<p>虽然严格来说 React state 中存放的对象是可变的，但你应该像处理数字、布尔值、字符串一样<strong>将它们视为不可变</strong>的。换句话说，你应该 <strong>把所有存放在 state 中的 JavaScript 对象都视为只读的</strong>。因此你应该替换它们的值，而不是对它们进行修改。</p>
+<h3 id="使用展开语法复制对象"><a class="anchor" href="#使用展开语法复制对象" aria-hidden="true">#</a>使用展开语法复制对象</h3>
+<p>🚀️ <strong>Attention</strong> <code>...</code>展开语法本质是”浅拷贝“——它只会复制一层。</p>
+<h3 id="使用immer更新逻辑"><a class="anchor" href="#使用immer更新逻辑" aria-hidden="true">#</a>使用Immer更新逻辑</h3>
+<p><a href="https://github.com/immerjs/use-immer" target="_blank" rel="noopener noreferrer">Immer</a> 是一个非常流行的库，它可以让你使用简便但可以直接修改的语法编写代码，并会帮你处理好复制的过程。通过使用 Immer，你写出的代码看起来就像是你“打破了规则”而直接修改了对象：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">updatePerson(draft =&gt; {
+  draft.artwork.city = 'Lagos';
+});</code></pre></div>
+<p>尝试使用Immer时用<code>import { useImmer } from 'use-immer'</code> 替换掉 <code>import { useState } from 'react'</code>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const [person, updatePerson] = useImmer({
+    name: 'Niki de Saint Phalle',
+    artwork: {
+      title: 'Blue Nana',
+      city: 'Hamburg',
+      image: 'https://react.dev/images/docs/scientists/Sd1AgUOm.jpg',
+    }
+  });</code></pre></div>
+<p>你可以随意在一个组件中同时使用 <code>useState</code> 和 <code>useImmer</code>。Immer 会是一个不错的选择，尤其是当你的 state 中有嵌套，并且复制对象会带来重复的代码时。</p>
+<p>👀️ <strong>为什么在React中不推荐直接修改state？</strong></p>
+<ul><li><span>便于调试。如果你使用 <code>console.log</code> 并且不直接修改 state，你之前日志中的 state 的值就不会被新的 state 变化所影响。这样你就可以清楚地看到两次渲染之间 state 的值发生了什么变化。</span></li><li><span>优化策略。React 常见的 <a href="https://zh-hans.react.dev/reference/react/memo" target="_blank" rel="noopener noreferrer">优化策略</a> 依赖于如果之前的 props 或者 state 的值和下一次相同就跳过渲染。如果你从未直接修改 state ，那么你就可以很快看到 state 是否发生了变化。</span></li><li><span>有助于需求变更。有些应用功能在不出现任何修改的情况下会更容易实现，比如实现撤销/恢复、展示修改历史，或是允许用户把表单重置成某个之前的值。这是因为你可以把 state 之前的拷贝保存到内存中，并适时对其进行再次使用。</span></li></ul>
+<h2 id="更新state中的数组"><a class="anchor" href="#更新state中的数组" aria-hidden="true">#</a>更新state中的数组</h2>
+<p>要替换一个元素，请使用 <code>map</code> 创建一个新数组。在你的 <code>map</code> 回调里，<strong>第二个参数是元素的索引</strong>。</p>
+<ul><li><span><strong>即使你拷贝了数组，你还是不能直接修改其内部的元素</strong>。这是因为数组的拷贝是浅拷贝——新的数组中依然保留了与原始数组相同的元素。因此，如果你修改了拷贝数组内部的某个对象，其实你正在直接修改当前的 state。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const nextList = [...list];
+nextList[0].seen = true; // 问题：直接修改了 list[0] 的值
+setList(nextList);</code></pre></div></li></ul>
+<p>虽然 <code>nextList</code> 和 <code>list</code> 是两个不同的数组，<strong><code>nextList[0]</code> 和 <code>list[0]</code> 却指向了同一个对象</strong>。</p>
+<h2 id="状态管理"><a class="anchor" href="#状态管理" aria-hidden="true">#</a>状态管理</h2>
+<h3 id="对state进行保留和重置"><a class="anchor" href="#对state进行保留和重置" aria-hidden="true">#</a>对state进行保留和重置</h3>
+<p><strong>只要一个组件还被渲染在UI树的相同位置，React就会保留它的state。</strong> 否则，React就会丢掉它的state。</p>
+<p>🚀️ <strong>Attention</strong> <strong>对React来说重要的是组件在UI树中的位置，而不是在JSX中的位置.</strong></p>
+<h3 id="相同位置的不同组件会使state重置"><a class="anchor" href="#相同位置的不同组件会使state重置" aria-hidden="true">#</a>相同位置的不同组件会使state重置</h3>
+<p>当你切换新组件时，React将旧组件从UI树中移除并销毁它的状态。并且，<strong>当你在相同位置渲染不同的组件时，组件的整个子树都会被重置。</strong></p>
+<ul><li><span><strong>在 JSX 表达式中</strong>：<code>null</code>/<code>false</code> 占据了一个位置，确保了后续组件的“下标”或“顺序”在比对时能够对齐。</span></li><li><span>当key更改时，React将从头开始重新创建组件的DOM节点。</span></li></ul>
+<h2 id="迁移状态逻辑至reducer中"><a class="anchor" href="#迁移状态逻辑至reducer中" aria-hidden="true">#</a>迁移状态逻辑至Reducer中</h2>
+<p>Reducer 是处理状态的另一种方式。你可以通过三个步骤将 <code>useState</code> 迁移到 <code>useReducer</code>：</p>
+<ol><li><span>将设置状态的逻辑 <strong>修改</strong> 成 dispatch 的一个 action；</span></li><li><span><strong>编写</strong> 一个 reducer 函数；它接受两个参数，分别为当前 state 和 action 对象，并且返回的是更新后的 state： React会将状态设置为你从reducer返回的状态。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function yourReducer(state, action) {
+// 给 React 返回更新后的状态
+}</code></pre></div></li><li><span>在你的组件中 <strong>使用</strong> reducer。 <code>useReducer</code> 钩子接受 2 个参数：</span><ul><li><span>一个 reducer 函数</span></li><li><span>一个初始的 state 编写 <code>reducer</code> 时最好牢记以下两点：</span></li></ul></li></ol>
+<p><strong>reducer 必须是纯粹的。</strong> 这一点和 <a href="https://zh-hans.react.dev/learn/queueing-a-series-of-state-updates" target="_blank" rel="noopener noreferrer">状态更新函数</a> 是相似的，<code>reducer</code> 是在渲染时运行的！它们不应该包含异步请求、定时器或者任何副作用（对组件外部有影响的操作）。 <strong>每个 action 都描述了一个单一的用户交互，即使它会引发数据的多个变化。</strong></p>
+<h3 id="使用immer简化reducer"><a class="anchor" href="#使用immer简化reducer" aria-hidden="true">#</a>使用Immer简化reducer</h3>
+<p><a href="https://github.com/immerjs/use-immer#useimmerreducer" target="_blank" rel="noopener noreferrer"><code>useImmerReducer</code></a> 让你可以通过 <code>push</code> 或 <code>arr[i] =</code> 来修改 state 。</p>
+<h3 id="使用context深层传递参数"><a class="anchor" href="#使用context深层传递参数" aria-hidden="true">#</a>使用Context深层传递参数</h3>
+<p><strong>Context 让你可以编写“适应周围环境”的组件，并且根据 在哪 （或者说 在哪个 context 中）来渲染它们不同的样子。</strong></p>
+<p>🚀️<strong>Context的使用场景</strong></p>
+<ul><li><span><strong>主题：</strong> 如果你的应用允许用户更改其外观（例如暗夜模式），你可以在应用顶层放一个 context provider，并在需要调整其外观的组件中使用该 context。</span></li><li><span><strong>当前账户：</strong> 许多组件可能需要知道当前登录的用户信息。将它放到 context 中可以方便地在树中的任何位置读取它。某些应用还允许你同时操作多个账户（例如，以不同用户的身份发表评论）。在这些情况下，将 UI 的一部分包裹到具有不同账户数据的 provider 中会很方便。</span></li><li><span><strong>路由：</strong> 大多数路由解决方案在其内部使用 context 来保存当前路由。这就是每个链接“知道”它是否处于活动状态的方式。</span></li><li><span><strong>状态管理：</strong> 随着你的应用的增长，最终在靠近应用顶部的位置可能会有很多 state。许多遥远的下层组件可能想要修改它们。通常 <a href="https://zh-hans.react.dev/learn/scaling-up-with-reducer-and-context" target="_blank" rel="noopener noreferrer">将 reducer 与 context 搭配使用</a>来管理复杂的状态并将其传递给深层的组件来避免过多的麻烦。</span></li></ul>
+<h3 id="使用reducer和context拓展应用"><a class="anchor" href="#使用reducer和context拓展应用" aria-hidden="true">#</a>使用Reducer和Context拓展应用</h3>
+<ol><li><span><strong>创建</strong> context。</span></li><li><span>将 state 和 dispatch <strong>放入</strong> context。</span></li><li><span>在组件树的任何地方 <strong>使用</strong> context。</span></li></ol>
+<h2 id="脱围机制"><a class="anchor" href="#脱围机制" aria-hidden="true">#</a>脱围机制</h2>
+<h3 id="使用ref值"><a class="anchor" href="#使用ref值" aria-hidden="true">#</a>使用ref值</h3>
+<p>当你希望组件“记住”某些信息但又不想触发新的渲染时，可以使用<strong>ref</strong>。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const ref = useRef(0);</code></pre></div>
+<p>useRef返回一个这样的对象:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">{
+   current:0  //你向useRef传入的值
+}</code></pre></div>
+<p>你可以用<code>ref.current</code>属性访问该ref的当前值。这个值是有意被设置为可变的。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function handleClick() {
+    ref.current = ref.current + 1;
+    alert('你点击了 ' + ref.current + ' 次！');
+  }</code></pre></div>
+<p>像 <a href="https://zh-hans.react.dev/learn/state-a-components-memory" target="_blank" rel="noopener noreferrer">state</a> 一样，你可以让它指向任何东西：字符串、对象，甚至是函数。<strong>与 state 不同的是，ref 是一个普通的 JavaScript 对象，具有可以被读取和修改的 <code>current</code> 属性。</strong></p>
+<p>请注意，<strong>组件不会在每次递增时重新渲染。</strong> 与 state 一样，React 会在每次重新渲染之间保留 ref。但是，设置 state 会重新渲染组件，更改 ref 不会！</p>
+<h3 id="何时使用ref"><a class="anchor" href="#何时使用ref" aria-hidden="true">#</a>何时使用ref</h3>
+<ul><li><span>当你的组件需要“跳出&quot;React并与外部API通信时（不会影响组件外观的浏览器API），你会用到ref。</span><ol><li><span>存储timeout ID.</span></li><li><span>存储和操作DOM元素。</span></li><li><span>存储不需要被用来计算JSX的其他对象。</span></li></ol></li></ul>
+<h3 id="使用ref操作dom"><a class="anchor" href="#使用ref操作dom" aria-hidden="true">#</a>使用ref操作DOM</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">HTML</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-HTML">&lt;div ref={myRef}&gt;</code></pre></div>
+<p><code>useRef</code> Hook 返回一个对象，该对象有一个名为 <code>current</code> 的属性。最初，<code>myRef.current</code> 是 <code>null</code>。当 React 为这个 <code>&lt;div&gt;</code> 创建一个 DOM 节点时，React 会把对该节点的引用放入 <code>myRef.current</code>。然后，你可以从 <a href="https://zh-hans.react.dev/learn/responding-to-events" target="_blank" rel="noopener noreferrer">事件处理器</a> 访问此 DOM 节点，并使用在其上定义的内置<a href="https://developer.mozilla.org/docs/Web/API/Element" target="_blank" rel="noopener noreferrer">浏览器 API</a>。</p>
+<h3 id="使用effect进行同步"><a class="anchor" href="#使用effect进行同步" aria-hidden="true">#</a>使用Effect进行同步</h3>
+<p>Effect允许你在渲染结束后执行一些代码，以便将组件与React外部的某个系统相同步。 <strong>Effect允许你指定由渲染自身引起的副作用。（而不是特定事件引起的）</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function MyComponent() {
+
+  useEffect(() =&gt; {
+
+    // 每次渲染后都会执行此处的代码
+
+  });
+
+  return &lt;div /&gt;;
+
+}</code></pre></div>
+<p>每当组件渲染时，React会先更新页面，然后再运行<code>useEffect</code>中的代码。换句话说，<strong>useEffect</strong>会”延迟“一段代码的运行，直到渲染结果反映在页面上。</p>
+<h3 id="跳过不必要地重新运行effect"><a class="anchor" href="#跳过不必要地重新运行effect" aria-hidden="true">#</a>跳过不必要地重新运行Effect</h3>
+<p>通过在调用<code>useEffect</code>时指定一个<strong>依赖数组</strong>作为第二个参数，你可以让React跳过不必要地重新运行Effect。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">useEffect(() =&gt; {
+ if(isPlaying){
+     //...
+}else{
+    //...
+}
+    // ...
+
+  }, [isPlaying]);  //显示声明Effect内部代码依赖于`isPlaying` prop来决定该做什么</code></pre></div>
+<p>指定 <code>[isPlaying]</code> 作为依赖数组会告诉 React：如果 <code>isPlaying</code> 与上次渲染时相同，就跳过重新运行 Effect。这样一来，输入框的输入不会触发 Effect 重新运行，只有按下播放/暂停按钮会触发。</p>
+<p>🚀️<strong>Attention</strong> 没有依赖数组和使用空数组 <code>[]</code> 作为依赖数组，行为是不同的：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">useEffect(() =&gt; {
+
+  // 这里的代码会在每次渲染后运行
+
+});</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">useEffect(() =&gt; {
+
+  // 这里的代码只会在组件挂载（首次出现）时运行
+
+}, []);</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">useEffect(() =&gt; {
+
+  // 这里的代码不但会在组件挂载时运行，而且当 a 或 b 的值自上次渲染后发生变化后也会运行
+
+}, [a, b]);</code></pre></div>
+<h2 id="将事件从effect中分开"><a class="anchor" href="#将事件从effect中分开" aria-hidden="true">#</a>将事件从Effect中分开</h2>
+<p>即使它在 Effect 内部（这是响应式的），你也不想让这行代码变成响应式。你需要一个将这个非响应式逻辑和周围响应式 Effect 隔离开来的方法。</p>
+<ul><li><span>使用 <a href="https://zh-hans.react.dev/reference/react/useEffectEvent" target="_blank" rel="noopener noreferrer"><code>useEffectEvent</code></a> 这个特殊的 Hook 从 Effect 中提取非响应式逻辑。</span></li></ul>
+<p>你可以将 Effect Event 看成和事件处理函数相似的东西。主要区别是事件处理函数只在响应用户交互的时候运行，而 Effect Event 是你在 Effect 中触发的。Effect Event 让你在 Effect 响应性和不应是响应式的代码间“打破链条”。</p>
+<h3 id="effect-event的局限性"><a class="anchor" href="#effect-event的局限性" aria-hidden="true">#</a>Effect Event的局限性</h3>
+<ul><li><span><strong>只在Effect内部调用它们。</strong></span></li><li><span><strong>永远不要把它们传给其他组件或者Hook。</strong> 取而代之的是，永远直接在使用它们的Effect旁边声明Effect Event。</span></li><li><span><strong>在 JavaScript 中，每个新创建的对象和函数都被认为与其他所有对象和函数不同。即使他们的值相同也没关系。</strong></span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">//第一次渲染
+const options1 = { serverUrl: 'https://localhost:1234', roomId: '音乐' };
+
+//下一次渲染
+const options2 = { serverUrl: 'https://localhost:1234', roomId: '音乐' };
+
+//这是两个不同的对象
+console.log(Object.is(options1, options2)); // false</code></pre></div></li><li><span>如果对象依赖于一些可能因重新渲染而改变的响应式值，例如 <code>roomId</code> props，那么你不能将它放置于组件 <strong>外部</strong>。你可以在 Effect <strong>内部</strong> 创建它。由于 <code>roomId</code> 不是对象或函数，你可以确定它不会 <strong>无意间</strong> 变不同。在 JavaScript 中，数字和字符串根据它们的内容进行比较。</span></li><li><span>你可以编写自己的函数来组织 Effect 中的逻辑。只要将这些函数声明在 Effect <strong>内部</strong>，它们就不是响应式值，因此它们也不是 Effect 的依赖。</span></li></ul>
+<h2 id="使用自定义hook复用逻辑"><a class="anchor" href="#使用自定义hook复用逻辑" aria-hidden="true">#</a>使用自定义Hook复用逻辑</h2>
+<ul><li><span><strong>只有 Hook 和组件可以调用其他 Hook</strong>、 必须遵循以下这些命名公约：</span></li><li><span><strong>React 组件名称必须以大写字母开头</strong>，比如 <code>StatusBar</code> 和 <code>SaveButton</code>。React 组件还需要返回一些 React 能够显示的内容，比如一段 JSX。</span></li><li><span><strong>Hook 的名称必须以 <code>use</code> 开头，然后紧跟一个大写字母</strong>，就像内置的 <a href="https://zh-hans.react.dev/reference/react/useState" target="_blank" rel="noopener noreferrer"><code>useState</code></a> 或者本文早前的自定义 <code>useOnlineStatus</code> 一样。Hook 可以返回任意值。</span></li></ul>
+<h3 id="自定义hook共享的是状态逻辑而不是状态本身"><a class="anchor" href="#自定义hook共享的是状态逻辑而不是状态本身" aria-hidden="true">#</a>自定义Hook共享的是状态逻辑，而不是状态本身</h3>
+<p><strong>自定义 Hook 共享的只是状态逻辑而不是状态本身。对 Hook 的每个调用完全独立于对同一个 Hook 的其他调用</strong>。</p>
+<hr>
+<h2 id="相关文档"><a class="anchor" href="#相关文档" aria-hidden="true">#</a>相关文档</h2>
+<ul><li><span>React面试题 — 对应的面试题汇总</span></li><li><span>JavaScript文档学习 — React 的基石</span></li><li><span><a href="./typescript.html">TypeScript学习</a> — 在 React 中使用 TypeScript</span></li><li><span>Excalidraw项目拷打 — React 技术栈实战项目分析</span></li><li><span>Excalidraw项目优化方向 — React 性能与架构优化</span></li><li><span>AI Agent学习路线 — Agent 前端界面开发可基于 React</span></li><li><span>前端学习索引 — 编程学习总导航</span></li></ul>
+      <nav class="pager-nav" aria-label="翻页"><a class="pager prev" href="../index.html"><span class="pager-dir">上一页</span><span class="pager-title">首页</span></a><a class="pager next" href="../frontend/typescript.html"><span class="pager-dir">下一页</span><span class="pager-title">TypeScript</span></a></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

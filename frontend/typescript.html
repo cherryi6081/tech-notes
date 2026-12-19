@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript手册 · 技术笔记</title>
+<meta name="description" content="前端学习笔记：React 与 TypeScript。TypeScript 手册">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">TypeScript</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="../index.html">技术笔记</a>
+      <p class="brand-sub">前端学习笔记：React 与 TypeScript</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link is-active" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+      <p class="nav-label">本页内容</p>
+      <ol id="tocList"><li class="lvl-2"><a href="#基础" data-id="基础">基础</a></li><li class="lvl-3"><a href="#降级" data-id="降级">降级</a></li><li class="lvl-2"><a href="#常见的类型" data-id="常见的类型">常见的类型</a></li><li class="lvl-3"><a href="#变量的类型注解" data-id="变量的类型注解">变量的类型注解</a></li><li class="lvl-3"><a href="#函数" data-id="函数">函数</a></li><li class="lvl-3"><a href="#对象类型" data-id="对象类型">对象类型</a></li><li class="lvl-3"><a href="#联合类型" data-id="联合类型">联合类型</a></li><li class="lvl-3"><a href="#类型别名" data-id="类型别名">类型别名</a></li><li class="lvl-3"><a href="#接口" data-id="接口">接口</a></li><li class="lvl-3"><a href="#类型断言" data-id="类型断言">类型断言</a></li><li class="lvl-3"><a href="#never类型" data-id="never类型">never类型</a></li><li class="lvl-2"><a href="#函数进阶" data-id="函数进阶">函数进阶</a></li><li class="lvl-3"><a href="#约束" data-id="约束">约束</a></li><li class="lvl-3"><a href="#指定类型参数" data-id="指定类型参数">指定类型参数</a></li><li class="lvl-3"><a href="#可选参数" data-id="可选参数">可选参数</a></li><li class="lvl-3"><a href="#函数重载" data-id="函数重载">函数重载</a></li><li class="lvl-3"><a href="#其他需要了解的类型" data-id="其他需要了解的类型">其他需要了解的类型</a></li><li class="lvl-3"><a href="#剩余参数" data-id="剩余参数">剩余参数</a></li><li class="lvl-3"><a href="#函数的可赋值性" data-id="函数的可赋值性">函数的可赋值性</a></li><li class="lvl-2"><a href="#对象类型-2" data-id="对象类型-2">对象类型</a></li><li class="lvl-3"><a href="#属性修饰符" data-id="属性修饰符">属性修饰符</a></li><li class="lvl-3"><a href="#多余属性检查" data-id="多余属性检查">多余属性检查</a></li><li class="lvl-3"><a href="#扩展类型" data-id="扩展类型">扩展类型</a></li><li class="lvl-3"><a href="#交叉类型" data-id="交叉类型">交叉类型</a></li><li class="lvl-3"><a href="#readonlyarray类型" data-id="readonlyarray类型">ReadonlyArray类型</a></li><li class="lvl-3"><a href="#元组类型" data-id="元组类型">元组类型</a></li><li class="lvl-2"><a href="#类型操作" data-id="类型操作">类型操作</a></li><li class="lvl-3"><a href="#泛型" data-id="泛型">泛型</a></li><li class="lvl-3"><a href="#通用约束" data-id="通用约束">通用约束</a></li><li class="lvl-3"><a href="#在泛型约束中使用类型参数" data-id="在泛型约束中使用类型参数">在泛型约束中使用类型参数</a></li><li class="lvl-3"><a href="#typeof运算符" data-id="typeof运算符">typeof运算符</a></li><li class="lvl-3"><a href="#索引访问类型" data-id="索引访问类型">索引访问类型</a></li><li class="lvl-2"><a href="#类" data-id="类">类</a></li><li class="lvl-3"><a href="#类继承" data-id="类继承">类继承</a></li><li class="lvl-3"><a href="#成员可见性" data-id="成员可见性">成员可见性</a></li><li class="lvl-3"><a href="#类的运行时this" data-id="类的运行时this">类的运行时this</a></li><li class="lvl-2"><a href="#模块" data-id="模块">模块</a></li><li class="lvl-3"><a href="#非模块文件" data-id="非模块文件">非模块文件</a></li><li class="lvl-3"><a href="#es模块语法" data-id="es模块语法">ES模块语法</a></li><li class="lvl-2"><a href="#相关文档" data-id="相关文档">相关文档</a></li></ol>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">TypeScript</p>
+        <h1>TypeScript手册</h1>
+        <p class="hero-sub">TypeScript 手册</p>
+      </header>
+<h2 id="基础"><a class="anchor" href="#基础" aria-hidden="true">#</a>基础</h2>
+<p>TypeScript的目标是成为JavaScript程序的静态类型检查器，也就是说在你的代码运行之前（静态）运行的工具，确保程序的类型是正确的（类型检查）。</p>
+<p>类型注解并不属于JavaScript的内容，没有任何浏览器能够直接执行不经处理的TypeScript代码。它需要经过编译才能去除或者转换TypeScript独有的代码从而让这些代码可以在浏览器上运行。</p>
+<h3 id="降级"><a class="anchor" href="#降级" aria-hidden="true">#</a>降级</h3>
+<p>TypeScript可以将高版本ECMAScript的代码重写为类似ECMAScript3或者ES5这样较低版本的代码，类似这样将更新或者“更高”的ES版本向下降级为更旧或者“更低”版本的代码就是所谓的<strong>降级</strong>。</p>
+<p>默认情况下，TS会转化为ES3代码。可以使用 <a href="https://www.typescriptlang.org/tsconfig#target" target="_blank" rel="noopener noreferrer">target</a> 选项将代码往较新的 ECMAScript 版本转换。</p>
+<h2 id="常见的类型"><a class="anchor" href="#常见的类型" aria-hidden="true">#</a>常见的类型</h2>
+<ul><li><span>基本类型：string、number和boolean</span></li><li><span>数组</span></li><li><span>any ：如果你不希望特定值引起类型检查错误的话可以使用它。</span></li><li><span>函数</span></li><li><span>对象类型</span></li><li><span>联合类型</span></li></ul>
+<h3 id="变量的类型注解"><a class="anchor" href="#变量的类型注解" aria-hidden="true">#</a>变量的类型注解</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">let myName: string = &quot;Alice&quot;;</code></pre></div>
+<p>大多数情况下不必显式声明，TypeScript会尽可能自动根据代码推断类型，</p>
+<h3 id="函数"><a class="anchor" href="#函数" aria-hidden="true">#</a>函数</h3>
+<p>TS允许你指定函数的输入和输出值的类型。</p>
+<ul><li><span>参数类型注解。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">// 参数类型注解
+function greet(name: string) {
+
+console.log(&quot;你好，&quot; + name.toUpperCase() + &quot;！！&quot;);
+
+}</code></pre></div>
+<ul><li><span>函数类型注解。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function getFavoriteNumber(): number {
+ 
+ return 26;
+ }</code></pre></div>
+<h3 id="对象类型"><a class="anchor" href="#对象类型" aria-hidden="true">#</a>对象类型</h3>
+<p>对象类型可以指定它们的某些或所有属性是<em>可选的</em>。只需要在属性名后加上 <strong>?:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function printName(obj: { first: string; last?: string }) {
+
+  // ...
+
+}
+
+// 都是有效的
+
+printName({ first: &quot;Bob&quot; });
+
+printName({ first: &quot;Alice&quot;, last: &quot;Alisson&quot; });</code></pre></div>
+<h3 id="联合类型"><a class="anchor" href="#联合类型" aria-hidden="true">#</a>联合类型</h3>
+<p>​<em>联合</em>​（Union）类型是组合类型的一种方式。联合类型是由两个或更多其他类型形成的类型，表示值可以是这些类型中的​<em>任意一个</em>​。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function printId(id: number | string) {
+
+  console.log(&quot;你的 ID 是：&quot; + id);
+
+}
+
+// 正常运行
+
+printId(101);
+
+// 正常运行
+
+printId(&quot;202&quot;);</code></pre></div>
+<p>只有当某个操作对联合的每个成员都有效时，TypeScript 才允许你对联合类型值进行操作。例如，如果你有一个 <code>string | number</code> 的联合类型，那么你不能使用仅适用于 <code>string</code> 的方法：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function printId(id: number | string) {
+
+  console.log(id.toUpperCase());
+Property 'toUpperCase' does not exist on type 'string | number'. Property 'toUpperCase' does not exist on type 'number'.
+}</code></pre></div>
+<p>解决方法是使用代码来<strong>紧缩</strong>联合类型的范围：</p>
+<p>TypeScript 知道只有 <code>string</code> 的 <code>typeof</code> 值为 <code>&quot;string&quot;</code></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function printId(id: number | string) {
+
+  if (typeof id === &quot;string&quot;) {
+
+    // 在这个分支中，id 的类型是 'string'
+
+    console.log(id.toUpperCase());
+
+  } else {
+
+    // 在这里，id 的类型是 'number'
+
+    console.log(id);
+
+  }
+
+}</code></pre></div>
+<h3 id="类型别名"><a class="anchor" href="#类型别名" aria-hidden="true">#</a>类型别名</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type Point = {
+
+  x: number;
+
+  y: number;
+
+};
+
+// 与前面的示例完全相同
+
+function printCoord(pt: Point) {
+
+  console.log(&quot;x 的坐标值是 &quot; + pt.x);
+
+  console.log(&quot;y 的坐标值是 &quot; + pt.y);
+
+}</code></pre></div>
+<p>类型别名可以命名联合类型:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type ID = number | string;</code></pre></div>
+<h3 id="接口"><a class="anchor" href="#接口" aria-hidden="true">#</a>接口</h3>
+<p><em>接口声明</em>是命名对象类型的另一种方式：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface Point {
+
+  x: number;
+
+  y: number;
+
+}</code></pre></div>
+<p>👀️类型别名和接口的区别 几乎所有的 <code>interface</code> 功能都可以在 <code>type</code> 中使用，关键区别在于不能重新开放类型以添加新的属性，而接口始终是可扩展的。</p>
+<p>Interface 扩展接口</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface Animal {
+name: string
+}
+interface Bear extends Animal {
+honey: boolean
+}
+
+const bear = getBear()
+bear.name
+bear.honey</code></pre></div>
+<p>Type 通过“&amp;”扩展类型</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type Animal = {
+  name: string
+}
+
+type Bear = Animal &amp; { 
+  honey: Boolean 
+}
+
+const bear = getBear();
+bear.name;
+bear.honey;</code></pre></div>
+<h3 id="类型断言"><a class="anchor" href="#类型断言" aria-hidden="true">#</a>类型断言</h3>
+<ul><li><span>可以使用<em>类型断言</em>来指定更具体的类型:</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">const myCanvas = document.getElementById(&quot;main_canvas&quot;) as HTMLCanvasElement;</code></pre></div>
+<p>你也可以使用尖括号语法（除非代码在 <code>.tsx</code> 文件中），效果是一样的：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">const myCanvas = &lt;HTMLCanvasElement&gt;document.getElementById(&quot;main_canvas&quot;);</code></pre></div>
+<ul><li><span>非空断言操作符（后缀！）</span><div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function liveDangerously(x?: number | null) {
+
+// 没有错误
+
+console.log(x!.toFixed());
+
+}</code></pre></div></li><li><span>定义用户自定义的类型守卫： 只需定义一个返回类型为<em>类型断言</em>的函数:</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function isFish(pet: Fish | Bird): pet is Fish {
+
+  return (pet as Fish).swim !== undefined;
+
+}</code></pre></div>
+<p><code>pet is Fish</code> 是我们的类型断言。</p>
+<h3 id="never类型"><a class="anchor" href="#never类型" aria-hidden="true">#</a>never类型</h3>
+<p>TypeScript使用<code>never</code>类型来表示一个不应存在的状态。</p>
+<ul><li><span><code>never</code>类型可以赋值给任何类型，然而，没有任何类型可以赋值给<code>never</code>（除了never本身）。</span></li></ul>
+<h2 id="函数进阶"><a class="anchor" href="#函数进阶" aria-hidden="true">#</a>函数进阶</h2>
+<h3 id="约束"><a class="anchor" href="#约束" aria-hidden="true">#</a>约束</h3>
+<p>有时候我们想要关联两个值，但只能对某个子集的类型的值进行操作。</p>
+<ul><li><span>使用<em>约束</em>来限制类型参数可以接受的类型的子集。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function longest&lt;Type extends { length: number }&gt;(a: Type, b: Type) {
+
+  if (a.length &gt;= b.length) {
+
+    return a;
+
+  } else {
+
+    return b;
+
+  }
+
+}</code></pre></div>
+<p>由于我们在上述例子中将<code>Type</code>约束为{<code>length:number</code>}，我们可以访问<code>a</code>和<code>b</code>参数的<code>.length</code>属性。如果没有类型约束，我们可能将无法访问这些属性，因为这些传入的值可能是没有<code>length</code>属性的其他类型。</p>
+<h3 id="指定类型参数"><a class="anchor" href="#指定类型参数" aria-hidden="true">#</a>指定类型参数</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">const arr = combine&lt;string | number&gt;([1, 2, 3], [&quot;hello&quot;]);</code></pre></div>
+<p>类型参数是用于<em>关联多个值的类型</em>，如果类型参数在函数签名中只被使用一次，它就没有任何关联内容。</p>
+<h3 id="可选参数"><a class="anchor" href="#可选参数" aria-hidden="true">#</a>可选参数</h3>
+<p>在TypeScript中使用<code>?</code>将参数标记为<em>可选的</em>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function f(x?: number) {
+
+  // ...
+
+}
+
+f(); // 可以
+
+f(10); // 可以</code></pre></div>
+<p>👀️在 JavaScript 中，如果你用比参数多的实参调用一个函数，多余的实参会被忽略。TypeScript 的行为也是一样的。参数较少（类型相同）的函数总是可以替代参数较多的函数。</p>
+<h3 id="函数重载"><a class="anchor" href="#函数重载" aria-hidden="true">#</a>函数重载</h3>
+<p>在 TypeScript 中，我们可以通过编写<em>重载签名</em>来指定可以以不同方式调用的函数。为此，我们先编写一些函数签名（通常是两个或更多），然后再编写函数的具体实现。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function makeDate(timestamp: number): Date;
+
+function makeDate(m: number, d: number, y: number): Date;
+
+function makeDate(mOrTimestamp: number, d?: number, y?: number): Date {
+
+  if (d !== undefined &amp;&amp; y !== undefined) {
+
+    return new Date(y, mOrTimestamp, d);
+
+  } else {
+
+    return new Date(mOrTimestamp);
+
+  }
+
+}</code></pre></div>
+<p>🚀️TypeScript只能解析函数调用为单个重载，因此不能用可能返回其中某一个类型的值调用它。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function len(s: string): number;
+
+function len(arr: any[]): number;
+
+function len(x: any) {
+
+  return x.length;
+
+}</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">len(&quot;&quot;); // OK
+
+len([0]); // OK
+
+len(Math.random() &gt; 0.5 ? &quot;hello&quot; : [0]);
+
+No overload matches this call. Overload 1 of 2, '(s: string): number', gave the following error.</code></pre></div>
+<h3 id="其他需要了解的类型"><a class="anchor" href="#其他需要了解的类型" aria-hidden="true">#</a>其他需要了解的类型</h3>
+<ul><li><span>void ：在Js中，不返回任何值的函数会隐式返回<code>undefined</code>值。然而，在TypeScript中，<code>void</code>和<code>undefined</code>并不相同。</span></li><li><span>object：特殊类型<code>object</code>指代任何非原始类型的值。<code>object</code> 不是 <code>Object</code>。请<strong>总是</strong>使用 <code>object</code>！在 TypeScript 中，函数类型被认为是 <code>object</code> 类型。</span></li><li><span>unknown：表示任意值。这与any类型类似，但更安全，因为无法对unknown值进行任何操作。</span></li><li><span>never：表示永远不会观察到的值。当ts确定联合类型中没有剩余的选项时，也会出现never。</span></li><li><span>Function：全局类型的Function描述了Js中所有函数值的属性，如bind、call、apply等。这些Function类型的属性值总是可以调用，这些调用返回 <code>any</code>：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function doSomething(f: Function) {
+
+  return f(1, 2, 3);
+
+}</code></pre></div>
+<h3 id="剩余参数"><a class="anchor" href="#剩余参数" aria-hidden="true">#</a>剩余参数</h3>
+<p>除了使用可选参数和重载来实现函数接受任意数量的参数外，我们还可以使用<em>剩余参数</em>定义接受<strong>不确定数量</strong>实参的函数。</p>
+<p>剩余参数位于其他参数之后，使用<code>...</code>语法：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function multiply(n: number, ...m: number[]) {
+
+  return m.map((x) =&gt; n * x);
+
+}</code></pre></div>
+<h3 id="函数的可赋值性"><a class="anchor" href="#函数的可赋值性" aria-hidden="true">#</a>函数的可赋值性</h3>
+<ul><li><span>对于返回类型为<code>void</code>的上下文类型并不会强制函数不返回任何值。当实现一个带有<code>void</code>返回类型的上下文函数类型时（</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type voidFunc=()=&gt;void</code></pre></div>
+<p>），它可以返回任何其他值，但是该返回值会被忽略。</p>
+<p><strong>存在一种特殊情况，</strong> 当字面函数定义的返回类型为void时，该函数必须不返回任何内容:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function f2(): void {
+
+  // @ts-expect-error
+
+  return true;
+
+}</code></pre></div>
+<h2 id="对象类型-2"><a class="anchor" href="#对象类型-2" aria-hidden="true">#</a>对象类型</h2>
+<p>对象类型可以是匿名的、可以通过接口命名、可以通过类型别名命名。</p>
+<h3 id="属性修饰符"><a class="anchor" href="#属性修饰符" aria-hidden="true">#</a>属性修饰符</h3>
+<ul><li><span>可选属性：在属性名末尾添加？表示属性是可选的。 在js中即使属性从未被设置，我们仍然可以访问它——它只会给我们返回undefined的值。</span></li><li><span>只读属性：可以标记为<code>readonly</code>，标记的属性在类型检查期间无法被写入。但这并要不意味着它的内部内容无法改变，只是表示该属性本身无法被改变。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface Home {
+
+  readonly resident: { name: string; age: number };
+
+}
+
+function visitForBirthday(home: Home) {
+
+  // 我们可以读取和更新‘home.resident’的属性。
+
+  console.log(`生日快乐，${home.resident.name}！`);
+
+  home.resident.age++;
+
+}
+
+function evict(home: Home) {
+
+  // 但是我们无法直接写入‘Home’的‘resident’属性本身。
+
+  home.resident = {
+
+Cannot assign to 'resident' because it is a read-only property.    name: &quot;Victor the Evictor&quot;,
+
+    age: 42,
+
+  };
+
+}</code></pre></div>
+<p>使用映射修饰符可以去除<code>readonly</code>特性。</p>
+<h3 id="多余属性检查"><a class="anchor" href="#多余属性检查" aria-hidden="true">#</a>多余属性检查</h3>
+<p>在对象创建并赋值给对象类型时更加彻底地验证对象。</p>
+<p>如果确定对象还可以具有一些额外的属性，那么我们可以这样定义它:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface SquareConfig {
+
+  color?: string;
+
+  width?: number;
+
+  [propName: string]: any;
+
+}</code></pre></div>
+<p>将对象赋值给另一个变量可以绕过这样的检查。</p>
+<h3 id="扩展类型"><a class="anchor" href="#扩展类型" aria-hidden="true">#</a>扩展类型</h3>
+<p>在interface上使用<code>extends</code>关键字可以复制其他命名成员。<code>interface</code> 也可以从多个类型进行扩展。</p>
+<h3 id="交叉类型"><a class="anchor" href="#交叉类型" aria-hidden="true">#</a>交叉类型</h3>
+<ul><li><span>使用<code>&amp;</code>运算符进行定义，新类型具有<strong>Colorful</strong>和<strong>Circle</strong>的所有成员：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface Colorful {
+
+  color: string;
+
+}
+
+interface Circle {
+
+  radius: number;
+
+}
+
+type ColorfulCircle = Colorful &amp; Circle;</code></pre></div>
+<h3 id="readonlyarray类型"><a class="anchor" href="#readonlyarray类型" aria-hidden="true">#</a>ReadonlyArray类型</h3>
+<ul><li><span><code>ReadonlyArray</code> 是一种特殊类型，用于描述不应该被修改的数组。</span></li><li><span>与属性的 <code>readonly</code> 修饰符不同，普通的 <code>Array</code> 和 <code>ReadonlyArray</code> 之间的可赋值性不是双向的。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">let x: readonly string[] = [];
+
+let y: string[] = [];
+
+x = y;
+
+y = x;
+
+The type 'readonly string[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.</code></pre></div>
+<h3 id="元组类型"><a class="anchor" href="#元组类型" aria-hidden="true">#</a>元组类型</h3>
+<p>元组类型是另一种Array类型，它确切地知道它包含多少个元素，以及在特定位置包含的确切类型。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type StringNumberPair = [string, number];</code></pre></div>
+<ul><li><span>元组可以通过在元素类型后面写一个问号 (<code>?</code>) 来拥有可选属性。可选的元组元素只能出现在末尾。</span></li><li><span>元组还可以拥有剩余元素，它们必须是数组/元组类型。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type StringNumberBooleans = [string, number, ...boolean[]];
+
+type StringBooleansNumber = [string, ...boolean[], number];
+
+type BooleansStringNumber = [...boolean[], string, number];</code></pre></div>
+<p>元组类型有readonly变体，可以通过在前面加上<code>readonly</code>修饰符来指定：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang"></span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code>function doSomething(pair: readonly [string, number]) {
+
+  // ...
+
+}</code></pre></div>
+<p>但不允许在<code>readonly</code>元组的任何属性上进行写操作。</p>
+<h2 id="类型操作"><a class="anchor" href="#类型操作" aria-hidden="true">#</a>类型操作</h2>
+<h3 id="泛型"><a class="anchor" href="#泛型" aria-hidden="true">#</a>泛型</h3>
+<p>泛型类只能在实例方面使用泛型。</p>
+<h3 id="通用约束"><a class="anchor" href="#通用约束" aria-hidden="true">#</a>通用约束</h3>
+<p>通过创建具有某个属性的接口。然后使用这个接口和<code>extends</code>关键字来表示我们的约束:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">interface Lengthwise {
+
+  length: number;
+
+}
+
+function loggingIdentity&lt;Type extends Lengthwise&gt;(arg: Type): Type {
+
+  console.log(arg.length); // 现在我们知道它有 .length 属性，所以不会再出现错误
+
+  return arg;
+
+}</code></pre></div>
+<h3 id="在泛型约束中使用类型参数"><a class="anchor" href="#在泛型约束中使用类型参数" aria-hidden="true">#</a>在泛型约束中使用类型参数</h3>
+<p>比如，我们想根据对象的属性名获取对象的属性，确保不会意外地获取一个在<code>obj</code>上不存在地属性：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">function getProperty&lt;Type, Key extends keyof Type&gt;(obj: Type, key: Key) {
+
+  return obj[key];
+
+}
+
+let x = { a: 1, b: 2, c: 3, d: 4 };
+
+getProperty(x, &quot;a&quot;);
+
+getProperty(x, &quot;m&quot;);
+
+Argument of type '&quot;m&quot;' is not assignable to parameter of type '&quot;a&quot; | &quot;b&quot; | &quot;c&quot; | &quot;d&quot;'.</code></pre></div>
+<h3 id="typeof运算符"><a class="anchor" href="#typeof运算符" aria-hidden="true">#</a>typeof运算符</h3>
+<p>值和类型不是相同的东西。</p>
+<h3 id="索引访问类型"><a class="anchor" href="#索引访问类型" aria-hidden="true">#</a>索引访问类型</h3>
+<p>在进行索引时，你只能使用类型，这意味着不能使用<code>const</code>来进行变量引用。但是可以使用类型别名来进行类似的重构：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">const key = &quot;age&quot;;
+
+type Age = Person[key];
+
+Type 'key' cannot be used as an index type.
+'key' refers to a value, but is being used as a type here. Did you mean 'typeof key'?</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">type key = &quot;age&quot;;
+
+type Age = Person[key];</code></pre></div>
+<h2 id="类"><a class="anchor" href="#类" aria-hidden="true">#</a>类</h2>
+<ul><li><span>通过构造函数以外的方式明确初始化字段，可以使用</span></li></ul>
+<h3 id="类继承"><a class="anchor" href="#类继承" aria-hidden="true">#</a>类继承</h3>
+<p>可以使用<code>implements</code>子句来<strong>检查</strong>一个类是否满足特定的接口。若类未能正确实现接口，将会发出错误地提示:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">class Ball implements Pingable {
+
+Class 'Ball' incorrectly implements interface 'Pingable'. Property 'ping' is missing in type 'Ball' but required in type 'Pingable'.  pong() {
+
+    console.log(&quot;pong!&quot;);
+
+  }
+
+}</code></pre></div>
+<p>类也可以实现多个接口，例如 <code>class C implements A, B{</code>。</p>
+<p>类还可以使用<code>extends</code>从基类继承。派生类具有其基类的所有属性和方法。</p>
+<h3 id="成员可见性"><a class="anchor" href="#成员可见性" aria-hidden="true">#</a>成员可见性</h3>
+<ul><li><span>类成员的默认可见性是<code>public</code>。</span></li><li><span><code>protected</code>成员只对自己、以及声明它们的子类可见。</span></li><li><span><code>private</code>跟<code>protected</code>类似但不允许从子类中访问该成员：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">class Base {
+
+  private x = 0;
+
+}
+
+const b = new Base();
+
+// 无法从类外部访问
+
+console.log(b.x);
+
+Property 'x' is private and only accessible within class 'Base'.</code></pre></div>
+<h3 id="类的运行时this"><a class="anchor" href="#类的运行时this" aria-hidden="true">#</a>类的运行时this</h3>
+<ul><li><span>箭头函数：如果一个函数再调用时经常丢失其<code>this</code>上下文，那么使用箭头函数属性。</span></li></ul>
+<h2 id="模块"><a class="anchor" href="#模块" aria-hidden="true">#</a>模块</h2>
+<h3 id="非模块文件"><a class="anchor" href="#非模块文件" aria-hidden="true">#</a>非模块文件</h3>
+<ul><li><span>任何没有<code>import</code>声明、<code>export</code>声明或顶级<code>await</code>的JavaScript文件都应被视为脚本而不是模块。</span></li><li><span>脚本文件中声明的变量和类型处于共享的全局作用域。 如果你有一个当前没有任何<code>import</code>或<code>export</code>声明的文件，但你希望将其视为一个 模块，可以添加以下代码行：</span><div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">export {};</code></pre></div></li></ul>
+<p>这将使文件成为一个不导出任何内容的模块。</p>
+<h3 id="es模块语法"><a class="anchor" href="#es模块语法" aria-hidden="true">#</a>ES模块语法</h3>
+<ul><li><span>使用以下格式讲导入进行重命名: <code>import { old as new } :</code></span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">import { pi as π } from &quot;./maths.js&quot;;</code></pre></div>
+<ul><li><span>使用声明<code>* as name</code>讲所有导出的对象放入单个命名空间中：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">ts</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ts">// @filename: app.ts
+
+import * as math from &quot;./maths.js&quot;;
+
+console.log(math.pi);
+
+const positivePhi = math.absolute(math.phi);
+
+          const positivePhi: number</code></pre></div>
+<hr>
+<h2 id="相关文档"><a class="anchor" href="#相关文档" aria-hidden="true">#</a>相关文档</h2>
+<ul><li><span>JavaScript文档学习 — TypeScript 的基础</span></li><li><span><a href="./react.html">React学习</a> — TypeScript 在 React 中的应用</span></li><li><span>Excalidraw项目拷打 — TS 大型项目实战分析</span></li><li><span>Excalidraw项目优化方向 — TS 类型系统设计优化</span></li><li><span>React面试题 — TS 相关面试题补充</span></li><li><span>AI Agent学习路线 — Agent 开发中 TS 的应用</span></li><li><span>前端学习索引 — 编程学习总导航</span></li></ul>
+      <nav class="pager-nav" aria-label="翻页"><a class="pager prev" href="../frontend/react.html"><span class="pager-dir">上一页</span><span class="pager-title">React</span></a><span class="pager placeholder"></span></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

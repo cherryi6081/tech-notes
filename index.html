@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术笔记</title>
+<meta name="description" content="前端学习笔记：React 与 TypeScript。目录与阅读入口">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">首页</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="index.html">技术笔记</a>
+      <p class="brand-sub">前端学习笔记：React 与 TypeScript</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link is-active" href="index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><a class="page-link" href="frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+      <p class="nav-label">本页内容</p>
+      <ol id="tocList"><li class="lvl-2"><a href="#目录" data-id="目录">目录</a></li><li class="lvl-2"><a href="#在线阅读" data-id="在线阅读">在线阅读</a></li><li class="lvl-2"><a href="#站点说明" data-id="站点说明">站点说明</a></li></ol>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">首页</p>
+        <h1>技术笔记</h1>
+        <p class="hero-sub">目录与阅读入口</p>
+      </header>
+<p>个人前端学习笔记，按主题整理成可阅读的文档站。章节结构、代码示例与原文一致，只做了链接与格式的站点化处理。</p>
+<h2 id="目录"><a class="anchor" href="#目录" aria-hidden="true">#</a>目录</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">主题</th><th style="text-align:left">内容概要</th><th style="text-align:left">笔记</th></tr></thead><tbody><tr><td style="text-align:left">React</td><td style="text-align:left">组件与 JSX、state 与事件、Hook、Effect、ref、Reducer 与 Context、React Compiler、在 React 中使用 TypeScript</td><td style="text-align:left"><a href="frontend/react.html">frontend/react.md</a></td></tr><tr><td style="text-align:left">TypeScript</td><td style="text-align:left">基础类型与类型注解、函数与泛型、对象类型与元组、类型操作、类与模块</td><td style="text-align:left"><a href="frontend/typescript.html">frontend/typescript.md</a></td></tr></tbody></table></div>
+<h2 id="在线阅读"><a class="anchor" href="#在线阅读" aria-hidden="true">#</a>在线阅读</h2>
+<ul><li><span>站点首页：&lt;https://cherryi6081.github.io/tech-notes/&gt;</span></li><li><span>React：&lt;https://cherryi6081.github.io/tech-notes/frontend/react.html&gt;</span></li><li><span>TypeScript：&lt;https://cherryi6081.github.io/tech-notes/frontend/typescript.html&gt;</span></li></ul>
+<h2 id="站点说明"><a class="anchor" href="#站点说明" aria-hidden="true">#</a>站点说明</h2>
+<ul><li><span><code>frontend/*.md</code> 是笔记正文；<code>index.html</code> 与 <code>frontend/*.html</code> 由 <code>scripts/build-site.mjs</code> 从 Markdown 生成，本地构建命令：<code>node scripts/build-site.mjs</code>。</span></li><li><span>站内带侧边章节导航、当前章节高亮、代码块语言标记与一键复制，支持深色 / 浅色主题，移动端使用抽屉式目录。</span></li><li><span>原笔记中的 Obsidian 双链：指向本仓库其余笔记的保留为相对链接，指向未迁移笔记的转为纯文本，站内不存在失效链接。</span></li><li><span>笔记原文来自个人 Obsidian 库，技术内容、章节顺序与代码块均保持原样。</span></li></ul>
+      <nav class="pager-nav" aria-label="翻页"><span class="pager placeholder"></span><a class="pager next" href="frontend/react.html"><span class="pager-dir">下一页</span><span class="pager-title">React</span></a></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
