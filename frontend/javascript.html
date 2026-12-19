@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术笔记 · 技术笔记</title>
+<meta name="description" content="前端学习笔记：React 与 TypeScript。MDN 文档学习笔记">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">JavaScript</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="../index.html">技术笔记</a>
+      <p class="brand-sub">前端学习笔记：React 与 TypeScript</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><p class="nav-label">前端</p><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a><a class="page-link is-active" href="../frontend/javascript.html"><span class="page-name">JavaScript</span><span class="page-desc">MDN 文档学习笔记</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+<p class="nav-label">本页内容</p>
+      <ol id="tocList"><li class="lvl-2"><a href="#简介" data-id="简介">简介</a></li><li class="lvl-3"><a href="#在控制台中实现多行输入" data-id="在控制台中实现多行输入">在控制台中实现多行输入</a></li><li class="lvl-2"><a href="#语法和类型" data-id="语法和类型">语法和类型</a></li><li class="lvl-3"><a href="#基础知识" data-id="基础知识">基础知识</a></li><li class="lvl-3"><a href="#注释" data-id="注释">注释</a></li><li class="lvl-3"><a href="#声明与初始化" data-id="声明与初始化">声明与初始化</a></li><li class="lvl-3"><a href="#标识符" data-id="标识符">标识符</a></li><li class="lvl-3"><a href="#变量提升" data-id="变量提升">变量提升</a></li><li class="lvl-3"><a href="#全局变量" data-id="全局变量">全局变量</a></li><li class="lvl-3"><a href="#常量" data-id="常量">常量</a></li><li class="lvl-2"><a href="#数据结构和类型" data-id="数据结构和类型">数据结构和类型</a></li><li class="lvl-3"><a href="#数据类型八种" data-id="数据类型八种">数据类型（八种）</a></li><li class="lvl-3"><a href="#数字与运算符" data-id="数字与运算符">数字与“+”运算符</a></li><li class="lvl-3"><a href="#将字符串转换为数字" data-id="将字符串转换为数字">将字符串转换为数字</a></li><li class="lvl-2"><a href="#字面量" data-id="字面量">字面量</a></li><li class="lvl-3"><a href="#数值字面量" data-id="数值字面量">数值字面量</a></li><li class="lvl-3"><a href="#浮点字面量" data-id="浮点字面量">浮点字面量</a></li><li class="lvl-3"><a href="#对象字面量" data-id="对象字面量">对象字面量</a></li><li class="lvl-3"><a href="#字符串字面量" data-id="字符串字面量">字符串字面量</a></li><li class="lvl-3"><a href="#模板字面量" data-id="模板字面量">模板字面量</a></li><li class="lvl-3"><a href="#在字符串中使用特殊字符" data-id="在字符串中使用特殊字符">在字符串中使用特殊字符</a></li><li class="lvl-2"><a href="#控制流和错误处理" data-id="控制流和错误处理">控制流和错误处理</a></li><li class="lvl-2"><a href="#循环和迭代" data-id="循环和迭代">循环和迭代</a></li><li class="lvl-3"><a href="#label语句" data-id="label语句">label语句</a></li><li class="lvl-3"><a href="#forin语句" data-id="forin语句">for...in语句</a></li><li class="lvl-3"><a href="#forof语句" data-id="forof语句">for...of语句</a></li><li class="lvl-2"><a href="#函数" data-id="函数">函数</a></li><li class="lvl-3"><a href="#函数表达式" data-id="函数表达式">函数表达式</a></li><li class="lvl-3"><a href="#函数提升" data-id="函数提升">函数提升</a></li><li class="lvl-3"><a href="#立即调用的函数表达式iife" data-id="立即调用的函数表达式iife">立即调用的函数表达式（IIFE）</a></li><li class="lvl-3"><a href="#闭包" data-id="闭包">闭包</a></li><li class="lvl-3"><a href="#命名冲突" data-id="命名冲突">命名冲突</a></li><li class="lvl-3"><a href="#使用argument对象" data-id="使用argument对象">使用argument对象</a></li><li class="lvl-2"><a href="#表达式和运算符" data-id="表达式和运算符">表达式和运算符</a></li><li class="lvl-3"><a href="#赋值运算符" data-id="赋值运算符">赋值运算符</a></li><li class="lvl-3"><a href="#避免赋值链" data-id="避免赋值链">避免赋值链</a></li><li class="lvl-3"><a href="#比较运算符" data-id="比较运算符">比较运算符</a></li><li class="lvl-3"><a href="#算术运算符" data-id="算术运算符">算术运算符</a></li><li class="lvl-3"><a href="#位运算符" data-id="位运算符">位运算符</a></li><li class="lvl-3"><a href="#逻辑操作符" data-id="逻辑操作符">逻辑操作符</a></li><li class="lvl-3"><a href="#bigint运算符" data-id="bigint运算符">BigInt运算符</a></li><li class="lvl-3"><a href="#一元运算符" data-id="一元运算符">一元运算符</a></li><li class="lvl-3"><a href="#关系运算符" data-id="关系运算符">关系运算符</a></li><li class="lvl-3"><a href="#可选链" data-id="可选链">可选链</a></li><li class="lvl-2"><a href="#数字和字符串" data-id="数字和字符串">数字和字符串</a></li><li class="lvl-3"><a href="#数字" data-id="数字">数字</a></li><li class="lvl-3"><a href="#十进制数字" data-id="十进制数字">十进制数字</a></li><li class="lvl-3"><a href="#二进制数字" data-id="二进制数字">二进制数字</a></li><li class="lvl-3"><a href="#八进制数字" data-id="八进制数字">八进制数字</a></li><li class="lvl-3"><a href="#十六进制数字" data-id="十六进制数字">十六进制数字</a></li><li class="lvl-3"><a href="#数字分隔符" data-id="数字分隔符">数字分隔符</a></li><li class="lvl-3"><a href="#number对象" data-id="number对象">Number对象</a></li><li class="lvl-3"><a href="#bigints" data-id="bigints">BigInts</a></li><li class="lvl-3"><a href="#正则表达式" data-id="正则表达式">正则表达式</a></li><li class="lvl-2"><a href="#索引集合" data-id="索引集合">索引集合</a></li><li class="lvl-3"><a href="#引用数组元素" data-id="引用数组元素">引用数组元素</a></li><li class="lvl-3"><a href="#迭代数组" data-id="迭代数组">迭代数组</a></li><li class="lvl-3"><a href="#数组方法" data-id="数组方法">数组方法</a></li><li class="lvl-3"><a href="#稀疏数组" data-id="稀疏数组">稀疏数组</a></li><li class="lvl-3"><a href="#使用数组存储其他属性" data-id="使用数组存储其他属性">使用数组存储其他属性</a></li><li class="lvl-3"><a href="#使用类数组对象" data-id="使用类数组对象">使用类数组对象</a></li><li class="lvl-2"><a href="#键控集合" data-id="键控集合">键控集合</a></li><li class="lvl-3"><a href="#object和map的比较" data-id="object和map的比较">Object和Map的比较：</a></li><li class="lvl-3"><a href="#weakmap对象" data-id="weakmap对象">WeakMap对象</a></li><li class="lvl-3"><a href="#set对象" data-id="set对象">Set对象</a></li><li class="lvl-3"><a href="#array和set之间的转换" data-id="array和set之间的转换">Array和Set之间的转换</a></li><li class="lvl-3"><a href="#map和set的键值相等性" data-id="map和set的键值相等性">Map和Set的键值相等性</a></li><li class="lvl-2"><a href="#使用对象" data-id="使用对象">使用对象</a></li><li class="lvl-3"><a href="#使用objectcreate方法" data-id="使用objectcreate方法">使用Object.create()方法</a></li><li class="lvl-3"><a href="#对象和属性" data-id="对象和属性">对象和属性</a></li><li class="lvl-3"><a href="#访问属性" data-id="访问属性">访问属性</a></li><li class="lvl-3"><a href="#枚举属性" data-id="枚举属性">枚举属性</a></li><li class="lvl-3"><a href="#删除属性" data-id="删除属性">删除属性</a></li><li class="lvl-3"><a href="#为某种类型的所有对象定义属性" data-id="为某种类型的所有对象定义属性">为某种类型的所有对象定义属性</a></li><li class="lvl-3"><a href="#定义方法" data-id="定义方法">定义方法</a></li><li class="lvl-3"><a href="#定义getter和setter" data-id="定义getter和setter">定义Getter和Setter</a></li><li class="lvl-2"><a href="#使用类" data-id="使用类">使用类</a></li><li class="lvl-3"><a href="#类声明提升" data-id="类声明提升">类声明提升</a></li><li class="lvl-3"><a href="#类表达式" data-id="类表达式">类表达式</a></li><li class="lvl-3"><a href="#构造函数" data-id="构造函数">构造函数</a></li><li class="lvl-3"><a href="#私有字段" data-id="私有字段">私有字段</a></li><li class="lvl-3"><a href="#静态属性" data-id="静态属性">静态属性</a></li><li class="lvl-2"><a href="#extends和继承" data-id="extends和继承">extends和继承</a></li><li class="lvl-2"><a href="#使用promise" data-id="使用promise">使用Promise</a></li><li class="lvl-3"><a href="#链式promise" data-id="链式promise">链式Promise</a></li><li class="lvl-3"><a href="#组合" data-id="组合">组合</a></li><li class="lvl-3"><a href="#任务队列vs微任务" data-id="任务队列vs微任务">任务队列vs.微任务</a></li><li class="lvl-2"><a href="#javascript类型化数组" data-id="javascript类型化数组">JavaScript类型化数组</a></li><li class="lvl-2"><a href="#迭代器和生成器" data-id="迭代器和生成器">迭代器和生成器</a></li><li class="lvl-3"><a href="#生成器函数" data-id="生成器函数">生成器函数</a></li><li class="lvl-3"><a href="#可迭代对象" data-id="可迭代对象">可迭代对象</a></li><li class="lvl-2"><a href="#javascript模块" data-id="javascript模块">JavaScript模块</a></li><li class="lvl-3"><a href="#加载非js资源" data-id="加载非js资源">加载非Js资源</a></li><li class="lvl-3"><a href="#在html中应用模块" data-id="在html中应用模块">在HTML中应用模块</a></li><li class="lvl-3"><a href="#重命名导入和导出" data-id="重命名导入和导出">重命名导入和导出</a></li><li class="lvl-3"><a href="#创建模块对象" data-id="创建模块对象">创建模块对象</a></li><li class="lvl-3"><a href="#模块与类" data-id="模块与类">模块与类</a></li><li class="lvl-3"><a href="#模块聚合" data-id="模块聚合">模块聚合</a></li><li class="lvl-3"><a href="#动态模块加载" data-id="动态模块加载">动态模块加载</a></li><li class="lvl-3"><a href="#顶层await" data-id="顶层await">顶层await</a></li><li class="lvl-3"><a href="#循环导入" data-id="循环导入">循环导入</a></li><li class="lvl-3"><a href="#故障排除" data-id="故障排除">故障排除</a></li><li class="lvl-2"><a href="#相关文档" data-id="相关文档">相关文档</a></li></ol>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">JavaScript</p>
+        <h1>技术笔记</h1>
+        <p class="hero-sub">MDN 文档学习笔记</p>
+      </header>
+<h2 id="简介"><a class="anchor" href="#简介" aria-hidden="true">#</a>简介</h2>
+<h3 id="在控制台中实现多行输入"><a class="anchor" href="#在控制台中实现多行输入" aria-hidden="true">#</a>在控制台中实现多行输入</h3>
+<ul><li><span>如果你在按Enter的同时按住Shift，则控制台会将其视为换行符，并允许你键入另一行。</span></li></ul>
+<h2 id="语法和类型"><a class="anchor" href="#语法和类型" aria-hidden="true">#</a>语法和类型</h2>
+<h3 id="基础知识"><a class="anchor" href="#基础知识" aria-hidden="true">#</a>基础知识</h3>
+<ul><li><span>JavaScript区分大小写，并使用<strong>Unicode</strong>字符集。 例如，单词 Früh（德语中意为“早”）可以用作变量名。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const Früh = &quot;foobar&quot;;</code></pre></div>
+<ul><li><span>如果一个语句单独成行，则不需要分号。</span></li><li><span>JavaScript的源代码从左到右进行扫描，并转换为一系列输入元素。这些元素是标记、控制字符、行中止符、注释或空白字符（<strong>空格、制表符和换行符都被视为空白字符</strong>）。</span></li></ul>
+<h3 id="注释"><a class="anchor" href="#注释" aria-hidden="true">#</a>注释</h3>
+<ul><li><span>嵌套快注释:</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">/* You can /* nest comments *\/ by escaping slashes */</code></pre></div>
+<p>即，通过插入反斜杠将*/模式拆开。</p>
+<p>🚀️ <strong>注意:</strong> JavaScript文件的开头看到这种注释语法:<code>#!usr/bin/env/ node</code>。这被称为<strong>hashbang注释</strong>语法，是一种特殊注释，用于指定应执行脚本的特定JavaScript引擎的路径。</p>
+<h3 id="声明与初始化"><a class="anchor" href="#声明与初始化" aria-hidden="true">#</a>声明与初始化</h3>
+<ul><li><span><strong>var</strong> 可选地将其初始化为一个值。可以用于声明<strong>局部变量</strong>和<strong>全局变量</strong>。 <strong>let</strong> 声明一个块作用域局部变量，可选地将其初始化为一个值。 如果变量未带初始化器声明，则它被赋为undefined。 <strong>const</strong> 声明一个块作用域的只读常量。</span></li></ul>
+<p>变量在使用前应始终声明。在严格模式下，赋值给未声明的变量是一个错误（过去允许）。</p>
+<h3 id="标识符"><a class="anchor" href="#标识符" aria-hidden="true">#</a>标识符</h3>
+<ul><li><span>通常以字母、下划线_或者美元符号$开头。后续字符可以是数字。</span></li></ul>
+<h3 id="变量提升"><a class="anchor" href="#变量提升" aria-hidden="true">#</a>变量提升</h3>
+<p>用var声明的变量会被提升，这意味着可以在其作用域中的任何位置引用该变量，即使其声明尚未到达。但是，如果在变量声明之前访问它，其值始终为undefined，因为只有其声明和默认初始化会被提升。</p>
+<ul><li><span><code>var</code> 声明只提升声明而不提升其值。</span></li></ul>
+<h3 id="全局变量"><a class="anchor" href="#全局变量" aria-hidden="true">#</a>全局变量</h3>
+<p>全局变量实际上是全局对象的属性。在网页中，全局对象是window。</p>
+<h3 id="常量"><a class="anchor" href="#常量" aria-hidden="true">#</a>常量</h3>
+<p><code>const</code> 只阻止<em>重新赋值</em>，而不阻止<em>突变</em>。赋值给常量的对象的属性不受保护。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const MY_OBJECT={ key : &quot;value&quot;};
+MY_OBJECT.key=&quot;otherValue&quot;;</code></pre></div>
+<p>同样，数组的内容也不受保护。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const MY_ARRAY = [&quot;HTML&quot;, &quot;CSS&quot;];
+MY_ARRAY.push(&quot;JAVASCRIPT&quot;);
+console.log(MY_ARRAY); // ['HTML', 'CSS', 'JAVASCRIPT'];</code></pre></div>
+<h2 id="数据结构和类型"><a class="anchor" href="#数据结构和类型" aria-hidden="true">#</a>数据结构和类型</h2>
+<h3 id="数据类型八种"><a class="anchor" href="#数据类型八种" aria-hidden="true">#</a>数据类型（八种）</h3>
+<ul><li><span>7种原始数据类型:</span></li><li><span>Boolean布尔值。true和false。</span></li><li><span>null。表示空值的特殊关键字。（因为JS区分大小写，null与Null、NULL或任何其他变体都不同）</span></li><li><span>undefined。一个顶级属性表示其值未定义。</span></li><li><span>Number数字。JS中Number是双精度64位浮点格式的数值类型。</span></li><li><span>BigInt。任意精度的整数。数字后面跟n表示这是一个BigInt类型的整数。</span></li><li><span>String字符串。</span></li><li><span>Symbol。一种实例唯一且不可变的数据类型。</span></li><li><span>对象。函数是该语言的另一个基本元素，在技术上函数也是一种对象。</span></li></ul>
+<h3 id="数字与运算符"><a class="anchor" href="#数字与运算符" aria-hidden="true">#</a>数字与“+”运算符</h3>
+<ul><li><span>数字+“字符串&quot;时，JS会将数字值转换为字符串。</span></li><li><span>对于所有其他运算符，JS不将数字值转换为字符串。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">&quot;37&quot; - 7; // 30
+&quot;37&quot; * 7; // 259</code></pre></div>
+<h3 id="将字符串转换为数字"><a class="anchor" href="#将字符串转换为数字" aria-hidden="true">#</a>将字符串转换为数字</h3>
+<ul><li><span>parseInt( )只返回整数，最佳实践是始终包含基数参数。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">parseInt(&quot;101&quot;, 2); // 5</code></pre></div></li><li><span>parseFloat( )</span></li><li><span>Number( )</span></li><li><span>另一种方式是使用+（一元运算符）隐式执行数字转换。这与Number( )函数的过程相同。</span></li></ul>
+<h2 id="字面量"><a class="anchor" href="#字面量" aria-hidden="true">#</a>字面量</h2>
+<h3 id="数值字面量"><a class="anchor" href="#数值字面量" aria-hidden="true">#</a>数值字面量</h3>
+<ul><li><span>整数字面量的前导 <code>0</code>（零），或前导 <code>0o</code>（或 <code>0O</code>）表示它是<em>八进制</em>。</span></li><li><span>前导 <code>0b</code>（或 <code>0B</code>）表示一个<em>二进制</em>整数字面量。</span></li><li><span>整数字面量上的尾随 <code>n</code> 后缀表示 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt" target="_blank" rel="noopener noreferrer"><code>BigInt</code></a> 字面量。<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt" target="_blank" rel="noopener noreferrer"><code>BigInt</code></a> 字面量可以使用上述任何基数。请注意，不允许使用 <code>0123n</code> 这样的前导零八进制语法，但 <code>0o123n</code> 是可以的。</span></li></ul>
+<h3 id="浮点字面量"><a class="anchor" href="#浮点字面量" aria-hidden="true">#</a>浮点字面量</h3>
+<p>浮点字面量必须至少有一个数字，并且要么有一个小数点，要么有一个 <code>e</code>（或 <code>E</code>）。</p>
+<h3 id="对象字面量"><a class="anchor" href="#对象字面量" aria-hidden="true">#</a>对象字面量</h3>
+<p>可以将数字或字符串字面量用作属性的名称。或者将一个对象嵌套在另一个对象中。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">`const car = { manyCars: { a: &quot;Saab&quot;, b: &quot;Jeep&quot; }, 7: &quot;Mazda&quot; };`</code></pre></div>
+<p>对象属性名称可以是任何字符串，包括空字符串。如果属性名称不是有效的 JavaScript <a href="https://mdn.org.cn/en-US/docs/Glossary/Identifier" target="_blank" rel="noopener noreferrer">标识符</a>或数字，则必须用引号括起来。</p>
+<ul><li><span>无效标识符的属性名称不能作为点 (<code>.</code>) 属性访问。它们必须使用方括号表示法 (<code>[]</code>) 访问。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const unusualPropertyNames = {
+  &quot;&quot;: &quot;An empty string&quot;,
+  &quot;!&quot;: &quot;Bang!&quot;,
+};</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">console.log(unusualPropertyNames[&quot;&quot;]); // An empty string
+console.log(unusualPropertyNames[&quot;!&quot;]); // Bang!</code></pre></div>
+<h3 id="字符串字面量"><a class="anchor" href="#字符串字面量" aria-hidden="true">#</a>字符串字面量</h3>
+<p>字符串字面量是零个或多个字符，用双引号 (<code>&quot;</code>) 或单引号 (<code>'</code>) 括起来。</p>
+<h3 id="模板字面量"><a class="anchor" href="#模板字面量" aria-hidden="true">#</a>模板字面量</h3>
+<p>模板字面量用反引号 (`<code> </code> ``)（<a href="https://zh.wikipedia.org/wiki/%E5%8F%8D%E5%BC%95%E5%8F%B7" target="_blank" rel="noopener noreferrer">重音符</a>）字符括起来。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// String interpolation
+const name = &quot;Lev&quot;,
+ time = &quot;today&quot;;
+`Hello ${name}, how are you ${time}?`;</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// 传统方式
+const str = '第一行\n第二行\n第三行'
+
+// 模板字面量方式
+const str = `第一行
+第二行
+第三行`</code></pre></div>
+<h3 id="在字符串中使用特殊字符"><a class="anchor" href="#在字符串中使用特殊字符" aria-hidden="true">#</a>在字符串中使用特殊字符</h3>
+<p>要在字符串中包含字面反斜杠，必须使用反斜杠字符（转义）。例如，要将文件路径 <code>c:\temp</code> 赋值给字符串，请使用以下内容：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const home = &quot;c:\\temp&quot;;</code></pre></div>
+<p>还可以通过在换行符前加上反斜杠来转义换行符。反斜杠和换行符都从字符串的值中移除。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const str =
+&quot;this string  \
+is broken  \
+across multiple  \
+lines.&quot;;
+console.log(str); // this string is broken across multiple lines.</code></pre></div>
+<h2 id="控制流和错误处理"><a class="anchor" href="#控制流和错误处理" aria-hidden="true">#</a>控制流和错误处理</h2>
+<ul><li><span>不要将原始布尔值 <code>true</code> 和 <code>false</code> 与 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean" target="_blank" rel="noopener noreferrer"><code>Boolean</code></a> 对象的 true 和 false 值混淆！</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const b = new Boolean(false);
+if (b) {
+// this condition evaluates to true
+}
+if (b == true) {
+// this condition evaluates to false
+}</code></pre></div></li><li><span>如果 <code>finnally</code>块返回一个值，则该值将成为整个 <code>try...catch...finally</code>结构的返回值，无论 <code>try</code>和 <code>catch</code>块中是否存在任何 <code>return</code>语句。<code>finally</code> 块对返回值的覆盖也适用于在 <code>catch</code> 块内抛出或重新抛出的异常</span></li></ul>
+<h2 id="循环和迭代"><a class="anchor" href="#循环和迭代" aria-hidden="true">#</a>循环和迭代</h2>
+<h3 id="label语句"><a class="anchor" href="#label语句" aria-hidden="true">#</a>label语句</h3>
+<p>label语句提供了一个标识符以便可以在程序的其他地方引用它。然后使用 <code>break</code>或 <code>continue</code>语句来指示程序中断循环或继续执行。如果 <code>continue</code> 带有label语句 的标签，程序将从 <code>label</code> 语句的顶部继续执行。</p>
+<ul><li><span>label的值可以是任何不是保留字的JS标识符。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">break label;</code></pre></div>
+<h3 id="forin语句"><a class="anchor" href="#forin语句" aria-hidden="true">#</a>for...in语句</h3>
+<p>for...in语句会用一个指定的变量来迭代一个对象的所有可枚举<strong>属性</strong>。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">for (variable in object)
+  statement</code></pre></div>
+<h3 id="forof语句"><a class="anchor" href="#forof语句" aria-hidden="true">#</a>for...of语句</h3>
+<p>for...of语句会创建一个循环用于迭代可迭代对象（包括Array、Map、Set、arguments对象等）。</p>
+<ul><li><span><code>for...in</code> 迭代属性名，而 <code>for...of</code> 迭代属性值：</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = [3, 5, 7];
+arr.foo = &quot;hello&quot;;
+
+for (const i in arr) {
+   console.log(i);
+}
+// &quot;0&quot; &quot;1&quot; &quot;2&quot; &quot;foo&quot;
+
+for(const i of arr){
+	console.log(i);
+}
+// Logs: 3 5 7</code></pre></div></li></ul>
+<p><code>for...of</code> 和 <code>for...in</code> 语句也可以与<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring" target="_blank" rel="noopener noreferrer">解构</a>一起使用。例如，你可以使用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries" target="_blank" rel="noopener noreferrer"><code>Object.entries()</code></a> 同时遍历对象的键和值。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const obj = { foo: 1, bar: 2 };
+
+for(const [key, val] of Object.entries(obj)){
+console.log(key, val);
+}
+//&quot;foo&quot; 1
+//&quot;bar&quot; 2</code></pre></div>
+<h2 id="函数"><a class="anchor" href="#函数" aria-hidden="true">#</a>函数</h2>
+<p>函数声明和表达式可以嵌套，这形成了<em>作用域链</em>。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function addSquares(a, b){
+  function square(x){
+//statements
+	}
+...
+}</code></pre></div>
+<h3 id="函数表达式"><a class="anchor" href="#函数表达式" aria-hidden="true">#</a>函数表达式</h3>
+<ul><li><span>函数也可以通过函数表达式创建。这样的函数可以是匿名函数；它不必有名字。然而，函数表达式可以提供一个名称，以允许函数引用自身。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const square = function( number ) {
+  return number*number;
+};</code></pre></div></li><li><span>方法是作为对象属性的函数。</span></li><li><span>事实证明，函数本身就是对象——反过来，这些对象也具有方法。call（）和apply（）方法可以用于实现此目标。</span></li></ul>
+<h3 id="函数提升"><a class="anchor" href="#函数提升" aria-hidden="true">#</a>函数提升</h3>
+<p>JS解释器将整个函数声明提升到当前作用域的顶部。</p>
+<ul><li><span>函数提升只适用于函数声明——<strong>不适用于函数表达式</strong>。下面的代码将不起作用：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">console.log(square(5)); // ReferenceError: Cannot access 'square' before initialization
+const square = function (n) {
+  return n * n;
+};</code></pre></div>
+<h3 id="立即调用的函数表达式iife"><a class="anchor" href="#立即调用的函数表达式iife" aria-hidden="true">#</a>立即调用的函数表达式（IIFE）</h3>
+<p>它直接调用定义为表达式的函数。它看起来像这样：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">(function () { 
+// Do something 
+})( );</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const value = (function () {
+// Do something
+return someValue;
+})();</code></pre></div>
+<p>这几乎等同于直接编写函数体，但有一些独特的优点</p>
+<ul><li><span>它创建了一个额外的变量<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Guide/Functions#function_scopes_and_closures" target="_blank" rel="noopener noreferrer">作用域</a>，这有助于将变量限制在它们有用的地方。</span></li><li><span>它现在是一个<em>表达式</em>而不是一系列<em>语句</em>。这允许你在初始化变量时编写复杂的计算逻辑。</span></li></ul>
+<h3 id="闭包"><a class="anchor" href="#闭包" aria-hidden="true">#</a>闭包</h3>
+<p><strong>闭包是任何引用某些变量的源代码片段</strong>（最常见的是函数），即使声明这些变量的作用域已退出，闭包也会“记住”这些变量。</p>
+<h3 id="命名冲突"><a class="anchor" href="#命名冲突" aria-hidden="true">#</a>命名冲突</h3>
+<p>当闭包作用域中的两个参数或变量具有相同的名称时，会发生<em>命名冲突</em>。更深层嵌套的作用域具有优先权。这就是作用域链。链中的第一个是最内层的作用域，最后一个是最外层的作用域。</p>
+<h3 id="使用argument对象"><a class="anchor" href="#使用argument对象" aria-hidden="true">#</a>使用argument对象</h3>
+<p>使用 <code>arguments</code> 对象，你可以用比正式声明接受的参数更多的参数来调用函数。</p>
+<ul><li><span>arguments变量是“类数组”的，但不是一个数组。因为它具有带编号的索引和 <code>length</code>属性。但是它又不具备所有数组的操作方法。</span></li></ul>
+<h2 id="表达式和运算符"><a class="anchor" href="#表达式和运算符" aria-hidden="true">#</a>表达式和运算符</h2>
+<ul><li><span><code>x++</code> 或 <code>++x</code>。<code>运算符 操作数</code> 形式称为<strong>前缀</strong>一元运算符，<code>操作数 运算符</code> 形式称为<strong>后缀</strong>一元运算符。<code>++</code> 和 <code>--</code> 是 JavaScript 中唯一的后缀运算符——所有其他运算符，如 <code>!</code>、<code>typeof</code> 等都是前缀的。</span></li></ul>
+<h3 id="赋值运算符"><a class="anchor" href="#赋值运算符" aria-hidden="true">#</a>赋值运算符</h3>
+<p>仅当左侧操作数为<a href="https://mdn.org.cn/en-US/docs/Glossary/Nullish" target="_blank" rel="noopener noreferrer">空值</a>（<code>null</code> 或 <code>undefined</code>）时，才会评估右侧操作数并将其赋值给左侧。</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">空值合并赋值</th><th style="text-align:left">x ??= f()</th><th style="text-align:left">x ?? (x = f())</th></tr></thead><tbody></tbody></table></div>
+<h3 id="避免赋值链"><a class="anchor" href="#避免赋值链" aria-hidden="true">#</a>避免赋值链</h3>
+<p>只有最外层/最左侧的变量会被声明；赋值链中的其他变量<strong>不会</strong>被 <code>const</code>/<code>let</code>/<code>var</code> 语句声明。例如：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const z = y = x = f( );</code></pre></div>
+<p>此语句似乎声明了变量 <code>x</code>、<code>y</code> 和 <code>z</code>。然而，它实际上只声明了变量 <code>z</code>。<code>y</code> 和 <code>x</code> 要么是对不存在变量的无效引用（在<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Strict_mode" target="_blank" rel="noopener noreferrer">严格模式</a>下），要么更糟糕的是，在<a href="https://mdn.org.cn/en-US/docs/Glossary/Sloppy_mode" target="_blank" rel="noopener noreferrer">宽松模式</a>下会隐式为 <code>x</code> 和 <code>y</code> 创建<a href="https://mdn.org.cn/en-US/docs/Glossary/Global_variable" target="_blank" rel="noopener noreferrer">全局变量</a></p>
+<h3 id="比较运算符"><a class="anchor" href="#比较运算符" aria-hidden="true">#</a>比较运算符</h3>
+<p>在大多数情况下，如果两个操作数类型不同，JavaScript 会尝试将它们转换为适合比较的类型。此行为通常会导致对操作数进行数值比较。比较中类型转换的唯一例外是 <code>===</code> 和 <code>!==</code> 运算符，它们执行<strong>严格相等和不等</strong>比较。这些运算符在检查相等性之前不会尝试将操作数转换为兼容类型。</p>
+<ul><li><span>严格相等（===）：操作数相等且类型相同。</span></li></ul>
+<h3 id="算术运算符"><a class="anchor" href="#算术运算符" aria-hidden="true">#</a>算术运算符</h3>
+<ul><li><span>一元加号（+）：尝试将操作数转换为数字（如果它不是数字的话）。<code>+&quot;3&quot;</code> 返回 <code>3</code>。<code>+true</code> 返回 <code>1</code>。</span></li><li><span>幂运算符（**）：计算 <code>base</code> 的 <code>exponent</code> 次幂，即 <code>base^exponent</code>。<code>2 ** 3</code> 返回 <code>8</code>。<code>10 ** -1</code> 返回 <code>0.1</code>。</span></li></ul>
+<h3 id="位运算符"><a class="anchor" href="#位运算符" aria-hidden="true">#</a>位运算符</h3>
+<ul><li><span>零填充右移/无符号右移（a&gt;&gt;&gt;b）：将 <code>a</code> 的二进制表示右移 <code>b</code> 位，丢弃移出的位，并从左侧移入零。</span></li></ul>
+<h3 id="逻辑操作符"><a class="anchor" href="#逻辑操作符" aria-hidden="true">#</a>逻辑操作符</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang"></span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code>* 空值合并运算符（??）：expr1??expr2
+  如果 `expr1` 既不是 `null` 也不是 `undefined`，则返回 `expr1`；否则，返回 `expr2`。</code></pre></div>
+<h3 id="bigint运算符"><a class="anchor" href="#bigint运算符" aria-hidden="true">#</a>BigInt运算符</h3>
+<ul><li><span>无符号右移不接受 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt" target="_blank" rel="noopener noreferrer">BigInt</a> 值。这是因为 BigInt 没有固定宽度，因此严格来说它没有“最高位”。</span></li><li><span>BigInt 和数字不能相互替换——不能在计算中混合使用它们。</span></li></ul>
+<h3 id="一元运算符"><a class="anchor" href="#一元运算符" aria-hidden="true">#</a>一元运算符</h3>
+<p>delete运算符删除对象的属性。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">delete object.property;</code></pre></div>
+<h3 id="关系运算符"><a class="anchor" href="#关系运算符" aria-hidden="true">#</a>关系运算符</h3>
+<ul><li><span>in运算符 如果指定属性在指定对象中则返回 <code>true</code>。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">propNameOrNumber in objectName</code></pre></div></li></ul>
+<p>其中 <code>propNameOrNumber</code> 是表示属性名或数组索引的字符串、数字或符号表达式，<code>objectName</code> 是对象的名称。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const trees = [&quot;redwood&quot;, &quot;bay&quot;, &quot;cedar&quot;, &quot;oak&quot;, &quot;maple&quot;];0 in trees; // returns true
+&quot;bay&quot; in trees; // returns false
+// (you must specify the index number, not the value at that index)
+&quot;length&quot; in trees; // returns true (length is an Array property)</code></pre></div>
+<h3 id="可选链"><a class="anchor" href="#可选链" aria-hidden="true">#</a>可选链</h3>
+<p><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining" target="_blank" rel="noopener noreferrer">可选链</a>语法 (<code>?.</code>) 在对象已定义且非 <code>null</code> 时执行链式操作，否则短路操作并返回 <code>undefined</code>。这允许您对可能为 <code>null</code> 或 <code>undefined</code> 的值进行操作而不会导致 <code>TypeError</code>。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">maybeObject?.property;
+maybeFunction?.();</code></pre></div>
+<h2 id="数字和字符串"><a class="anchor" href="#数字和字符串" aria-hidden="true">#</a>数字和字符串</h2>
+<h3 id="数字"><a class="anchor" href="#数字" aria-hidden="true">#</a>数字</h3>
+<p>在JS中，数字采用双精度64位二进制格式实现。除了能够表示浮点数之外，数字类型还有三个符号值:Infinity、-Infinity和NaN。</p>
+<h3 id="十进制数字"><a class="anchor" href="#十进制数字" aria-hidden="true">#</a>十进制数字</h3>
+<p>十进制字面量可以以0开头，后跟另一个十进制数字。但如果前导0之后的所有数字都小于8，则该数字被解释为八进制数字。这被认为是遗留语法，在严格模式下会导致语法错误。</p>
+<h3 id="二进制数字"><a class="anchor" href="#二进制数字" aria-hidden="true">#</a>二进制数字</h3>
+<p>二进制数字语法使用前导0后跟b或B（0b或0B）。</p>
+<h3 id="八进制数字"><a class="anchor" href="#八进制数字" aria-hidden="true">#</a>八进制数字</h3>
+<p>八进制数字的标准语法前缀是0o</p>
+<h3 id="十六进制数字"><a class="anchor" href="#十六进制数字" aria-hidden="true">#</a>十六进制数字</h3>
+<p>十六进制数字语法使用前导0后跟x或者X（0x或0X）。</p>
+<h3 id="数字分隔符"><a class="anchor" href="#数字分隔符" aria-hidden="true">#</a>数字分隔符</h3>
+<p>可以在数字之间插入下划线（_）以提高可读性。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">1_000_000_000_000
+1_050.95
+0b1010_0001_1000_0101</code></pre></div>
+<h3 id="number对象"><a class="anchor" href="#number对象" aria-hidden="true">#</a>Number对象</h3>
+<p>内置的Number对象具有数值常数的属性，例如最大值、非数字和无穷大。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const biggestNum = Number.MAX_VALUE;</code></pre></div>
+<h3 id="bigints"><a class="anchor" href="#bigints" aria-hidden="true">#</a>BigInts</h3>
+<p>数字值的一个缺点是它们只有64位。与数字相比，BigInt值在表示大整数时具有更高的精度。但是，它们不能表示浮点数。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const bigintDiv=5n/2n;  //2n</code></pre></div>
+<p>Math函数不能用于BigInt值，它们只适用于数字。BigInt最适合处理二进制数据。</p>
+<h3 id="正则表达式"><a class="anchor" href="#正则表达式" aria-hidden="true">#</a>正则表达式</h3>
+<p>在 JavaScript 中，正则表达式也是对象。</p>
+<ul><li><span>使用正则表达式<strong>字面量</strong>，它由斜杠之间的模式组成，如下所示：</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const re = / ab+c /;</code></pre></div>
+<p>正则表达式字面量在脚本加载时编译正则表达式。如果正则表达式保持不变，使用这种方式可以提高性能。</p>
+<ul><li><span>或者调用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp" target="_blank" rel="noopener noreferrer"><code>RegExp</code></a> 对象的构造函数，如下所示:</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const re = new RegExp(&quot;ab+c&quot;);</code></pre></div></li></ul>
+<p>使用构造函数提供正则表达式在运行时编译。当你知道正则表达式模式会改变（例如用户输入获取它时），请使用构造函数。</p>
+<h2 id="索引集合"><a class="anchor" href="#索引集合" aria-hidden="true">#</a>索引集合</h2>
+<p>如果你想用单个元素初始化一个数组并且该元素恰好是一个Number，你必须使用方括号语法。当一个单个Number值传递给Array（）构造函数时，它被解释为arrayLength。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = [42];  //这将创建一个只包含一个元素（数字42）的数组</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = Array(42);  //这将创建一个没有元素且arr.length被设置为42的数组。</code></pre></div>
+<p>可以使用Array.of静态方法创建包含单个元素的数组。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = Array.of( 9.3);</code></pre></div>
+<h3 id="引用数组元素"><a class="anchor" href="#引用数组元素" aria-hidden="true">#</a>引用数组元素</h3>
+<p>由于元素也是属性，所以你也可以使用属性访问器访问数组的其他属性。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = [&quot;one&quot;, &quot;two&quot;, &quot;three&quot;];
+arr[2]; // three
+arr[&quot;length&quot;]; // 3</code></pre></div>
+<p>如果你向数组操作符提供一个非整数值，则会在表示数组的对象中创建一个属性，而不是数组元素。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = [];
+arr[3.4] = &quot;Oranges&quot;;
+console.log(arr.length); // 0</code></pre></div>
+<p>你也可以给 <code>length</code>属性赋值，写入一个比存储项数量短的值会截断数组。写入0会完全清空数组。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const cats = [&quot;Dusty&quot;, &quot;Misty&quot;, &quot;Twiggy&quot;];
+console.log(cats.length); // 3
+cats.length = 2;
+console.log(cats); // [ 'Dusty', 'Misty' ]</code></pre></div>
+<h3 id="迭代数组"><a class="anchor" href="#迭代数组" aria-hidden="true">#</a>迭代数组</h3>
+<p>传递给 <code>forEach</code> 的函数会为数组中的每个项执行一次，并将数组项作为参数传递给该函数。未赋值的值不会在 <code>forEach</code> 循环中迭代。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const sparseArray = [&quot;first&quot;, &quot;second&quot;, , &quot;fourth&quot;];
+
+sparseArray.forEach((element) =&gt; {
+console.log(element);
+});
+// Logs:
+// first
+// second
+// fourth</code></pre></div>
+<p>但如果手动将 <code>undefined</code> 赋给该元素，则<em>会</em>被列出。</p>
+<h3 id="数组方法"><a class="anchor" href="#数组方法" aria-hidden="true">#</a>数组方法</h3>
+<p><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener noreferrer"><code>Array</code></a> 对象有以下方法：</p>
+<p><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop" target="_blank" rel="noopener noreferrer"><code>pop()</code></a> 方法从数组中移除最后一个元素并返回该元素。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift" target="_blank" rel="noopener noreferrer"><code>shift()</code></a> 方法从数组中移除第一个元素并返回该元素。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift" target="_blank" rel="noopener noreferrer"><code>unshift()</code></a> 方法向数组前端添加一个或多个元素，并返回数组的新长度。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice" target="_blank" rel="noopener noreferrer"><code>slice()</code></a> 方法提取数组的一部分并返回一个新数组。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice" target="_blank" rel="noopener noreferrer"><code>splice()</code></a> 方法从数组中移除元素并（可选地）替换它们。它返回从数组中移除的项。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat" target="_blank" rel="noopener noreferrer"><code>flat()</code></a> 方法返回一个新数组，其中所有子数组元素都递归地连接到其中，直到指定深度。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">let myArray = [1, 2, [3, 4]];
+myArray = myArray.flat(); // myArray is now [1, 2, 3, 4], since the [3, 4] subarray is flattened</code></pre></div>
+<p><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf" target="_blank" rel="noopener noreferrer"><code>indexOf()</code></a> 方法在数组中搜索 <code>searchElement</code> 并返回第一个匹配项的索引。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf" target="_blank" rel="noopener noreferrer"><code>lastIndexOf()</code></a> 方法类似于 <code>indexOf</code>，但从末尾开始向后搜索。 查找数组中给定元素<strong>最后出现的位置索引。</strong> <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find" target="_blank" rel="noopener noreferrer"><code>find()</code></a> 方法返回 <code>callback</code> 返回 <code>true</code> 的第一个项。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLast" target="_blank" rel="noopener noreferrer"><code>findLast()</code></a> 方法返回 <code>callback</code> 返回 <code>true</code> 的最后一个项。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex" target="_blank" rel="noopener noreferrer"><code>findIndex()</code></a> 方法返回 <code>callback</code> 返回 <code>true</code> 的第一个项的索引。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every" target="_blank" rel="noopener noreferrer"><code>every()</code></a> 方法在数组中每个项的 <code>callback</code> 都返回 <code>true</code> 时返回 <code>true</code>。 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some" target="_blank" rel="noopener noreferrer"><code>some()</code></a> 方法在数组中至少一个项的 <code>callback</code> 返回 <code>true</code> 时返回 <code>true</code>。</p>
+<h3 id="稀疏数组"><a class="anchor" href="#稀疏数组" aria-hidden="true">#</a>稀疏数组</h3>
+<p>数组可以包含“空槽”，这与填充了 <code>undefined</code> 值的槽不同。 在其他操作中（最显著的是数组迭代方法），空槽会被跳过。</p>
+<h3 id="使用数组存储其他属性"><a class="anchor" href="#使用数组存储其他属性" aria-hidden="true">#</a>使用数组存储其他属性</h3>
+<p>数组也可以像对象一样使用，用于存储相关信息。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const arr = [1, 2, 3];
+arr.property = &quot;value&quot;;
+console.log(arr.property); // &quot;value&quot;</code></pre></div>
+<h3 id="使用类数组对象"><a class="anchor" href="#使用类数组对象" aria-hidden="true">#</a>使用类数组对象</h3>
+<p>一些 JavaScript 对象，例如 <a href="https://mdn.org.cn/en-US/docs/Web/API/NodeList" target="_blank" rel="noopener noreferrer"><code>NodeList</code></a>（由 <a href="https://mdn.org.cn/en-US/docs/Web/API/Document/getElementsByTagName" target="_blank" rel="noopener noreferrer"><code>document.getElementsByTagName()</code></a> 返回）或在函数体内可用的 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Functions/arguments" target="_blank" rel="noopener noreferrer"><code>arguments</code></a> 对象，表面上看起来和行为都像数组，但并不共享它们的所有方法。<code>arguments</code> 对象提供了 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length" target="_blank" rel="noopener noreferrer"><code>length</code></a> 属性，但并未实现像 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach" target="_blank" rel="noopener noreferrer"><code>forEach()</code></a> 这样的数组方法。但你可以使用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call" target="_blank" rel="noopener noreferrer"><code>Function.prototype.call()</code></a> 间接调用它们。</p>
+<h2 id="键控集合"><a class="anchor" href="#键控集合" aria-hidden="true">#</a>键控集合</h2>
+<h3 id="object和map的比较"><a class="anchor" href="#object和map的比较" aria-hidden="true">#</a>Object和Map的比较：</h3>
+<ul><li><span>Object的键是字符串或符号，而Map的键可以是任意值。</span></li><li><span>Map的size可以轻松获取，而对于Object你必须手动跟踪大小。</span></li><li><span>Map的迭代是按照元素的插入顺序进行的。 当存在对单个元素进行操作的逻辑时，使用Object。</span></li></ul>
+<h3 id="weakmap对象"><a class="anchor" href="#weakmap对象" aria-hidden="true">#</a>WeakMap对象</h3>
+<p>一个 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap" target="_blank" rel="noopener noreferrer"><code>WeakMap</code></a> 是一个键值对的集合，其键必须是对象或<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry" target="_blank" rel="noopener noreferrer">未注册的符号</a>，值可以是任何任意的<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Guide/Data_structures" target="_blank" rel="noopener noreferrer">JavaScript 类型</a>，并且它不会对其键创建强引用。也就是说，对象作为 <code>WeakMap</code> 中的键存在并不会阻止该对象被垃圾回收。</p>
+<h3 id="set对象"><a class="anchor" href="#set对象" aria-hidden="true">#</a>Set对象</h3>
+<p>Set对象是唯一值的集合(任何类型的任意值的集合)。其中的值只能出现一次。</p>
+<h3 id="array和set之间的转换"><a class="anchor" href="#array和set之间的转换" aria-hidden="true">#</a>Array和Set之间的转换</h3>
+<p>可以使用Array.from或展开语法从Set创建一个Array。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">Array.from(mySet);
+
+mySet2 = new Set([1,2,3,4]);</code></pre></div>
+<h3 id="map和set的键值相等性"><a class="anchor" href="#map和set的键值相等性" aria-hidden="true">#</a>Map和Set的键值相等性</h3>
+<ul><li><span>相等性类似于全等比较运算符 ===。</span></li><li><span>-0和+0被认为是相等的。</span></li><li><span>NaN被认为与自身相等。</span></li></ul>
+<h2 id="使用对象"><a class="anchor" href="#使用对象" aria-hidden="true">#</a>使用对象</h2>
+<ul><li><span>使用初始化器创建的对象称为<em>普通对象</em>，因为它们是 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" rel="noopener noreferrer"><code>Object</code></a> 的实例，而不是任何其他对象类型。</span></li><li><span>你也可以使用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Classes" target="_blank" rel="noopener noreferrer"><code>class</code></a> 语法而不是 <code>function</code> 语法来定义构造函数。</span></li></ul>
+<h3 id="使用objectcreate方法"><a class="anchor" href="#使用objectcreate方法" aria-hidden="true">#</a>使用Object.create()方法</h3>
+<p>它允许你为要创建的对象选择原型对象，而无需定义构造函数。</p>
+<h3 id="对象和属性"><a class="anchor" href="#对象和属性" aria-hidden="true">#</a>对象和属性</h3>
+<p>JavaScript对象的属性与变量基本相同，只是它们与对象关联而不是与作用域关联。</p>
+<ul><li><span>属性名称区分大小写。只能是字符串或Symbol。</span></li></ul>
+<h3 id="访问属性"><a class="anchor" href="#访问属性" aria-hidden="true">#</a>访问属性</h3>
+<p><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors" target="_blank" rel="noopener noreferrer">属性访问器</a>有两种语法：<em>点表示法</em>和<em>方括号表示法</em>。</p>
+<p>无论是可枚举的还是不可枚举的，字符串还是符号，自有属性还是继承属性，都可以通过<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors" target="_blank" rel="noopener noreferrer">点表示法或方括号表示法</a>访问。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">myCar.make = &quot;Ford&quot;;
+myCar[&quot;make&quot;] = &quot;Ford&quot;;</code></pre></div>
+<ul><li><span>不能使用点表示法访问名称不是有效JS标识符的属性。例如，包含空格或连字符、以数字开头只能使用方括号表示法访问。</span></li><li><span>将具有字符串值的属性存储在变量中，这允许在运行时访问任何确定的属性。【但尽量不要使用方括号来访问名称由外部输入提供的属性，这可能会使你的代码容易受到对象注入攻击】</span></li><li><span>对象的不存在属性的值为 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined" target="_blank" rel="noopener noreferrer"><code>undefined</code></a>（而不是 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/null" target="_blank" rel="noopener noreferrer"><code>null</code></a>）。</span></li></ul>
+<h3 id="枚举属性"><a class="anchor" href="#枚举属性" aria-hidden="true">#</a>枚举属性</h3>
+<p>有三种原生方法可以列出/遍历对象属性</p>
+<ul><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Statements/for...in" target="_blank" rel="noopener noreferrer"><code>for...in</code></a> 循环。此方法遍历对象及其原型链的所有可枚举字符串属性。</span></li><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys" target="_blank" rel="noopener noreferrer"><code>Object.keys()</code></a>。此方法返回一个数组，其中仅包含对象 <code>myObj</code> 中可枚举的自有字符串属性名称（“键”），但<strong>不包括原型链中的属性。</strong></span></li><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames" target="_blank" rel="noopener noreferrer"><code>Object.getOwnPropertyNames()</code></a>。此方法返回一个数组，其中包含对象 <code>myObj</code> 中所有自有字符串属性名称，无论它们是否可枚举。</span><div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">Object.hasOwn() is used to exclude properties from the object's</code></pre></div></li></ul>
+<h3 id="删除属性"><a class="anchor" href="#删除属性" aria-hidden="true">#</a>删除属性</h3>
+<p>可以使用delete运算符删除<strong>非继承属性</strong>。</p>
+<h3 id="为某种类型的所有对象定义属性"><a class="anchor" href="#为某种类型的所有对象定义属性" aria-hidden="true">#</a>为某种类型的所有对象定义属性</h3>
+<p>使用prototype属性向通过特定构造函数创建的所有对象添加属性。这定义了一个由指定类型的所有对象共享的属性。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">Car.prototype.color = &quot;red&quot;;
+console.log(car1.color); // &quot;red&quot;</code></pre></div>
+<h3 id="定义方法"><a class="anchor" href="#定义方法" aria-hidden="true">#</a>定义方法</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">objectName.methodName = functionName;</code></pre></div>
+<p>其中 <code>objectName</code> 是现有对象，<code>methodName</code> 是你分配给方法的名称，而 <code>functionName</code> 是函数的名称。</p>
+<p>然后，你可以在对象的上下文中按如下方式调用该方法:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">objectName.methodName(params);</code></pre></div>
+<p>方法通常在构造函数的 <code>prototype</code> 对象上定义，以便所有相同类型的对象共享相同的方法。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">Car.prototype.displayCar = function () {};</code></pre></div>
+<h3 id="定义getter和setter"><a class="anchor" href="#定义getter和setter" aria-hidden="true">#</a>定义Getter和Setter</h3>
+<p>Getter 和 setter 可以是</p>
+<ul><li><span>在<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Guide/Working_with_objects#using_object_initializers" target="_blank" rel="noopener noreferrer">对象初始化器</a>中定义，或者</span></li><li><span>稍后添加到任何现有对象。 使用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperties" target="_blank" rel="noopener noreferrer"><code>Object.defineProperties()</code></a> 方法在创建后的任何时间添加Getter和Setter到对象。此方法的第一个参数是要定义 getter 或 setter 的对象。第二个参数是一个对象，其属性名称是 getter 或 setter 名称，其属性值是用于定义 getter 或 setter 函数的对象。</span></li></ul>
+<h2 id="使用类"><a class="anchor" href="#使用类" aria-hidden="true">#</a>使用类</h2>
+<h3 id="类声明提升"><a class="anchor" href="#类声明提升" aria-hidden="true">#</a>类声明提升</h3>
+<p>与函数声明不同，类声明不会被提升。你不能在类声明之前使用它。</p>
+<h3 id="类表达式"><a class="anchor" href="#类表达式" aria-hidden="true">#</a>类表达式</h3>
+<p>与函数相似，类声明也有其表达式形式。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const MyClass = class {
+  //Class body...
+};</code></pre></div>
+<p>类表达式也可以有名称。表达式的名称只在类的作用域内可见。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const MyClass = class MyClassLongerName {};
+new MyClassLongerName(); //ReferenceError</code></pre></div>
+<h3 id="构造函数"><a class="anchor" href="#构造函数" aria-hidden="true">#</a>构造函数</h3>
+<p>在类构造函数中，<code>this</code> 的值指向新创建的实例。<code>this</code> 值将作为 <code>new</code> 的结果自动返回。建议不要从构造函数返回任何值——因为如果你返回一个非原始值，它将成为 <code>new</code> 表达式的值，并且 <code>this</code> 的值会被丢弃。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">class MyClass {
+constructor() {
+this.myField = &quot;foo&quot;;
+return {};
+  }
+}
+console.log(new MyClass().myField); // undefined</code></pre></div>
+<h3 id="私有字段"><a class="anchor" href="#私有字段" aria-hidden="true">#</a>私有字段</h3>
+<p>私有字段是带有 <code>#</code>（哈希符号）前缀的标识符。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">class Color {
+  #values;
+  constructor(){
+  //...
+}</code></pre></div>
+<p>一个类的方法可以读取其他实例的私有字段，只要它们属于同一个类。</p>
+<h3 id="静态属性"><a class="anchor" href="#静态属性" aria-hidden="true">#</a>静态属性</h3>
+<p>静态属性是一组<strong>定义在类本身</strong>而不是类的单个实例上的类特性。这些特性包括:</p>
+<ul><li><span>静态方法</span></li><li><span>静态字段</span></li><li><span>静态getter和setter</span></li></ul>
+<p>静态属性与它们的实例对应物非常相似，除了</p>
+<ul><li><span>它们都以 <code>static</code>为前缀，并且</span></li><li><span>它们不能从实例访问</span></li></ul>
+<h4 id="静态初始化块"><a class="anchor" href="#静态初始化块" aria-hidden="true">#</a>静态初始化块</h4>
+<p>它是一段在类首次加载时运行的代码块。静态初始化块几乎等同于在类声明后立即执行一些代码。唯一的区别是它们可以访问静态私有元素。</p>
+<h2 id="extends和继承"><a class="anchor" href="#extends和继承" aria-hidden="true">#</a>extends和继承</h2>
+<p>在访问 <code>this</code> 之前调用<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/super" target="_blank" rel="noopener noreferrer"><code>super()</code></a>是语言要求。<code>super()</code> 调用父类的构造函数来初始化 <code>this</code>——这里大致等同于 <code>this = new Color(r, g, b)</code>。你可以在 <code>super()</code> 之前编写代码，但在 <code>super()</code> 之前不能访问 <code>this</code>。</p>
+<ul><li><span>派生类可以覆盖父类的方法。所有类都隐式地继承 <code>Object</code>类。</span></li><li><span>派生类无权访问父类地私有字段。私有字段地作用域仅限于类体本身。</span></li><li><span>派生类的实例也是基类的实例。</span></li></ul>
+<h2 id="使用promise"><a class="anchor" href="#使用promise" aria-hidden="true">#</a>使用Promise</h2>
+<p>一个 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer"><code>Promise</code></a> 是一个对象，表示一个异步操作的最终完成或失败。Promise的回调函数是附加到返回的Promise对象上的，而不是作为参数传递给函数。</p>
+<p>一个Promise处于以下状态之一:</p>
+<ul><li><span>待定（pending）：初始状态。</span></li><li><span>已完成（fulfilled）：意味着操作成功完成。</span></li><li><span>已拒绝（rejected）：意味着操作失败。 如果 Promise 已完成或已拒绝，但不是待定状态，则称其为<em>已敲定 (settled)</em>。你还会听到“已解决 (resolved)”一词用于 Promise——这意味着 Promise 已经敲定，或者“锁定”为匹配另一个 Promise 的最终状态，并且进一步解决或拒绝它没有效果。</span></li></ul>
+<p>一个待定 Promise 的<em>最终状态</em> 可以是带有值的<em>已完成</em>，也可以是带有原因（错误）的<em>已拒绝</em>。当出现这两种情况之一时，通过 Promise 的 <code>then</code> 方法排队的关联处理程序就会被调用。</p>
+<h3 id="链式promise"><a class="anchor" href="#链式promise" aria-hidden="true">#</a>链式Promise</h3>
+<p>Promise 方法 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then" target="_blank" rel="noopener noreferrer"><code>then()</code></a>、<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch" target="_blank" rel="noopener noreferrer"><code>catch()</code></a> 和 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally" target="_blank" rel="noopener noreferrer"><code>finally()</code></a> 用于将后续操作与已敲定的 Promise 关联起来。<code>then()</code> 方法最多接受两个参数；第一个参数是 Promise 完成情况的回调函数，第二个参数是拒绝情况的回调函数。</p>
+<p>处理程序的完成决定了新 Promise 的敲定状态。</p>
+<ul><li><span>如果处理程序返回一个<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#thenables" target="_blank" rel="noopener noreferrer">thenable</a>值，则新 Promise 以返回值的相同状态敲定。</span></li><li><span>如果处理程序返回一个非 thenable 值，则新 Promise 以返回值完成。</span></li><li><span>如果处理程序抛出错误，则新 Promise 以抛出的错误拒绝。</span></li><li><span>如果初始 Promise 没有关联的相应处理程序，则新 Promise 将以与初始 Promise 相同的状态敲定——也就是说，如果没有拒绝处理程序，被拒绝的 Promise 将以相同的原因保持拒绝状态。</span></li></ul>
+<h3 id="组合"><a class="anchor" href="#组合" aria-hidden="true">#</a>组合</h3>
+<p>有四个用于并发运行异步操作的组合工具:</p>
+<ul><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all" target="_blank" rel="noopener noreferrer"><code>Promise.all()</code></a>：当<strong>所有</strong> Promise 都完成时完成；当<strong>任何一个</strong> Promise 拒绝时拒绝。</span></li><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled" target="_blank" rel="noopener noreferrer"><code>Promise.allSettled()</code></a>：当<strong>所有</strong> Promise 都敲定时完成。</span></li><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any" target="_blank" rel="noopener noreferrer"><code>Promise.any()</code></a>：当<strong>任何一个</strong> Promise 完成时完成；当<strong>所有</strong> Promise 都拒绝时拒绝。</span></li><li><span><a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race" target="_blank" rel="noopener noreferrer"><code>Promise.race()</code></a>：当<strong>任何一个</strong> Promise 敲定时敲定。换句话说，当任何一个 Promise 完成时完成；当任何一个 Promise 拒绝时拒绝。</span></li></ul>
+<p>请注意，JavaScript 本质上是<a href="https://mdn.org.cn/en-US/docs/Glossary/Thread" target="_blank" rel="noopener noreferrer">单线程</a>的，因此在给定瞬间，只有一个任务会执行，尽管控制可以在不同的 Promise 之间切换，使得 Promise 的执行看起来是并发的。JavaScript 中的<a href="https://en.wikipedia.org/wiki/Parallel_computing" target="_blank" rel="noopener noreferrer">并行执行</a>只能通过<a href="https://mdn.org.cn/en-US/docs/Web/API/Web_Workers_API" target="_blank" rel="noopener noreferrer">工作线程</a>来实现。</p>
+<h3 id="任务队列vs微任务"><a class="anchor" href="#任务队列vs微任务" aria-hidden="true">#</a>任务队列vs.微任务</h3>
+<p>Promise回调作为微任务处理，而setTimeout( )回调作为任务队列处理。</p>
+<h2 id="javascript类型化数组"><a class="anchor" href="#javascript类型化数组" aria-hidden="true">#</a>JavaScript类型化数组</h2>
+<p>JS类型化数组是类数组对象。它将实现分为<strong>缓冲区</strong>和<strong>视图</strong>。缓冲区是表示数据块的对象，为了访问缓冲区中包含的内存，我们需要使用视图。视图提供了一个<strong>上下文</strong>——即数据类型、起始偏移量和元素数量。</p>
+<h2 id="迭代器和生成器"><a class="anchor" href="#迭代器和生成器" aria-hidden="true">#</a>迭代器和生成器</h2>
+<p>在JS中，迭代器是一个对象。它通过一个next()方法返回一个具有两个属性的对象: <code>value</code> 迭代序列中的下一个值。 <code>done</code> 如果序列中的最后一个值已经被消费，则此属性为true。</p>
+<h3 id="生成器函数"><a class="anchor" href="#生成器函数" aria-hidden="true">#</a>生成器函数</h3>
+<p><strong>生成器函数</strong>提供了一个强大的替代方案：它们允许您通过编写一个执行不是连续的函数来定义迭代算法。生成器函数使用 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Statements/function*" target="_blank" rel="noopener noreferrer"><code>function*</code></a> 语法编写。当通过调用生成器的 <code>next</code> 方法消费一个值时，Generator 函数会一直执行，直到遇到 <code>yield</code> 关键字。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">function* makeRangeIterator(start = 0, end = Infinity, step = 1) {
+let iterationCount = 0;
+for (let i = start; i &lt; end; i += step) {
+iterationCount++;
+yield i;
+}
+return iterationCount;
+}</code></pre></div>
+<h3 id="可迭代对象"><a class="anchor" href="#可迭代对象" aria-hidden="true">#</a>可迭代对象</h3>
+<p>如果一个对象定义了它的迭代行为，那么它就是<strong>可迭代的</strong>。一些内置类型，例如 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener noreferrer"><code>Array</code></a> 或 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener noreferrer"><code>Map</code></a>，具有默认的迭代行为，而其他类型（例如 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" rel="noopener noreferrer"><code>Object</code></a>）则没有。</p>
+<ul><li><span>用户定义的可迭代对象可以在 <code>for...of</code> 循环或扩展语法中照常使用。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">const myIterable = {
+  *[Symbol.iterator]() {
+    yield 1;
+    yield 2;
+    yield 3;
+  },
+};</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">for (const value of myIterable) {
+console.log(value);
+}
+// 1
+// 2
+// 3
+
+[...myIterable]; // [1, 2, 3]</code></pre></div>
+<h2 id="javascript模块"><a class="anchor" href="#javascript模块" aria-hidden="true">#</a>JavaScript模块</h2>
+<p>你可以导出函数、var、let、const和类。它们必须是顶层项目，你不能在函数内部使用 <code>export</code>。一个更方便的导出所有项目的方法是在模块文件末尾使用单个 <code>export</code>语句后跟大括号包裹的、逗号分隔的功能列表。例如:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">export { name, draw, reportArea, reportPerimeter };</code></pre></div>
+<h3 id="加载非js资源"><a class="anchor" href="#加载非js资源" aria-hidden="true">#</a>加载非Js资源</h3>
+<p>统一模块架构带来的一个令人兴奋的特性是能够将非 JavaScript 资源作为模块加载。例如，你可以将 JSON 作为 JavaScript 对象导入，或者将 CSS 作为 <a href="https://mdn.org.cn/en-US/docs/Web/API/CSSStyleSheet" target="_blank" rel="noopener noreferrer"><code>CSSStyleSheet</code></a> 对象导入。</p>
+<p>要导入 JSON、CSS 或其他类型的资源，请使用<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Statements/import/with" target="_blank" rel="noopener noreferrer">导入属性</a>语法：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import colors from &quot;./colors.json&quot; with { type: &quot;json&quot; };
+import styles from &quot;./styles.css&quot; with { type: &quot;css&quot; };</code></pre></div>
+<h3 id="在html中应用模块"><a class="anchor" href="#在html中应用模块" aria-hidden="true">#</a>在HTML中应用模块</h3>
+<p>1.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;</code></pre></div>
+<ol><li><span>你也可以通过将 JavaScript 代码放在 <code>&lt;script&gt;</code> 元素的主体中，将模块的脚本直接嵌入到 HTML 文件中：</span></li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-html">&lt;script type=&quot;module&quot;&gt;
+  /* JavaScript module code here */
+&lt;/script&gt;</code></pre></div>
+<p>你只能在模块内部使用 <code>import</code> 和 <code>export</code> 语句，而不能在常规脚本中使用。如果你的 <code>&lt;script&gt;</code> 元素没有 <code>type=&quot;module&quot;</code> 属性并试图导入其他模块，将会抛出错误。例如：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-html">&lt;script&gt;
+  import _ from &quot;lodash&quot;; // SyntaxError: import declarations may only appear at top level of a module
+  // …
+&lt;/script&gt;
+&lt;script src=&quot;a-module-using-import-statements.js&quot;&gt;&lt;/script&gt;
+&lt;!-- SyntaxError: import declarations may only appear at top level of a module --&gt;</code></pre></div>
+<p>🚀️备注:模块及其依赖项可以通过在 <a href="https://mdn.org.cn/en-US/docs/Web/HTML/Element/link" target="_blank" rel="noopener noreferrer"><code>&lt;link&gt;</code></a> 元素中指定 <a href="https://mdn.org.cn/en-US/docs/Web/HTML/Attributes/rel/modulepreload" target="_blank" rel="noopener noreferrer"><code>rel=&quot;modulepreload&quot;</code></a> 来进行预加载。这可以在模块被使用时显著减少加载时间。</p>
+<h3 id="重命名导入和导出"><a class="anchor" href="#重命名导入和导出" aria-hidden="true">#</a>重命名导入和导出</h3>
+<p>在 <code>import</code> 和 <code>export</code> 语句的大括号内，你可以使用关键字 <code>as</code> 加上一个新的特性名称，来改变你在顶层模块中将使用的特性标识名称。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// -- module.js --
+export { function1 as newFunctionName, function2 as anotherNewFunctionName };
+
+// -- main.js --
+import { newFunctionName, anotherNewFunctionName } from &quot;./modules/module.js&quot;;</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// -- module.js --
+export { function1, function2 };
+
+// -- main.js --
+import {
+  function1 as newFunctionName,
+  function2 as anotherNewFunctionName,
+} from &quot;./modules/module.js&quot;;</code></pre></div>
+<h3 id="创建模块对象"><a class="anchor" href="#创建模块对象" aria-hidden="true">#</a>创建模块对象</h3>
+<p>一个更好的解决方案是将每个模块的功能导入到一个模块对象中。以下语法形式可以做到这一点：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import * as Module from &quot;./modules/module.js&quot;;</code></pre></div>
+<p>这会获取 <code>module.js</code>中所有可用的导出，并将它们作为对象 <code>Module</code>的成员提供，从而有效地为它创建了自己的命名空间。例如:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">Module.function1();
+Module.function2();</code></pre></div>
+<h3 id="模块与类"><a class="anchor" href="#模块与类" aria-hidden="true">#</a>模块与类</h3>
+<p>正如我们前面提到的，你也可以导出和导入类.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">class Square {
+  constructor(ctx, listId, length, x, y, color) {
+    // …
+  }
+
+  draw() {
+    // …
+  }
+
+  // …
+}</code></pre></div>
+<p>然后我们导出它:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">export { square };</code></pre></div>
+<p>导入时</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import { Square } from &quot;./modules/square.js&quot;;</code></pre></div>
+<h3 id="模块聚合"><a class="anchor" href="#模块聚合" aria-hidden="true">#</a>模块聚合</h3>
+<p>有时，你会想要将多个模块聚合在一起。你可能会有多层级的依赖关系，而你希望简化这些关系，将几个子模块合并到一个父模块中。</p>
+<p>在每个子模块中，导出的形式都是相同的。接下来是聚合部分。在 <a href="https://github.com/mdn/js-examples/blob/main/module-examples/module-aggregation/modules/shapes.js" target="_blank" rel="noopener noreferrer"><code>shapes.js</code></a> 文件内部，我们包含了以下代码行：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">export { Square } from &quot;./shapes/square.js&quot;;
+export { Triangle } from &quot;./shapes/triangle.js&quot;;
+export { Circle } from &quot;./shapes/circle.js&quot;;</code></pre></div>
+<p>这些代码行从各个子模块中获取导出，并有效地使它们可以从 <code>shapes.js</code> 模块中获得。所以现在在 <code>main.js</code> 文件中，我们可以通过替换,用下面这一行代码来访问所有三个模块类：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import { Square, Circle, Triangle } from &quot;./modules/shapes.js&quot;;</code></pre></div>
+<h3 id="动态模块加载"><a class="anchor" href="#动态模块加载" aria-hidden="true">#</a>动态模块加载</h3>
+<p>这允许你只在需要时动态加载模块，而不必预先加载所有内容。这个新功能允许你将 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank" rel="noopener noreferrer"><code>import()</code></a> 作为函数调用，并将模块的路径作为参数传递给它。它返回一个 <a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer"><code>Promise</code></a>，该 Promise 会兑现为一个模块对象（参见<a href="https://mdn.org.cn/en-US/docs/Web/JavaScript/Guide/Modules#creating_a_module_object" target="_blank" rel="noopener noreferrer">创建模块对象</a>），从而让你能够访问该对象的导出。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">import(&quot;./modules/myModule.js&quot;).then((module) =&gt; {
+  // Do something with the module.
+});</code></pre></div>
+<p>🚀️<strong>备注：</strong> 动态导入在浏览器主线程、共享 worker 和专用 worker 中是允许的。但是，如果在 service worker 或 worklet 中调用 <code>import()</code>，将会抛出错误。</p>
+<p>动态导入的另一个优点是它们始终可用，即使在脚本环境中也是如此。因此，如果你在 HTML 中有一个现有的 <code>&lt;script&gt;</code> 标签，且没有 <code>type=&quot;module&quot;</code>，你仍然可以通过动态导入来重用以模块形式分发的代码。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-html">&lt;script&gt;
+  import(&quot;./modules/square.js&quot;).then((module) =&gt; {
+    // Do something with the module.
+  });
+  // Other code that operates on the global scope and is not
+  // ready to be refactored into modules yet.
+  var btn = document.querySelector(&quot;.square&quot;);
+&lt;/script&gt;</code></pre></div>
+<h3 id="顶层await"><a class="anchor" href="#顶层await" aria-hidden="true">#</a>顶层await</h3>
+<p>它允许模块像大型<a href="https://mdn.org.cn/en-US/docs/Learn/JavaScript/Asynchronous/Introducing" target="_blank" rel="noopener noreferrer">异步函数</a>一样工作，这意味着代码可以在父模块使用前被求值，但不会阻塞兄弟模块的加载。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-js">// fetch request
+const colors = fetch(&quot;../data/colors.json&quot;).then((response) =&gt; response.json());
+
+export default await colors;</code></pre></div>
+<p>我们在指定要导出的常量 <code>colors</code> 之前使用了关键字 <code>await</code>。这意味着任何包含此模块的其他模块都会等到 <code>colors</code> 下载并解析完毕后才会使用它。</p>
+<h3 id="循环导入"><a class="anchor" href="#循环导入" aria-hidden="true">#</a>循环导入</h3>
+<p>一些常见的消除循环的技术有：</p>
+<ul><li><span>将两个模块合并成一个。</span></li><li><span>将共享代码移动到第三个模块中。</span></li><li><span>将一些代码从一个模块移动到另一个模块。 然而，如果库之间相互依赖，也可能出现循环导入，这种情况更难修复。</span></li></ul>
+<h3 id="故障排除"><a class="anchor" href="#故障排除" aria-hidden="true">#</a>故障排除</h3>
+<ul><li><span><code>.mjs</code> 文件需要以 <code>text/javascript</code> 的 MIME 类型（或其他与 JavaScript 兼容的 MIME 类型，但推荐使用 <code>text/javascript</code>）加载，否则你会收到一个严格的 MIME 类型检查错误，如“服务器响应了非 JavaScript MIME 类型”。</span></li><li><span>如果你尝试在本地加载 HTML 文件（即，使用 <code>file://</code> URL），由于 JavaScript 模块的安全要求，你会遇到 CORS 错误。你需要通过服务器进行测试。GitHub Pages 是理想的选择，因为它还会以正确的 MIME 类型提供 <code>.mjs</code> 文件。</span></li></ul>
+<hr>
+<h2 id="相关文档"><a class="anchor" href="#相关文档" aria-hidden="true">#</a>相关文档</h2>
+<ul><li><span>JavaScript面试题 — 对应的面试题汇总</span></li><li><span><a href="react.html">React学习</a> — 基于 JavaScript 的主流前端框架</span></li><li><span><a href="typescript.html">TypeScript学习</a> — JavaScript 的超集，添加静态类型</span></li><li><span>AI Agent学习路线 — 本笔记是 Agent 路线的前置编程基础</span></li><li><span>前端学习索引 — 编程学习总导航</span></li></ul>
+      <nav class="pager-nav" aria-label="翻页"><a class="pager prev" href="../frontend/typescript.html"><span class="pager-dir">上一页</span><span class="pager-title">TypeScript</span></a><span class="pager placeholder"></span></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

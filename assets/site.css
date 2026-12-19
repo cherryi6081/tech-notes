@@ -147,6 +147,20 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.pages .nav-label {
+  margin: 12px 0 2px;
+}
+
+.pages .nav-label:first-child {
+  margin-top: 0;
+}
+
+.nav-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .page-link {
   display: block;
   padding: 8px 12px;
@@ -411,6 +425,16 @@ a:hover {
   margin: 40px 0;
   border: none;
   border-top: 1px solid var(--line);
+}
+
+.doc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
 }
 
 .doc code {

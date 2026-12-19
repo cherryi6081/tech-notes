@@ -14,13 +14,27 @@ const SITE = {
 };
 
 const PAGES = [
-  { src: 'README.md', out: 'index.html', nav: '首页', desc: '目录与阅读入口' },
-  { src: 'frontend/react.md', out: 'frontend/react.html', nav: 'React', desc: '官方文档学习笔记' },
+  { src: 'README.md', out: 'index.html', nav: '首页', desc: '目录与阅读入口', group: '' },
+  {
+    src: 'frontend/react.md',
+    out: 'frontend/react.html',
+    nav: 'React',
+    desc: '官方文档学习笔记',
+    group: '前端',
+  },
   {
     src: 'frontend/typescript.md',
     out: 'frontend/typescript.html',
     nav: 'TypeScript',
     desc: 'TypeScript 手册',
+    group: '前端',
+  },
+  {
+    src: 'frontend/javascript.md',
+    out: 'frontend/javascript.html',
+    nav: 'JavaScript',
+    desc: 'MDN 文档学习笔记',
+    group: '前端',
   },
 ];
 
@@ -49,11 +63,11 @@ function linkHref(href) {
 
 function inline(text) {
   const codes = [];
-  let s = text.replace(/`([^`\n]+)`/g, (_m, c) => {
+  let s = text.replace(/\\([\\`*_[\]()#+\-.!<>~|])/g, '$1');
+  s = s.replace(/`([^`\n]+)`/g, (_m, c) => {
     codes.push(c);
     return '\u0000' + (codes.length - 1) + '\u0000';
   });
-  s = s.replace(/\\([\\`*_[\]()#+\-.!<>~|])/g, '$1');
   s = esc(s);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => {
     const out = linkHref(href);
@@ -334,15 +348,28 @@ function buildPage(page, parsed, index) {
   const titleText = parsed.title || SITE.title;
   const docTitle = page.out === 'index.html' ? SITE.title : `${titleText} · ${SITE.title}`;
 
+  let currentGroup = '';
   const pageLinks = PAGES.map((p) => {
+    let head = '';
+    if (p.group && p.group !== currentGroup) {
+      head = `<p class="nav-label">${esc(p.group)}</p>`;
+      currentGroup = p.group;
+    }
     const active = p.out === page.out ? ' is-active' : '';
-    return `<a class="page-link${active}" href="${rel}${p.out}"><span class="page-name">${esc(p.nav)}</span><span class="page-desc">${esc(p.desc)}</span></a>`;
+    return (
+      head +
+      `<a class="page-link${active}" href="${rel}${p.out}"><span class="page-name">${esc(p.nav)}</span><span class="page-desc">${esc(p.desc)}</span></a>`
+    );
   }).join('');
 
   const sections = parsed.toc
     .filter((t) => t.level <= 3)
     .map((t) => `<li class="lvl-${t.level}"><a href="#${t.id}" data-id="${t.id}">${inline(t.text)}</a></li>`)
     .join('');
+
+  const sectionsHtml = sections
+    ? `<p class="nav-label">本页内容</p>\n      <ol id="tocList">${sections}</ol>`
+    : '<p class="nav-label">本页内容</p>\n      <p class="nav-empty">本页未设置小标题</p>';
 
   const prev = PAGES[index - 1];
   const next = PAGES[index + 1];
@@ -387,8 +414,7 @@ ${pageLinks}
     </nav>
 
     <nav class="sections" aria-label="本章目录">
-      <p class="nav-label">本页内容</p>
-      <ol id="tocList">${sections}</ol>
+${sectionsHtml}
     </nav>
 
     <div class="side-foot">
