@@ -377,6 +377,13 @@ a:hover {
   color: var(--text-soft);
 }
 
+.doc mark {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--mark);
+  color: inherit;
+}
+
 .doc strong {
   color: var(--text);
   font-weight: 650;

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 学习文档 · 技术笔记</title>
+<meta name="description" content="前端 · 工具链 · 面试 学习笔记。版本控制与分支工作流">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">Git</span>
+  <button class="theme-btn icon" id="themeBtnMobile" type="button" aria-label="切换主题">◐</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <a class="brand-link" href="../index.html">技术笔记</a>
+      <p class="brand-sub">前端 · 工具链 · 面试 学习笔记</p>
+    </div>
+
+    <nav class="pages" aria-label="文档">
+<a class="page-link" href="../index.html"><span class="page-name">首页</span><span class="page-desc">目录与阅读入口</span></a><p class="nav-label">前端</p><a class="page-link" href="../frontend/react.html"><span class="page-name">React</span><span class="page-desc">官方文档学习笔记</span></a><a class="page-link" href="../frontend/typescript.html"><span class="page-name">TypeScript</span><span class="page-desc">TypeScript 手册</span></a><a class="page-link" href="../frontend/javascript.html"><span class="page-name">JavaScript</span><span class="page-desc">MDN 文档学习笔记</span></a><p class="nav-label">工具链</p><a class="page-link is-active" href="../tooling/git.html"><span class="page-name">Git</span><span class="page-desc">版本控制与分支工作流</span></a>
+    </nav>
+
+    <nav class="sections" aria-label="本章目录">
+<p class="nav-label">本页内容</p>
+      <ol id="tocList"><li class="lvl-2"><a href="#起步" data-id="起步">起步</a></li><li class="lvl-2"><a href="#用户信息" data-id="用户信息">用户信息</a></li><li class="lvl-2"><a href="#检查配置信息" data-id="检查配置信息">检查配置信息</a></li><li class="lvl-2"><a href="#自定义喜欢的编辑器" data-id="自定义喜欢的编辑器">自定义喜欢的编辑器</a></li><li class="lvl-2"><a href="#获取帮助" data-id="获取帮助">获取帮助</a></li><li class="lvl-2"><a href="#git基础" data-id="git基础">Git基础</a></li><li class="lvl-2"><a href="#获取git仓库" data-id="获取git仓库">获取Git仓库</a></li><li class="lvl-2"><a href="#克隆现有的仓库" data-id="克隆现有的仓库">克隆现有的仓库</a></li><li class="lvl-2"><a href="#检查当前文件状态" data-id="检查当前文件状态">检查当前文件状态</a></li><li class="lvl-2"><a href="#暂存已修改的文件" data-id="暂存已修改的文件">暂存已修改的文件</a></li><li class="lvl-3"><a href="#取消暂存的文件" data-id="取消暂存的文件">取消暂存的文件</a></li><li class="lvl-3"><a href="#取消对文件的修改" data-id="取消对文件的修改">取消对文件的修改</a></li><li class="lvl-2"><a href="#忽略文件" data-id="忽略文件">忽略文件</a></li><li class="lvl-2"><a href="#查看已暂存和未暂存的修改" data-id="查看已暂存和未暂存的修改">查看已暂存和未暂存的修改</a></li><li class="lvl-2"><a href="#移除文件" data-id="移除文件">移除文件</a></li><li class="lvl-2"><a href="#查看提交历史" data-id="查看提交历史">查看提交历史</a></li><li class="lvl-3"><a href="#撤销操作" data-id="撤销操作">撤销操作</a></li><li class="lvl-2"><a href="#作者和提交者的区别" data-id="作者和提交者的区别">作者和提交者的区别</a></li><li class="lvl-2"><a href="#远程仓库的使用" data-id="远程仓库的使用">远程仓库的使用</a></li><li class="lvl-2"><a href="#添加远程仓库" data-id="添加远程仓库">添加远程仓库</a></li><li class="lvl-2"><a href="#从远程仓库中抓取与拉取" data-id="从远程仓库中抓取与拉取">从远程仓库中抓取与拉取</a></li><li class="lvl-3"><a href="#推送到远程仓库" data-id="推送到远程仓库">推送到远程仓库</a></li><li class="lvl-3"><a href="#查看某个远程仓库的更多信息" data-id="查看某个远程仓库的更多信息">查看某个远程仓库的更多信息</a></li><li class="lvl-3"><a href="#远程仓库的重命名与删除" data-id="远程仓库的重命名与删除">远程仓库的重命名与删除</a></li><li class="lvl-2"><a href="#打标签" data-id="打标签">打标签</a></li><li class="lvl-3"><a href="#列出标签" data-id="列出标签">列出标签</a></li><li class="lvl-2"><a href="#创建标签" data-id="创建标签">创建标签</a></li><li class="lvl-3"><a href="#后期打标签" data-id="后期打标签">后期打标签</a></li><li class="lvl-3"><a href="#共享标签" data-id="共享标签">共享标签</a></li><li class="lvl-3"><a href="#删除标签" data-id="删除标签">删除标签</a></li><li class="lvl-3"><a href="#检出标签" data-id="检出标签">检出标签</a></li><li class="lvl-2"><a href="#分支简介" data-id="分支简介">分支简介</a></li><li class="lvl-3"><a href="#分支创建" data-id="分支创建">分支创建</a></li><li class="lvl-3"><a href="#分支删除" data-id="分支删除">分支删除</a></li><li class="lvl-3"><a href="#分支切换" data-id="分支切换">分支切换</a></li><li class="lvl-2"><a href="#分支的新建与合并" data-id="分支的新建与合并">分支的新建与合并</a></li><li class="lvl-3"><a href="#一次合并-提交不止一个父提交" data-id="一次合并-提交不止一个父提交">一次合并 提交（不止一个父提交）</a></li><li class="lvl-3"><a href="#遇到冲突时的分支合并" data-id="遇到冲突时的分支合并">遇到冲突时的分支合并</a></li><li class="lvl-3"><a href="#分支管理" data-id="分支管理">分支管理</a></li><li class="lvl-3"><a href="#跟踪分支" data-id="跟踪分支">跟踪分支</a></li><li class="lvl-3"><a href="#删除远程分支" data-id="删除远程分支">删除远程分支</a></li><li class="lvl-2"><a href="#变基" data-id="变基">变基</a></li><li class="lvl-3"><a href="#用变基解决变基" data-id="用变基解决变基">用变基解决变基</a></li><li class="lvl-2"><a href="#服务器上的git" data-id="服务器上的git">服务器上的GIT</a></li><li class="lvl-2"><a href="#协议" data-id="协议">协议</a></li><li class="lvl-3"><a href="#本地协议" data-id="本地协议">本地协议</a></li><li class="lvl-2"><a href="#向一个项目贡献" data-id="向一个项目贡献">向一个项目贡献</a></li><li class="lvl-2"><a href="#提交准则" data-id="提交准则">提交准则</a></li><li class="lvl-2"><a href="#维护项目" data-id="维护项目">维护项目</a></li><li class="lvl-3"><a href="#应用来自邮件的补丁" data-id="应用来自邮件的补丁">应用来自邮件的补丁</a></li><li class="lvl-3"><a href="#变基与拣选工作流" data-id="变基与拣选工作流">变基与拣选工作流</a></li><li class="lvl-3"><a href="#rerere" data-id="rerere">Rerere</a></li><li class="lvl-3"><a href="#为发布打标签" data-id="为发布打标签">为发布打标签</a></li><li class="lvl-3"><a href="#生成一个构建号" data-id="生成一个构建号">生成一个构建号</a></li><li class="lvl-3"><a href="#准备一次发布" data-id="准备一次发布">准备一次发布</a></li><li class="lvl-3"><a href="#制作提交简报" data-id="制作提交简报">制作提交简报</a></li><li class="lvl-2"><a href="#github" data-id="github">GITHUB</a></li><li class="lvl-2"><a href="#对项目作出贡献" data-id="对项目作出贡献">对项目作出贡献</a></li><li class="lvl-3"><a href="#派生项目" data-id="派生项目">派生项目</a></li><li class="lvl-2"><a href="#维护项目-2" data-id="维护项目-2">维护项目</a></li><li class="lvl-3"><a href="#创建新的版本库" data-id="创建新的版本库">创建新的版本库</a></li><li class="lvl-3"><a href="#特殊文件" data-id="特殊文件">特殊文件</a></li><li class="lvl-3"><a href="#贡献contributing" data-id="贡献contributing">贡献CONTRIBUTING</a></li><li class="lvl-2"><a href="#git工具" data-id="git工具">Git工具</a></li><li class="lvl-2"><a href="#简短的sha-1" data-id="简短的sha-1">简短的SHA-1</a></li><li class="lvl-2"><a href="#祖先引用" data-id="祖先引用">祖先引用</a></li><li class="lvl-2"><a href="#提交区间" data-id="提交区间">提交区间</a></li><li class="lvl-3"><a href="#双点" data-id="双点">双点</a></li><li class="lvl-3"><a href="#多点" data-id="多点">多点</a></li><li class="lvl-3"><a href="#三点" data-id="三点">三点</a></li><li class="lvl-2"><a href="#贮藏与清理" data-id="贮藏与清理">贮藏与清理</a></li><li class="lvl-2"><a href="#清理工作目录" data-id="清理工作目录">清理工作目录</a></li><li class="lvl-3"><a href="#git-grep" data-id="git-grep">Git Grep</a></li><li class="lvl-3"><a href="#git日志搜索" data-id="git日志搜索">Git日志搜索</a></li><li class="lvl-2"><a href="#重写历史" data-id="重写历史">重写历史</a></li><li class="lvl-3"><a href="#核武器级选项filter-branch" data-id="核武器级选项filter-branch">核武器级选项：filter-branch</a></li><li class="lvl-2"><a href="#重置揭秘" data-id="重置揭秘">重置揭秘</a></li><li class="lvl-3"><a href="#reset" data-id="reset">reset</a></li><li class="lvl-2"><a href="#合并冲突" data-id="合并冲突">合并冲突</a></li><li class="lvl-3"><a href="#中断一次合并" data-id="中断一次合并">中断一次合并</a></li><li class="lvl-2"><a href="#git内部原理" data-id="git内部原理">Git内部原理</a></li><li class="lvl-2"><a href="#数据恢复" data-id="数据恢复">数据恢复</a></li></ol>
+    </nav>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <span class="theme-icon">◐</span><span id="themeLabel">深色</span>
+      </button>
+      <a class="repo-link" href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </div>
+  </aside>
+
+  <main class="content" id="top">
+    <article class="doc">
+      <header class="hero">
+        <p class="eyebrow">Git</p>
+        <h1>Git 学习文档</h1>
+        <p class="hero-sub">版本控制与分支工作流</p>
+      </header>
+<h2 id="起步"><a class="anchor" href="#起步" aria-hidden="true">#</a>起步</h2>
+<h2 id="用户信息"><a class="anchor" href="#用户信息" aria-hidden="true">#</a>用户信息</h2>
+<p>安装完Git后设置用户名和邮件地址:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git config --global user.name &quot;Cherryi&quot;
+$ git config --global user.email 
+cherryi@example.com</code></pre></div>
+<p>当你想针对特定项目使用不同的用户名称与邮件地址时，可以在那个项目目录下运行没有<code>-global</code>选项的命令来配置。</p>
+<h2 id="检查配置信息"><a class="anchor" href="#检查配置信息" aria-hidden="true">#</a>检查配置信息</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git config --list</code></pre></div>
+<p>通过输入<code>git config &lt;key&gt;</code>来检查Git的某一项配置:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git config user.name</code></pre></div>
+<h2 id="自定义喜欢的编辑器"><a class="anchor" href="#自定义喜欢的编辑器" aria-hidden="true">#</a>自定义喜欢的编辑器</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git config --global core.editor</code></pre></div>
+<h2 id="获取帮助"><a class="anchor" href="#获取帮助" aria-hidden="true">#</a>获取帮助</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git help config</code></pre></div>
+<h2 id="git基础"><a class="anchor" href="#git基础" aria-hidden="true">#</a>Git基础</h2>
+<h2 id="获取git仓库"><a class="anchor" href="#获取git仓库" aria-hidden="true">#</a>获取Git仓库</h2>
+<p>通常有两种获取Git仓库的方式：</p>
+<ul><li><span>将尚未进行版本控制的本地目录转换为Git仓库：</span></li></ul>
+<p>进入本地目录后执行</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git init</code></pre></div>
+<p>该命令将在目录中创建一个子目录<code>.git</code>。</p>
+<ul><li><span>从其他服务器上<strong>克隆</strong>一个已经存在的Git仓库</span></li></ul>
+<h2 id="克隆现有的仓库"><a class="anchor" href="#克隆现有的仓库" aria-hidden="true">#</a>克隆现有的仓库</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git clone &lt;url&gt;</code></pre></div>
+<p>如果想在克隆远程仓库的时候自定义本地仓库的名字，可以通过额外的参数指定新的目录名：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git clone &lt;url&gt; mylibgit</code></pre></div>
+<h2 id="检查当前文件状态"><a class="anchor" href="#检查当前文件状态" aria-hidden="true">#</a>检查当前文件状态</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git status</code></pre></div>
+<p><strong>如果你使用<code>git status -s</code>命令或<code>git status --short</code>命令，你将得到一种格式更为紧凑的输出</strong>。</p>
+<h2 id="暂存已修改的文件"><a class="anchor" href="#暂存已修改的文件" aria-hidden="true">#</a>暂存已修改的文件</h2>
+<p><mark><strong>提交以最后一次运行<code>git add</code>命令时暂存的那个版本，而不是你运行<code>git commit</code>时，在工作目录中的当前版本。</strong></mark></p>
+<p><strong>Git提供了一个跳过使用暂存区域的方式，只要在提交的时候，给<code>git commit</code>加上-a选项，Git就会自动把所有已跟踪的文件暂存起来一并提交。</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git commit -a </code></pre></div>
+<p>-m选项表示添加提交备注。若没有显示指定，Git 会自动打开一个文本编辑器（默认是 vim 或配置的 <code>core.editor</code>），让你在编辑器中写提交消息。保存退出后才会真正提交。</p>
+<h3 id="取消暂存的文件"><a class="anchor" href="#取消暂存的文件" aria-hidden="true">#</a>取消暂存的文件</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git reset HEAD &lt;file&gt;</code></pre></div>
+<h3 id="取消对文件的修改"><a class="anchor" href="#取消对文件的修改" aria-hidden="true">#</a>取消对文件的修改</h3>
+<p>将文件还原成上次提交的样子（刚克隆完的样子，或者刚把它放入工作目录时的样子）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout -- &lt;file&gt;</code></pre></div>
+<h2 id="忽略文件"><a class="anchor" href="#忽略文件" aria-hidden="true">#</a>忽略文件</h2>
+<p>我们可以创建一个名为<code>.gitignore</code>的文件，列出要忽略的文件的模式。</p>
+<h2 id="查看已暂存和未暂存的修改"><a class="anchor" href="#查看已暂存和未暂存的修改" aria-hidden="true">#</a>查看已暂存和未暂存的修改</h2>
+<p>此命令比较的是<mark>工作目录中当前文件</mark>和<mark>暂存区快照</mark>之间的差异，也就是修改之后还没有暂存起来的内容：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git diff </code></pre></div>
+<p>若要查看已暂存的将要添加到下次提交里的内容，可以用<code>git diff --staged</code>命令。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git diff --staged</code></pre></div>
+<h2 id="移除文件"><a class="anchor" href="#移除文件" aria-hidden="true">#</a>移除文件</h2>
+<p>连带从工作目录中删除指定文件：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git rm</code></pre></div>
+<p>另外一种情况是，我们想把文件从Git仓库中删除（暂存区删除），但仍然希望保留在当前工作目录中（想让文件保留在磁盘中，但不想让Git继续跟踪）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git rm --cached README</code></pre></div>
+<h2 id="查看提交历史"><a class="anchor" href="#查看提交历史" aria-hidden="true">#</a>查看提交历史</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log</code></pre></div>
+<ul><li><span><code>-p/-patch</code>会显示每次提交所引入的差异（按补丁的格式输出），你也可以限制显示的日志条目数量，例如使用<code>-2</code>选项来只显示最近的两次提交。</span></li><li><span><code>-stat</code>选项为<code>git log</code>附带一系列的总结性选项。在每次提交的下面列出所有被修改的文件、有多少文件被修改了以及被修改过的文件哪些行被移除或是添加了。在每次提交的最后还有一个总结。</span></li><li><span><code>-pretty</code>选项可以使用不同于默认格式的方式显示提交历史。这个选项有一些内建的子选项供你使用。比如<code>oneline</code>会将每个提交放在一行显示，在大量浏览时非常有用。<code>format</code>还可以定制记录的显示格式。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log --pretty=format:&quot;%h -%an,%ar:%s&quot;</code></pre></div>
+<ul><li><span><code>--since</code>和<code>--until</code>可以按照时间作限制。</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log --since=2.weeks</code></pre></div>
+<p>假设你想找出添加或删除了对某一个特定函数的引用的提交：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log -S function_name</code></pre></div>
+<h3 id="撤销操作"><a class="anchor" href="#撤销操作" aria-hidden="true">#</a>撤销操作</h3>
+<p>运行带有amend选项的提交命令来重新提交：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git commit --amend</code></pre></div>
+<h2 id="作者和提交者的区别"><a class="anchor" href="#作者和提交者的区别" aria-hidden="true">#</a>作者和提交者的区别</h2>
+<p>作者指的是实际作出修改的人，提交者指的是最后将此工作成果提交到仓库的人。</p>
+<h2 id="远程仓库的使用"><a class="anchor" href="#远程仓库的使用" aria-hidden="true">#</a>远程仓库的使用</h2>
+<h2 id="添加远程仓库"><a class="anchor" href="#添加远程仓库" aria-hidden="true">#</a>添加远程仓库</h2>
+<p>运行<code>git remote add &lt;shortname&gt; &lt;url&gt;</code>添加一个新的远程Git仓库，同时指定一个方便使用的简写：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git remote add &lt;shortname&gt; &lt;url&gt;</code></pre></div>
+<p>如果你想<mark>拉取Paul的仓库中有但你没有</mark>的信息，可以运行：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git fetch pb</code></pre></div>
+<h2 id="从远程仓库中抓取与拉取"><a class="anchor" href="#从远程仓库中抓取与拉取" aria-hidden="true">#</a>从远程仓库中抓取与拉取</h2>
+<p><em><code>git fetch origin</code>命令只会将数据下载到你的本地仓库，它并<mark>不会自动合并或修改</mark>你当前的工作。</em></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git fetch &lt;remote&gt;</code></pre></div>
+<p>如果你使用<code>clone</code>命令克隆了一个仓库，命令会自动将其添加为远程仓库并<em>默认以&quot;origin&quot;为简写。</em></p>
+<p><strong>使用<code>git pull</code>命令来自动抓取后合并该远程分支到当前分支。</strong></p>
+<h3 id="推送到远程仓库"><a class="anchor" href="#推送到远程仓库" aria-hidden="true">#</a>推送到远程仓库</h3>
+<p>当你想分享你的项目时，必须将其推送到上游：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git push &lt;remote&gt; &lt;branch&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-info</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-info">如果并不想让远程仓库上的分支叫做serverfix，可以运行：git push origin serverfix:awesomebranch 来将本地的分支推送到远程仓库上。</code></pre></div>
+<h3 id="查看某个远程仓库的更多信息"><a class="anchor" href="#查看某个远程仓库的更多信息" aria-hidden="true">#</a>查看某个远程仓库的更多信息</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git remote show &lt;remote&gt;</code></pre></div>
+<h3 id="远程仓库的重命名与删除"><a class="anchor" href="#远程仓库的重命名与删除" aria-hidden="true">#</a>远程仓库的重命名与删除</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git remote rename pb paul</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git remote remove paul</code></pre></div>
+<h2 id="打标签"><a class="anchor" href="#打标签" aria-hidden="true">#</a>打标签</h2>
+<h3 id="列出标签"><a class="anchor" href="#列出标签" aria-hidden="true">#</a>列出标签</h3>
+<p>这个命令以字母顺序列出标签：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag</code></pre></div>
+<h2 id="创建标签"><a class="anchor" href="#创建标签" aria-hidden="true">#</a>创建标签</h2>
+<p>Git支持两种标签：轻量标签与附注标签。</p>
+<h4 id="轻量标签"><a class="anchor" href="#轻量标签" aria-hidden="true">#</a>轻量标签</h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag v1.4-lw</code></pre></div>
+<h4 id="附注标签"><a class="anchor" href="#附注标签" aria-hidden="true">#</a>附注标签</h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag -a v1.4 -m &quot;my version 1.4&quot;</code></pre></div>
+<h3 id="后期打标签"><a class="anchor" href="#后期打标签" aria-hidden="true">#</a>后期打标签</h3>
+<p>假设你忘记给项目打标签，你可以在之后补上标签。要在那个提交上打标签，需要在命令的末尾指定提交的验证和(或者部分校验和)：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag -a v1.2 9fceb02</code></pre></div>
+<h3 id="共享标签"><a class="anchor" href="#共享标签" aria-hidden="true">#</a>共享标签</h3>
+<p>默认情况下，<code>git push</code>命令并不会传送标签到远程仓库上。<mark>在创建完标签后你必须显示地推送标签到共享服务器上。</mark></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git push origin &lt;tagname&gt;</code></pre></div>
+<p>如果想要一次性推送很多标签，使用带有<code>--tags</code>选项的<code>git push</code>命令。这将会把所有不在远程仓库服务器上的标签全部传送到那里</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git push origin --tags</code></pre></div>
+<h3 id="删除标签"><a class="anchor" href="#删除标签" aria-hidden="true">#</a>删除标签</h3>
+<p>使用以下命令删除轻量标签（不会从远程仓库中删除）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag -d v1.4-lw</code></pre></div>
+<p>使用<code>git push &lt;remote&gt; :refs/tags/&lt;tagname&gt;</code>来更新你的远程仓库：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git push origin :refs/tags/&lt;tagname&gt;</code></pre></div>
+<h3 id="检出标签"><a class="anchor" href="#检出标签" aria-hidden="true">#</a>检出标签</h3>
+<p>如果你想查看某个标签所指向的文件版本：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout 2.0.0</code></pre></div>
+<p>虽然这会使你的仓库处于”分离头指针&quot;的状态。在“分离头指针&quot;状态下，如果你做了更改然后提交他们，标签不会发生变化，但你的提交将不属于任何分支，并且无法访问，除非通过确切的提交哈希才能访问。因此，如果你要进行更改（比如修改旧版本中的错误），那么你需要创建一个新分支：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout -b version2 v2.0.0</code></pre></div>
+<h2 id="分支简介"><a class="anchor" href="#分支简介" aria-hidden="true">#</a>分支简介</h2>
+<p>Git的分支实质上仅是&lt;u&gt;包含所指对象校验和（长度为40的SHA-1值字符串）的文件&lt;/u&gt;，所以它的创建和销毁都异常高效。创建一个新分支就相当于往一个文件中写入41个字节（40个字符和1个换行符）。</p>
+<h3 id="分支创建"><a class="anchor" href="#分支创建" aria-hidden="true">#</a>分支创建</h3>
+<p>Git创建分支只是为你创建了一个可以移动的新指针。<code>git branch</code>命令仅仅创建一个新分支，并不会自动切换到新分支中去：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git branch testing</code></pre></div>
+<p><em>名为<mark>HEAD的特殊指针</mark>指向当前所在的本地分支</em>（将HEAD想象为当前分支的别名）</p>
+<h3 id="分支删除"><a class="anchor" href="#分支删除" aria-hidden="true">#</a>分支删除</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git branch -d hotfix</code></pre></div>
+<h3 id="分支切换"><a class="anchor" href="#分支切换" aria-hidden="true">#</a>分支切换</h3>
+<p>切换到一个已存在的分支：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout testing</code></pre></div>
+<p>这样HEAD就指向<code>testing</code>分支了。</p>
+<blockquote><p>[!NOTE] 注意 分支切换会改变你工作目录中的文件</p></blockquote>
+<p>创建分支同时切换过去：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout -b &lt;newbranchname&gt;</code></pre></div>
+<h2 id="分支的新建与合并"><a class="anchor" href="#分支的新建与合并" aria-hidden="true">#</a>分支的新建与合并</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout master
+Swtched to branch 'master'
+$ git merge iss53</code></pre></div>
+<h3 id="一次合并-提交不止一个父提交"><a class="anchor" href="#一次合并-提交不止一个父提交" aria-hidden="true">#</a>一次合并 提交（不止一个父提交）</h3>
+<p>Git会使用两个分支的末端所指的快照以及这两个分支的公共祖先做一个简单的三方合并，Git将此次三方合并的结果做了一个新的快照并且自动创建一个新的提交指向它。</p>
+<h3 id="遇到冲突时的分支合并"><a class="anchor" href="#遇到冲突时的分支合并" aria-hidden="true">#</a>遇到冲突时的分支合并</h3>
+<p>在你解决了所有文件里的冲突后，对每个文件使用<code>git add</code>命令来将其标记为冲突已解决。</p>
+<blockquote><p>[!NOTE] 使用图形化工具解决冲突 ```powershell $ git mergetool ``` Git默认使用<code>opendiff</code>作为合并工具</p></blockquote>
+<h3 id="分支管理"><a class="anchor" href="#分支管理" aria-hidden="true">#</a>分支管理</h3>
+<p>不加任何参数运行<code>git branch</code>会得到当前所有分支的一个列表:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git branch</code></pre></div>
+<ul><li><span>查看每一个分支的最后一次提交:</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git branch -v</code></pre></div>
+<ul><li><span>查看哪些分支已经/没有合并到当前分支:</span></li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git branch --merged &lt;！branchname&gt;
+$ git branch --no-merged </code></pre></div>
+<h3 id="跟踪分支"><a class="anchor" href="#跟踪分支" aria-hidden="true">#</a>跟踪分支</h3>
+<p>设置已有的本地分支追踪远程分支可以使得它自动地拉取更新：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout -b &lt;branch&gt; &lt;remote&gt;/&lt;branch&gt;</code></pre></div>
+<h3 id="删除远程分支"><a class="anchor" href="#删除远程分支" aria-hidden="true">#</a>删除远程分支</h3>
+<p>从服务器上删除serverfix分支：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git push origin --delete serverfix</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">基本上这个命令做的只是从服务器上移除这个指针。Git服务器通常会保留数据一段时间直到垃圾回收运行。</code></pre></div>
+<h2 id="变基"><a class="anchor" href="#变基" aria-hidden="true">#</a>变基</h2>
+<p>之前介绍过，整合分支最容易的方法是merge命令，它会把两个分支的最新快照以及二者最近的公共祖先进行三方合并，合并的结果是生成一个新的快照（并提交）。其实，还有一种方法：<mark>使用<code>rebase</code>命令将提交到某一分支上的所有修改都移至另一分支上。</mark> 在这个例子中，你可以检出experiment分支然后将它变基到<code>master</code>分支上： <img src="../assets/git/20260808120453.png" alt="Pasted image 20260808120453" loading="lazy"></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git checkout experiment
+$ git rebase master</code></pre></div>
+<p>原理是首先找到这两个分支的最近公共祖先C2，然后对比当前分支相对于该祖先的历次提交，提取相应的修改并存为临时文件，然后将当前分支指向目标基底C3，最后以此将之前另存为临时文件的修改依序应用。 <img src="../assets/git/20260808120805.png" alt="Pasted image 20260808120805" loading="lazy"> 现在回到<code>master</code>分支，进行一次快进合并。 <img src="../assets/git/20260808121732.png" alt="Pasted image 20260808121732" loading="lazy"></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">变基使得提交历史更加整洁。 </code></pre></div>
+<blockquote><p>[!NOTE] 更有趣的变基例子 <img src="../assets/git/20260807124317.png" alt="Pasted image 20260807124317" loading="lazy"></p></blockquote>
+<p>假设你希望将client中的修改合并到主分支中并发布，但暂时不想合并server中的修改，这时可以使用:</p>
+<blockquote><p>```powershell $ git rebase --onto master server client ``` 在<code>master</code>分支上重放。</p></blockquote>
+<h3 id="用变基解决变基"><a class="anchor" href="#用变基解决变基" aria-hidden="true">#</a>用变基解决变基</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git pull --rebase</code></pre></div>
+<p><code>--rebase</code> 将本地的提交&quot;摘下来&quot;，放到远程最新提交的<strong>之上</strong>重新应用（本地提交排在远程之后）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang"></span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code>远程: A → B → C
+本地: A → B → D
+
+git pull --rebase 后:
+A → B → C → D'</code></pre></div>
+<p>历史变成<strong>干净的线性记录</strong>，没有多余的 merge commit。</p>
+<h2 id="服务器上的git"><a class="anchor" href="#服务器上的git" aria-hidden="true">#</a>服务器上的GIT</h2>
+<h2 id="协议"><a class="anchor" href="#协议" aria-hidden="true">#</a>协议</h2>
+<p>Git可以使用四种不同的协议来传输资料：</p>
+<ol><li><span>本地协议(Local)[最快的]</span></li><li><span>HTTP协议</span></li><li><span>SSH(Secure Shell)协议[需要加密授权]</span></li><li><span>Git协议</span></li></ol>
+<h3 id="本地协议"><a class="anchor" href="#本地协议" aria-hidden="true">#</a>本地协议</h3>
+<p>其中的远程版本库就是&lt;mark style=&quot;background: #ADCCFFA6;&quot;&gt;同一主机上的另一个目录&lt;/mark&gt;。</p>
+<h2 id="向一个项目贡献"><a class="anchor" href="#向一个项目贡献" aria-hidden="true">#</a>向一个项目贡献</h2>
+<h2 id="提交准则"><a class="anchor" href="#提交准则" aria-hidden="true">#</a>提交准则</h2>
+<ol><li><span>你的提交不应该包含任何空白错误。提交前，运行：</span></li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git diff --check</code></pre></div>
+<p>它将尽可能找到空白错误并为你列出来。</p>
+<h2 id="维护项目"><a class="anchor" href="#维护项目" aria-hidden="true">#</a>维护项目</h2>
+<h3 id="应用来自邮件的补丁"><a class="anchor" href="#应用来自邮件的补丁" aria-hidden="true">#</a>应用来自邮件的补丁</h3>
+<h4 id="使用apply命令应用补丁"><a class="anchor" href="#使用apply命令应用补丁" aria-hidden="true">#</a>使用<code>apply</code>命令应用补丁</h4>
+<p>如果你收到了一个使用<code>git diff</code>或<code>Unix diff</code>命令的变体创建的补丁，可以使用<code>git apply</code>命令来应用：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git apply /tmp/patch-ruby-client.patch</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-tip</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-tip">`git apply`采用了一种&quot;全部应用，否则就全部撤销&quot;的模型。并且，它不会为你创建提交——在运行之后，你需要手动暂存并提交补丁所引入的修改。在实际应用补丁前，你可以使用`git aplly --check`命令检查补丁是否可以顺利应用，如果没有产生输出则该补丁可以顺利应用。</code></pre></div>
+<h4 id="使用am命令应用补丁"><a class="anchor" href="#使用am命令应用补丁" aria-hidden="true">#</a>使用<code>am</code>命令应用补丁</h4>
+<ul><li><span>如果补丁的贡献者是一个Git用户，并且其能熟练使用<code>format-patch</code>命令来生成补丁。</span></li><li><span>只有对老式的补丁你才必须使用<code>git apply</code>命令。</span></li></ul>
+<p>要应用一个<code>format-patch</code>命令生成的补丁，你应该使用<code>git am</code>命令。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-hint</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-hint">a(Apply)m(Mailbox)</code></pre></div>
+<h3 id="变基与拣选工作流"><a class="anchor" href="#变基与拣选工作流" aria-hidden="true">#</a>变基与拣选工作流</h3>
+<p>Git中的拣选类似于对特定的某次提交的变基。这种方式在你只想引入&lt;mark style=&quot;background: #FFB86CA6;&quot;&gt;主题分支中的某个提交&lt;/mark&gt;，或者主题分支中只有一个提交，而你不想运行变基时很有用：</p>
+<p>假设你的项目提交历史类似: <img src="../assets/git/20260808122226.png" alt="Pasted image 20260808122226" loading="lazy"> 如果你希望提交<code>e43a6</code>到<code>master</code>分支，你可以运行:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git cherry-pick e43a6</code></pre></div>
+<p>现在你的历史会变成这样： <img src="../assets/git/20260808122628.png" alt="Pasted image 20260808122628" loading="lazy"></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-tip</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-tip">`git revert`本质上是一个逆向的`git cherry-pick`操作，本质上是撤销或者倒转。可以实现撤销一个合并提交。</code></pre></div>
+<h3 id="rerere"><a class="anchor" href="#rerere" aria-hidden="true">#</a>Rerere</h3>
+<p>重用已记录的冲突解决方案，启用rerere时，Git将会维护一些成功合并之前和之后的镜像，&lt;mark style=&quot;background: #ABF7F7A6;&quot;&gt;当Git发现之前已经修复过类似的冲突时，便会使用之前的修复方案&lt;/mark&gt;，无需你的干涉。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git config --global rerere.enabled true</code></pre></div>
+<h3 id="为发布打标签"><a class="anchor" href="#为发布打标签" aria-hidden="true">#</a>为发布打标签</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git tag -s v1.5 -m 'my signed 1.5 tag'</code></pre></div>
+<h3 id="生成一个构建号"><a class="anchor" href="#生成一个构建号" aria-hidden="true">#</a>生成一个构建号</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git describe master</code></pre></div>
+<h3 id="准备一次发布"><a class="anchor" href="#准备一次发布" aria-hidden="true">#</a>准备一次发布</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git archive master --prefix='project/' | gzip</code></pre></div>
+<p>也可以以类似的方式创建一个zip压缩包:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git archive master --prefix='project/' --format=zip &gt; 'git describe master'.zip</code></pre></div>
+<h3 id="制作提交简报"><a class="anchor" href="#制作提交简报" aria-hidden="true">#</a>制作提交简报</h3>
+<p>使用<code>git shortlog</code>命令可以快速生成一份包含从上次发布之后项目新增内容的修改日志类文档，它会对你给定范围内的所有提交进行总结：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git shortlog --no--merges master --not v1.0.1</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-tip</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-tip">比如，你的上一次发布名称是v1.0.1 那么下面的命令可以给出上次发布以来所有提交的总结。</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-info</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-info">SSH(Secure Shell)</code></pre></div>
+<h2 id="github"><a class="anchor" href="#github" aria-hidden="true">#</a>GITHUB</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">如果仅仅克隆共有项目，那么你就不用注册——刚刚我们创建账户是为了以后fork其他项目，以及推送我们自己的修改。</code></pre></div>
+<h2 id="对项目作出贡献"><a class="anchor" href="#对项目作出贡献" aria-hidden="true">#</a>对项目作出贡献</h2>
+<h3 id="派生项目"><a class="anchor" href="#派生项目" aria-hidden="true">#</a>派生项目</h3>
+<p>如果你想要参与某个项目，但是并没有推送权限，这时可以对这个项目进行“派生(Fork)”。GitHub会在你的空间中创建一个完全属于你的项目副本，并且你对其具有推送权限。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">通过这种方式，项目的管理者不再需要忙着把用户添加到贡献者列表并给予它们推送权限。人们可以通过创建拉取请求（Pull Request）来让他们的改动进入源版本库。</code></pre></div>
+<h2 id="维护项目-2"><a class="anchor" href="#维护项目-2" aria-hidden="true">#</a>维护项目</h2>
+<h3 id="创建新的版本库"><a class="anchor" href="#创建新的版本库" aria-hidden="true">#</a>创建新的版本库</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-attention</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-attention">通常对于公开的项目可以优先分享基于HTTPS的URL，因为用户克隆项目不需要有一个GitHub账号。如果你分享SSH URL，用户必须有一个账号并且上传SSH密钥才能访问你的项目。</code></pre></div>
+<h3 id="特殊文件"><a class="anchor" href="#特殊文件" aria-hidden="true">#</a>特殊文件</h3>
+<h4 id="readme"><a class="anchor" href="#readme" aria-hidden="true">#</a>README</h4>
+<p>可以是几乎任何GitHub可以识别的格式。例如，它可以是 README，README.md，README.asciidoc。如果GitHub在你的版本库中找到README文件，会把它在项目的首页渲染出来。它一般包含这些内容：</p>
+<ul><li><span>该项目的作用</span></li><li><span>如何配置与安装</span></li><li><span>如何使用和运行的例子</span></li><li><span>项目的许可证</span></li><li><span>如何向项目贡献力量</span></li></ul>
+<h3 id="贡献contributing"><a class="anchor" href="#贡献contributing" aria-hidden="true">#</a>贡献CONTRIBUTING</h3>
+<p>另一个GitHub可以识别的特殊文件是CONTRIBUTING文件。当有人开启一个合并请求时，GitHub会显示开启合并请求时有这个文件存在。这个的作用就是你可以在这里指出对于你的项目开启的合并请求你想要的/不想要的各种事情。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-tip</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-tip">别人在开启合并请求前可以读到这些指导方针。</code></pre></div>
+<h2 id="git工具"><a class="anchor" href="#git工具" aria-hidden="true">#</a>Git工具</h2>
+<h2 id="简短的sha-1"><a class="anchor" href="#简短的sha-1" aria-hidden="true">#</a>简短的SHA-1</h2>
+<p>Git可以为SHA-1值生成出简短且唯一的缩写。如果你在<code>git log</code>后加上<code>--abbrev-commit</code>参数，默认使用7个字符，不过有时为了避免SHA-1的歧义，会增加字符数：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log --abbrev-commit --pretty=online</code></pre></div>
+<p>通常8到10个字符就已经足够在一个项目中避免SHA-1的歧义。</p>
+<h2 id="祖先引用"><a class="anchor" href="#祖先引用" aria-hidden="true">#</a>祖先引用</h2>
+<p>在引用的尾部加上一个<code>^</code>/<code>~</code>字符，Git会将其解析为该引用的上一个提交。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">HEAD~与HEAD^是等价的，而区别在于你在后面加数字的时候:HEAD~2代表“第一父提交的第一父提交”，也就是&quot;祖父提交&quot;。d921970^2代表“d921970的第二父提交”，这个语法只适用于合并的提交。</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git show HEAD^</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-attention</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-attention">在Windows的cmd.exe中，^是一个特殊字符，因此需要双写 它或者将提交引用放在引号中：
+$ git show HEAD^^
+$ git show &quot;HEAD^&quot;</code></pre></div>
+<h2 id="提交区间"><a class="anchor" href="#提交区间" aria-hidden="true">#</a>提交区间</h2>
+<h3 id="双点"><a class="anchor" href="#双点" aria-hidden="true">#</a>双点</h3>
+<p>最常用的指明提交区间的语法是双点，可以让Git选出在一个分支中而不在另一个分支中的提交： <img src="../assets/git/20260810114241.png" alt="Pasted image 20260810114241" loading="lazy"></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log master..experiment</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">想要查看在experiment分支中而不在master分支中的提交。</code></pre></div>
+<h3 id="多点"><a class="anchor" href="#多点" aria-hidden="true">#</a>多点</h3>
+<p>有时候你可能需要两个以上的分支才能确定你所需要的修订，因此下列三个命令是等价的：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log refA..refB
+$ git log ^refA refB
+$ git log refB --not refA</code></pre></div>
+<h3 id="三点"><a class="anchor" href="#三点" aria-hidden="true">#</a>三点</h3>
+<p>可以选出被两个引用包含的但不是两者共有的提交：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log master...experiment</code></pre></div>
+<blockquote><p>[!NOTE] 这种情况下，<code>log</code>命令的一个常用参数是 --left-right，它会显示每个提交到底处于哪一侧的分支 ```powershell $ git log --left-right master...experiment &lt;F &lt;E &gt;D &gt;C</p></blockquote>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell"></code></pre></div>
+<h2 id="贮藏与清理"><a class="anchor" href="#贮藏与清理" aria-hidden="true">#</a>贮藏与清理</h2>
+<p>贮藏会处理工作目录的脏的状态——跟踪文件的修改与暂存的改动——然后将未完成的修改保存到一个栈上：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git stash</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">适用于现在想要切换分支，但是还不想要提交之前的工作</code></pre></div>
+<p>要查看贮藏的东西，可以使用：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git stash list</code></pre></div>
+<p>运行<code>git stash drop</code>加上要移除的贮藏的名字来移除它：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git stash drop stash@{0}</code></pre></div>
+<p>也可以运行<code>git stash pop</code>来应用贮藏然后立即从栈上扔掉它</p>
+<h2 id="清理工作目录"><a class="anchor" href="#清理工作目录" aria-hidden="true">#</a>清理工作目录</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git clean</code></pre></div>
+<p>它被设计为从工作目录中移除未被追踪的文件。</p>
+<h3 id="git-grep"><a class="anchor" href="#git-grep" aria-hidden="true">#</a>Git Grep</h3>
+<p>Git提供了一个<code>grep</code>命令，你可以很方便地从提交历史、巩固走目录、甚至索引中&lt;mark style=&quot;background: #ADCCFFA6;&quot;&gt;查找一个字符串&lt;/mark&gt;或者&lt;mark style=&quot;background: #ADCCFFA6;&quot;&gt;正则表达式&lt;/mark&gt;。默认情况下<code>git grep</code>会查找你工作目录的文件。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git grep -n / --line-number          //让Git找到匹配的行号</code></pre></div>
+<h3 id="git日志搜索"><a class="anchor" href="#git日志搜索" aria-hidden="true">#</a>Git日志搜索</h3>
+<p>如果我们想找到某个常量是什么时候引入的，可以使用-S选项：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git log -S ZLIB_BUF_MAX --oneline</code></pre></div>
+<h2 id="重写历史"><a class="anchor" href="#重写历史" aria-hidden="true">#</a>重写历史</h2>
+<h3 id="核武器级选项filter-branch"><a class="anchor" href="#核武器级选项filter-branch" aria-hidden="true">#</a>核武器级选项：filter-branch</h3>
+<p>从每一个提交中移除一个文件：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git filter-branch -tree-filter 'rm -f password.txt' HEAD </code></pre></div>
+<h2 id="重置揭秘"><a class="anchor" href="#重置揭秘" aria-hidden="true">#</a>重置揭秘</h2>
+<h3 id="reset"><a class="anchor" href="#reset" aria-hidden="true">#</a>reset</h3>
+<p><code>reset</code>移动<code>HEAD</code>指向的分支，这意味着如果<code>HEAD</code>设置为<code>master</code>分支，运行<code>git reset 9e5e6a4</code>将会使<code>master</code>指向<code>9e5e6a4</code>。 <code>reset</code>会移动<code>HEAD</code>分支的指向，而<code>checkout</code>则移动<code>HEAD</code>自身。</p>
+<h2 id="合并冲突"><a class="anchor" href="#合并冲突" aria-hidden="true">#</a>合并冲突</h2>
+<h3 id="中断一次合并"><a class="anchor" href="#中断一次合并" aria-hidden="true">#</a>中断一次合并</h3>
+<p>你可能不想处理冲突这种情况，完全可以通过<code>git merge --abort</code>来简单地退出合并。它会尝试恢复到你运行合并之前的状态。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git status -abort</code></pre></div>
+<h2 id="git内部原理"><a class="anchor" href="#git内部原理" aria-hidden="true">#</a>Git内部原理</h2>
+<p>从根本上讲Git是一个&lt;mark style=&quot;background: #ADCCFFA6;&quot;&gt;内容寻址（content-addressable）文件系统&lt;/mark&gt;，并在此之上提供了一个版本控制系统的用户界面。</p>
+<h2 id="数据恢复"><a class="anchor" href="#数据恢复" aria-hidden="true">#</a>数据恢复</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$ git reset --hard</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-note</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-note">你还可以在任何时候通过`git reflog`命令来了解你曾经做过什么。为了使显示的信息更加有用，我们可以执行`git log -g`这个命令以标准日志的格式输出引用日志。</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">ad-info</span><button class="copy" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-ad-info">假设丢失的提交是因为不在引用日志中，那么可以使用`git fsck`检查数据库的完整性。使用`--full`选项运行它，它会向你显示出所有没有被其他对象指向的对象。</code></pre></div>
+      <nav class="pager-nav" aria-label="翻页"><a class="pager prev" href="../frontend/javascript.html"><span class="pager-dir">上一页</span><span class="pager-title">JavaScript</span></a><span class="pager placeholder"></span></nav>
+    </article>
+
+    <footer class="doc-foot">
+      <p>正文源自个人 Obsidian 笔记，章节结构、技术内容与代码块保持原样，仅做站点化排版与链接转换。</p>
+      <p><a href="https://github.com/cherryi6081/tech-notes" target="_blank" rel="noopener noreferrer">cherryi6081 / tech-notes</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

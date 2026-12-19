@@ -36,6 +36,13 @@ const PAGES = [
     desc: 'MDN 文档学习笔记',
     group: '前端',
   },
+  {
+    src: 'tooling/git.md',
+    out: 'tooling/git.html',
+    nav: 'Git',
+    desc: '版本控制与分支工作流',
+    group: '工具链',
+  },
 ];
 
 const esc = (s) =>
@@ -69,6 +76,10 @@ function inline(text) {
     return '\u0000' + (codes.length - 1) + '\u0000';
   });
   s = esc(s);
+  s = s.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_m, alt, src) =>
+    `<img src="${src}" alt="${alt}" loading="lazy">`
+  );
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => {
     const out = linkHref(href);
     const ext = /^https?:\/\//.test(out);
@@ -232,6 +243,7 @@ function parseMarkdown(md) {
   const used = new Map();
   let i = 0;
   let title = fmTitle || '';
+  let titleFromBody = false;
 
   const nextId = (text) => {
     const base = slug(text) || 'section';
@@ -264,14 +276,20 @@ function parseMarkdown(md) {
 
     const heading = /^\s{0,3}(#{1,6})\s+(.*)$/.exec(line);
     if (heading) {
-      const level = heading[1].length;
+      let level = heading[1].length;
       const text = heading[2].trim();
-      const id = nextId(text);
       i++;
       if (level === 1) {
-        title = text;
-        continue;
+        const sameAsFrontmatter = fmTitle && text.replace(/\s+/g, '') === fmTitle.replace(/\s+/g, '');
+        if (!titleFromBody && (sameAsFrontmatter || !fmTitle)) {
+          title = text;
+          titleFromBody = true;
+          continue;
+        }
+        // 正文里用一级标题作章节分节时，降为二级标题保留在目录中
+        level = 2;
       }
+      const id = nextId(text);
       if (level <= 3) toc.push({ level, id, text });
       body.push(
         `<h${level} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${inline(text)}</h${level}>`

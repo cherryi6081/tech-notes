@@ -12,12 +12,19 @@
 | TypeScript | 基础类型与类型注解、函数与泛型、对象类型与元组、类型操作、类与模块 | [frontend/typescript.md](frontend/typescript.md) |
 | JavaScript | 语法与类型、数据结构、控制流与错误处理、函数与闭包、数字与字符串、索引与键控集合、对象与类、Promise 与异步、迭代器与生成器、模块 | [frontend/javascript.md](frontend/javascript.md) |
 
+### 工具链
+
+| 主题 | 内容概要 | 笔记 |
+| --- | --- | --- |
+| Git | 仓库与提交、分支的新建/合并/管理、分支开发工作流、远程分支、变基、标签与常见操作 | [tooling/git.md](tooling/git.md) |
+
 ## 在线阅读
 
 - 站点首页：<https://cherryi6081.github.io/tech-notes/>
 - React：<https://cherryi6081.github.io/tech-notes/frontend/react.html>
 - TypeScript：<https://cherryi6081.github.io/tech-notes/frontend/typescript.html>
 - JavaScript：<https://cherryi6081.github.io/tech-notes/frontend/javascript.html>
+- Git：<https://cherryi6081.github.io/tech-notes/tooling/git.html>
 
 ## 站点说明
 
